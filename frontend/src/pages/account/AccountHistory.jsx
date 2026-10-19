@@ -44,7 +44,7 @@ export function AccountHistory({ accounts }) {
       {accounts.map((account) => {
         if (account.current === true)
         return (
-          <div className="account-list">
+          <div key={account.id} className="account-list">
             <div className="list-header">
               <div className="name">
                 <p>{account.name}</p>

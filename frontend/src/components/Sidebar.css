@@ -1,19 +1,17 @@
 /* -------------------------- SIDEBAR */
 aside {
-  height: calc(100dvh - 40px);
+  height: calc(100vh - 20px);
   padding: 10px;
 
   display: flex;
   flex-direction: column;
-
-  position: sticky;
-  top: 0;
+  
   grid-area: sidebar;
 
   background-color: var(--container-color);
   border-radius: 12px;
   box-shadow: var(--container-shadow);
-  overflow: hidden;
+  overflow: clip;
   transition: 
     background-color 0.3s ease, 
     color 0.3s ease,
@@ -44,7 +42,7 @@ aside.hide {
     opacity: 0;
   }
   .sidebar-header button {
-    transform: translateX(-12px);
+    transform: translateX(-13px);
   }
 
   .sidebar-list li a svg {

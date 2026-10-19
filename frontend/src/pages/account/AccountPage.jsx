@@ -2,37 +2,19 @@ import './AccountPage.css'
 import { AccountForm } from './AccountForm'
 import { AccountCard } from './AccountCard'
 import { AccountHistory } from './AccountHistory'
-import { Plus, Wallet, CreditCard, Landmark, Banknote, Bitcoin, CircleDollarSign, Coins } from 'lucide-react'
-import { useRef, useState, useEffect } from 'react'
+import { Plus } from 'lucide-react'
+import { useRef, useEffect } from 'react'
+import { save } from '../../utils/localStorage'
 
-const icons = [
-  {id: "wallet", svg: Wallet},
-  {id: "credit-card", svg: CreditCard},
-  {id: "banknote", svg: Banknote},
-  {id: "landmark", svg: Landmark},
-  {id: "circle-dollar-sign", svg: CircleDollarSign},
-  {id: "coins", svg: Coins},
-  {id: "bitcoin", svg: Bitcoin},
-]
-
-export function AccountPage() {
-  const [accounts, setAccounts] = useState([]);
+export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
-    console.log(accounts);
+    save('accounts', accounts);
   }, [accounts]);
 
   const addAccountForm = () => {
     dialogRef.current.showModal();
-  }
-
-  const addAccount = (account) => {
-    setAccounts(cur => [...cur, {
-      ...account,
-      id: crypto.randomUUID(),
-      current: cur.length === 0,
-    }]);
   }
 
   return (
@@ -52,9 +34,9 @@ export function AccountPage() {
           </button>
         </div>
 
-        <AccountForm dialogRef={dialogRef} addAccount={addAccount} icons={icons} />
+        <AccountForm dialogRef={dialogRef} addAccount={addAccount} />
 
-        <AccountCard accounts={accounts} icons={icons} />
+        <AccountCard accounts={accounts} changeCurrentAccount={changeCurrentAccount} />
 
         <AccountHistory accounts={accounts} />
       </main>

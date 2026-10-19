@@ -14,6 +14,7 @@
   padding: 10px;
   border-radius: 12px;
   height: 200px;
+  max-width: 400px;
   transition: background-color 0.3s ease;
 }
 
@@ -28,11 +29,14 @@
   height: calc(200px - 20px);
   width: calc(100% - 20px);
   transition: background-color 0.3s ease;
+
+  /* Handle scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Card */
-.account-card,
-.account-card-sub {
+.account-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -46,15 +50,35 @@
     color 0.3s ease;
 }
 .account-card-sub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--container-color);
+  box-shadow: var(--container-shadow);
+  border: none;
+  border-radius: 8px;
+  height: 100%;
+  padding: 10px;
   min-width: 294px;
-  .account-balance {
-    font-size: 30px;
-  }
+  cursor: pointer;
+  color : var(--text-primary);
+  transition: all 0.3s ease;
+  transition: 
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.account-card-sub .account-balance {
+  font-size: 30px;
+  align-self: start;
 }
 .account-card-sub .account-header {
   .account-name {
     font-size: 16px;
   }
+}
+.account-card-sub:hover {
+  background-color: var(--btn-hover);
+  transition: background-color 0.15s ease;
 }
 
 /* Card header */
@@ -117,6 +141,9 @@
 
 .account-total-expense,
 .account-total-income {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
   .text-main {
     color: var(--text-secondary);
     font-size: 12px;
@@ -165,6 +192,9 @@
 }
 
 @media (max-width: 700px) {
+  .current-account {
+    max-width: calc(100% - 20px);
+  }
   .account-container {
     grid-template-columns: 1fr;
   }
@@ -185,3 +215,4 @@
     padding: 0;
   }
 }
+

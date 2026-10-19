@@ -1,6 +1,18 @@
 import './AccountForm.css'
 import { X, PiggyBank } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { icons } from '../../assets/Icons'
+
+const newAccount = {
+  icon: "piggy-bank",
+  name: "New Account",
+  type: "cash",
+  currency: "฿",
+  description: "",
+  current: false,
+  income: 0,
+  expense: 0,
+};
 
 const currencies = [
   { code: "THB", name: "Thai Baht", symbol: "฿" },
@@ -8,18 +20,11 @@ const currencies = [
   { code: "EUR", name: "Euro", symbol: "€" },
 ];
 
-export function AccountForm({ dialogRef, addAccount, icons }) {
+export function AccountForm({ dialogRef, addAccount }) {
   const
-    [account, setAccount] = useState({
-      icon: "piggy-bank",
-      name: "New Account",
-      type: "cash",
-      currency: "฿",
-      description: "",
-      current: false,
-      income: 0,
-      expense: 0,
-    });
+    [account, setAccount] = useState(newAccount);
+
+  const inputRef = useRef(null);
 
   const closeAccountForm = () => {
     dialogRef.current.close();
@@ -41,17 +46,26 @@ export function AccountForm({ dialogRef, addAccount, icons }) {
     setAccount(cur => ({...cur, icon: e.target.id}));
   }
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!account.income) {
+      inputRef.current.focus();
+      return;
+    }
+
+    addAccount(account);
+    closeAccountForm();
+    setAccount(newAccount);
+    e.currentTarget.reset();
+  }
+
   return (
     <>
       <dialog ref={dialogRef}>
         <form 
           method="dialog"
-          onSubmit={(e) => {
-            e.preventDefault();
-            addAccount(account);
-            closeAccountForm();
-            e.currentTarget.reset();
-          }}
+          onSubmit={handleSubmit}
         >
           <div className="form-header">
             <p>{account.name}</p>
@@ -116,6 +130,7 @@ export function AccountForm({ dialogRef, addAccount, icons }) {
                 <p>Initial balance</p>
 
                 <input 
+                  ref={inputRef}
                   type="number" 
                   placeholder={`${account.currency}0.00`}
                   onChange={(e) => {

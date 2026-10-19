@@ -1,6 +1,7 @@
+import { CurrentAccount } from '../../components/CurrentAccount'
 import './TransactionPage.css'
 
-export function TransactionPage() {
+export function TransactionPage({ accounts }) {
   return (
     <>
       <title>Transactions</title>
@@ -12,34 +13,27 @@ export function TransactionPage() {
         </div>
 
 
-        <div className="current-wallet">
-          <div>
-            <span>Bank Account</span>
-            <button>Change Accounts</button>
+        <CurrentAccount accounts={accounts} />
+
+        <div className="trans-input-container">
+          <div className="trans-input">
+            <select>
+              <option>Income</option>
+              <option>Outcome</option>
+            </select>
+
+            <label htmlFor="date">Date</label>
+            <input id="" type="text" /> 
+
+            <label htmlFor="category">Category</label>
+            <input id="" type="text" /> 
+
+            <label htmlFor="amount">Amount</label>
+            <input id="" type="text" /> 
+
+            <label htmlFor="">Note</label>
+            <input type="text" />
           </div>
-
-          <h1>฿4,356.00</h1>
-          <p>INCOME EXPENSE</p>
-          <p>+฿10.00 -฿644.00</p>
-        </div>
-
-        <div className="input-container">
-          <select>
-            <option>Income</option>
-            <option>Outcome</option>
-          </select>
-
-          <label htmlFor="date">Date</label>
-          <input id="" type="text" /> 
-
-          <label htmlFor="category">Category</label>
-          <input id="" type="text" /> 
-
-          <label htmlFor="amount">Amount</label>
-          <input id="" type="text" /> 
-
-          <label htmlFor="">Note</label>
-          <input type="text" />
         </div>
 
         <div className="current-mission">
