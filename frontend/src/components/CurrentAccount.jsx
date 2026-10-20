@@ -1,6 +1,7 @@
 import { idToName } from "../utils/formatName";
 import { money } from "../utils/formatMoney";
-import { getIcon } from "../assets/Icons";
+import { getIcon, accountIcons } from "../assets/Icons";
+import './CurrentAccount.css'
 
 export function CurrentAccount({ accounts }) {
 
@@ -13,7 +14,7 @@ export function CurrentAccount({ accounts }) {
               <div className="account-header">
                 <div className="header-left-sec">
                   <div>
-                    {getIcon(account.icon)}
+                    {getIcon(account.icon, accountIcons)}
                     <p className="account-name">{account.name}</p>
                   </div>
                   <div>

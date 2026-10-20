@@ -5,7 +5,7 @@
   align-items: center;
 }
 
-.add-account {
+.add-plus {
   background: var(--gradient-normal);
   box-shadow: var(--container-shadow);
   display: flex;
@@ -27,10 +27,10 @@
     color: var(--btn-text);
   }
 }
-.add-account:hover {
+.add-plus:hover {
   opacity: 0.7;
   svg {color: white;}
 }
-.add-account:active {
+.add-plus:active {
   transform: translateY(2px);
 }

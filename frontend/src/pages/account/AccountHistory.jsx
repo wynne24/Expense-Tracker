@@ -1,10 +1,10 @@
 import './AccountHistory.css'
-import { Pizza, NotebookPen } from 'lucide-react'
 import { money } from '../../utils/formatMoney'
+import { TransactionList } from '../../components/TransactionList'
 
 export function AccountHistory({ accounts }) {
   return (
-    <div className="account-history-container">
+    <div className="history-container">
       <div className="today-list">
         <div className="list-header">
           <div className="name">
@@ -21,23 +21,7 @@ export function AccountHistory({ accounts }) {
           <p>-$200.00</p>
         </div>
 
-        <ul className="list">
-          <li>
-            <div className="list-detail">
-              <div className="category">
-                <Pizza />
-                <p >Food & Drink</p>
-              </div>
-
-              <div className="note">
-                <NotebookPen />
-                <p>McDonald's</p>
-              </div>
-            </div>
-
-            <p className="expense">-$269.00</p>
-          </li>
-        </ul>
+        <TransactionList />
       </div>
 
 
@@ -61,36 +45,20 @@ export function AccountHistory({ accounts }) {
               <div className="income-expense">
                 <div>
                   <p className="sub-text">Income</p>
-                  <p className="income">+{account.currency}{money(account.income)}</p>
+                  <p className="total-income">+{account.currency}{money(account.income)}</p>
                 </div>
                 <div>
                   <p className="sub-text">Expense</p>
-                  <p className="expense">-{account.currency}{money(account.expense)}</p>
+                  <p className="total-expense">-{account.currency}{money(account.expense)}</p>
                 </div>
                 <div>
                   <p className="sub-text">Total</p>
-                  <p>{account.currency}{money(account.income - account.expense)}</p>
+                  <p className="total">{account.currency}{money(account.income - account.expense)}</p>
                 </div>
               </div>
             </div>
-    
-            <ul className="list">
-              <li>
-                <div className="list-detail">
-                  <div className="category">
-                    <Pizza />
-                    <p >Food & Drink</p>
-                  </div>
-    
-                  <div className="note">
-                    <NotebookPen />
-                    <p>McDonald's</p>
-                  </div>
-                </div>
-    
-                <p className="expense">-$269.00</p>
-              </li>
-            </ul>
+
+            <TransactionList />
           </div>
         );
       })}

@@ -8,15 +8,7 @@
   gap: 10px;
 }
 
-.current-account {
-  background: var(--bg-color);
-  gap: 10px;
-  padding: 10px;
-  border-radius: 12px;
-  height: 200px;
-  max-width: 400px;
-  transition: background-color 0.3s ease;
-}
+
 
 .account-box {
   background-color: var(--bg-color);
@@ -36,19 +28,6 @@
 }
 
 /* Card */
-.account-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--container-color);
-  box-shadow: var(--container-shadow);
-  border-radius: 8px;
-  height: calc(100% - 20px);
-  padding: 10px;
-  transition: 
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
 .account-card-sub {
   display: flex;
   flex-direction: column;
@@ -81,120 +60,8 @@
   transition: background-color 0.15s ease;
 }
 
-/* Card header */
-.account-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--text-disabled);
-
-  .account-name {
-    margin-left: 5px;
-    color: var(--text-primary);
-    font-size: 20px;
-    font-weight: bold;
-    transition: color 0.3s ease;
-  }
-  .text-main {
-    color: var(--text-secondary);
-    font-size: 12px;
-    margin-right: 3px;
-    font-weight: normal;
-    transition: color 0.3s ease;
-  }
-  p {
-    color: var(--text-secondary);
-    font-weight: bold;
-    font-size: 14px;
-    transition: color 0.3s ease;
-  }
-  span {
-    color: var(--btn-text);
-    background: var(--gradient-normal);
-    border-radius: 16px;
-    padding: 8px 10px;
-    font-size: 14px;
-    font-weight: bold;
-    box-shadow: inset var(--btn-inset);
-    margin-bottom: 8px;
-    transition: box-shadow 0.3s ease;
-  }
-}
-.header-left-sec div { 
-    display: flex;
-    align-items: center;
-}
-
-
-
-/* Card body */
-.account-balance {
-  font-weight: bold;
-  font-size: 40px;
-  padding: 10px 0;
-}
-
-.account-total {
-  display: flex;
-}
-
-.account-total-expense,
-.account-total-income {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  .text-main {
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: normal;
-    transition: color 0.3s ease;
-  }
-  p {
-    font-size: 14px;
-    font-weight: bold;
-    transition: color 0.3s ease;
-  }
-}
-.account-total-income {
-  width: 53%;
-  p {
-    color: var(--up);
-  }
-}
-.account-total-expense p {
-  color: var(--down);
-}
-
-.no-account {
-  display: flex;
-  align-self: center;
-  justify-content: center;
-  width: 100%;
-  background-color: var(--bg-color);
-  color: var(--text-disabled);
-  height: 200px;
-  transition: all 0.3s ease;
-
-  p {
-    font-size: 20px;
-    font-weight: bold;
-    transform: rotate(10deg);
-    margin-bottom: 14px;
-  }
-
-  svg {
-    height: 100px;
-    width: 100px;
-    color: var(--text-disabled);
-    transform: scaleX(-1);
-  }
-}
-
+/* Responsive design for smaller screens */
 @media (max-width: 700px) {
-  .current-account {
-    max-width: calc(100% - 20px);
-  }
   .account-container {
     grid-template-columns: 1fr;
   }
@@ -210,9 +77,6 @@
     .text-main {
       display: none;
     }
-  }
-  .account-balance {
-    padding: 0;
   }
 }
 

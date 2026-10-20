@@ -2,7 +2,7 @@ import { PiggyBank } from 'lucide-react';
 import { money } from '../../utils/formatMoney'
 import { idToName } from '../../utils/formatName'
 import { CurrentAccount } from '../../components/CurrentAccount'
-import { getIcon } from '../../assets/Icons'
+import { getIcon, accountIcons } from '../../assets/Icons'
 import './AccountCard.css'
 
 export function AccountCard({ accounts, changeCurrentAccount }) {
@@ -22,7 +22,7 @@ export function AccountCard({ accounts, changeCurrentAccount }) {
                 <div className="account-header">
                   <div className="header-left-sec">
                     <div>
-                      {getIcon(account.icon)}
+                      {getIcon(account.icon, accountIcons)}
                       <p className="account-name">{account.name}</p>
                     </div>
                     <div>

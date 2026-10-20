@@ -161,8 +161,11 @@ dialog select {
   border: none;
   border-radius: 8px;
   box-shadow: inset var(--container-shadow);
-  text-align: center;
+  text-align-last: center;
   width: 100%;
+}
+dialog select option {
+  text-align: left;
 }
 dialog select:focus {
   outline: 2px solid var(--purpink);

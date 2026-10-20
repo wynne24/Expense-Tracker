@@ -1,6 +1,5 @@
-ul {list-style: none;}
 
-.account-history-container {
+.history-container {
   background-color: var(--bg-color);
   border-radius: 12px;
   display: grid;
@@ -74,46 +73,6 @@ ul {list-style: none;}
   }
 }
 
-
-/* Lists */
-.list {
-  overflow-y: auto;
-}
-.list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px;
-  border-bottom: 1px solid var(--list-line);
-
-  .expense {
-    font-size: 14px;
-    color: var(--down);
-  }
-}
-.list .list-detail {
-  gap: 20px;
-  font-size: 14px;
-}
-.category svg {
-  background-color: orange;
-  border-radius: 8px;
-  padding: 5px;
-}
-.list .note {
-  margin-top: 1px;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
-
-  svg {
-    color: var(--text-secondary);
-    height: 12px;
-    width: 12px;
-  }
-}
-
 .account-list {
   flex: 1;
 }
@@ -122,7 +81,7 @@ ul {list-style: none;}
 }
 
 @media (max-width: 700px) {
-  .account-history-container {
+  .history-container {
     grid-template-columns: 1fr;
   }
 
@@ -130,10 +89,19 @@ ul {list-style: none;}
     overflow-x: auto;
     overflow-y: hidden;
     flex-wrap: nowrap;
+
+    /* Handle scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     
     p {
       flex: 0 0 auto;
     }
+  }
+
+  .total-income,
+  .total-expense {
+    display: none;
   }
 
   .sub-text {

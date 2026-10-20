@@ -37,17 +37,17 @@ function App() {
     
       <Routes>
         <Route index element={<HomePage />} />
-        <Route path="transactions" element={
-          <TransactionPage 
-            accounts={accounts}
-          />} />
-        <Route path="dashboard" element={<DashboardPage />} />
         <Route path="accounts" element={
           <AccountPage
             accounts={accounts} 
             addAccount={addAccount}
             changeCurrentAccount={changeCurrentAccount} />} />
+        <Route path="transactions" element={
+          <TransactionPage 
+            accounts={accounts}
+          />} />
         <Route path="goals" element={<GoalPage />} />
+        <Route path="dashboard" element={<DashboardPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<HomePage />} />
       </Routes>

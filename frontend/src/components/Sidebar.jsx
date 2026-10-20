@@ -33,27 +33,27 @@ export function Sidebar() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/transactions">
-              <ArrowLeftRight />
-              <p>Transactions</p>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/dashboard">
-              <ChartPie />
-              <p>Dashboard</p>
-            </NavLink>
-          </li>
-          <li>
             <NavLink to="/accounts">
               <Wallet />
               <p>Accounts / Wallet</p>
             </NavLink>
           </li>
           <li>
+            <NavLink to="/transactions">
+              <ArrowLeftRight />
+              <p>Transactions</p>
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="goals">
               <Goal />
               <p>Goals / Budget Planning</p>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dashboard">
+              <ChartPie />
+              <p>Dashboard</p>
             </NavLink>
           </li>
         </ul>

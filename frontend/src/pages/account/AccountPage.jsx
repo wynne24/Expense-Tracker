@@ -29,7 +29,7 @@ export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
             {/* <p>How much did you get today huh? 🤔</p> */}
           </div>
 
-          <button className="add-account" onClick={addAccountForm}>
+          <button className="add-plus" onClick={addAccountForm}>
             <Plus />
           </button>
         </div>

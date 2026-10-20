@@ -1,7 +1,15 @@
 import { CurrentAccount } from '../../components/CurrentAccount'
+import { TransactionList } from '../../components/TransactionList'
+import { Plus, Minus } from 'lucide-react'
+import { useState } from 'react'
 import './TransactionPage.css'
 
 export function TransactionPage({ accounts }) {
+  const [type, setType] = useState('expense');
+
+  const handleTypeChange = () => {
+    type === 'expense' ? setType('income') : setType('expense');
+  }
   return (
     <>
       <title>Transactions</title>
@@ -13,27 +21,43 @@ export function TransactionPage({ accounts }) {
         </div>
 
 
-        <CurrentAccount accounts={accounts} />
+        {/* <CurrentAccount accounts={accounts} /> */}
 
         <div className="trans-input-container">
-          <div className="trans-input">
-            <select>
-              <option>Income</option>
-              <option>Outcome</option>
+          <form className="add-trans">
+            <button 
+              className="trans-type" 
+              onClick={handleTypeChange}
+              type="button"
+            >
+              {type === 'expense' ? <Minus /> : <Plus />}
+            </button>
+
+            <select className="category">
+              <option value="day">Food & Drink</option>
+              <option value="week">Transportation</option>
+              <option value="year">Entertainment</option>
+              <option value="month">Shopping</option>
+              <option value="">Investment</option>
+              <option value="">Health & Fitness</option>
+              <option value="">Education</option>
+              <option value="">Travel</option>
+              <option value="">Personal Care</option>
+              <option value="">Gifts & Donations</option>
+              <option value="">Utilities</option>
+              <option value="">Other</option>
             </select>
 
-            <label htmlFor="date">Date</label>
-            <input id="" type="text" /> 
-
-            <label htmlFor="category">Category</label>
-            <input id="" type="text" /> 
-
             <label htmlFor="amount">Amount</label>
-            <input id="" type="text" /> 
+            <input id="amount" type="text" />
 
-            <label htmlFor="">Note</label>
-            <input type="text" />
-          </div>
+            <label htmlFor="note">Note</label>
+            <input id="note" type="text" />
+
+            <button className="add-plus" type="submit">
+              <Plus />
+            </button>
+          </form>
         </div>
 
         <div className="current-mission">
@@ -43,36 +67,32 @@ export function TransactionPage({ accounts }) {
           goal can set as a level.
         </div>
 
-        <div>
-          Transactions History
-          <select name="" id="">
-            <option value="">day</option>
-            <option value="">week</option>
-            <option value="">month</option>
-            <option value="">year</option>
-            <option value="">all</option>
-          </select>
+        {/* <div className="history-container"> */}
+        <div className="trans-history">
+          <div className="list-header">
+            <div>
+              <p className="name">Transactions History</p>
+              <select className="filter">
+                <option value="day">Most Recent</option>
+                <option value="week">Most Spent</option>
+                <option value="year">Least Spent</option>
+                <option value="month">Category</option>
+                <option value="all">All</option>
+              </select>
+            </div>
 
-          sorting, filters - Most spend, which account, date
+            <select className="filter">
+              <option value="day">Day</option>
+              <option value="week">Week</option>
+              <option value="month">Month</option>
+              <option value="year">Year</option>
+              <option value="all">All</option>
+            </select>
+          </div>
 
-          <ul>
-            <p>Oct 15 Today</p>
-            <li>🍔 Food & Drink       McDonald's     -฿249.00</li>
-            <li>🚆 Transportation     MRT             -฿27.00</li>
-          </ul>
-
-          <ul>
-            <p>Oct 14 Yesterday</p>
-            <li>🍔 Food & Drink       McDonald's     -฿249.00</li>
-            <li>🚆 Transportation     MRT             -฿27.00</li>
-          </ul>
-
-          <ul>
-            <p>Oct 13 Tue</p>
-            <li>🍔 Food & Drink       McDonald's     -฿249.00</li>
-            <li>🚆 Transportation     MRT             -฿27.00</li>
-          </ul>
+          <TransactionList />
         </div>
+        {/* </div> */}
 
         piggy's trick! try to use bank account for transactions to prevent physical money loss🤯
       </main>

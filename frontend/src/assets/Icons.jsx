@@ -9,8 +9,7 @@ import {
   PiggyBank
 } from 'lucide-react'
 
-export const icons = [
-  // Account Icons
+export const accountIcons = [
   {id: "wallet", svg: Wallet},
   {id: "credit-card", svg: CreditCard},
   {id: "banknote", svg: Banknote},
@@ -18,14 +17,11 @@ export const icons = [
   {id: "circle-dollar-sign", svg: CircleDollarSign},
   {id: "coins", svg: Coins},
   {id: "bitcoin", svg: Bitcoin},
-  {id: "piggy-bank", svg: PiggyBank},
-
-  // Transaction Icons
 ];
 
 
-export const getIcon = (accountIcon) => {
-  const selectedIcon = icons.find(icon => icon.id === accountIcon);
+export const getIcon = (selectedIconId, icons) => {
+  const selectedIcon = icons.find(icon => icon.id === selectedIconId);
   const Icon = selectedIcon?.svg ?? PiggyBank;
   return <Icon />;
 }

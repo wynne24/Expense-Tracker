@@ -7,11 +7,13 @@ aside {
   flex-direction: column;
   
   grid-area: sidebar;
+  position: fixed;
+  top: 10px;
 
   background-color: var(--container-color);
   border-radius: 12px;
   box-shadow: var(--container-shadow);
-  overflow: clip;
+  box-sizing: border-box;
   transition: 
     background-color 0.3s ease, 
     color 0.3s ease,
@@ -25,7 +27,7 @@ aside.show {
   width: 250px;
 }
 aside.hide {
-  width: 50px;
+  width: 70px;
 
   .sidebar-header {
     justify-content: space-between;

@@ -1,7 +1,7 @@
 import './AccountForm.css'
 import { X, PiggyBank } from 'lucide-react'
 import { useState, useRef } from 'react'
-import { icons } from '../../assets/Icons'
+import { accountIcons } from '../../assets/Icons'
 
 const newAccount = {
   icon: "piggy-bank",
@@ -83,7 +83,7 @@ export function AccountForm({ dialogRef, addAccount }) {
               />
             </label>
 
-            {icons.map((icon) => {
+            {accountIcons.map((icon) => {
               return (
                 <label key={icon.id} htmlFor={icon.id}>
                   <icon.svg />
