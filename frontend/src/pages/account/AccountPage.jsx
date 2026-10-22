@@ -22,7 +22,7 @@ export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
       <title>Accounts</title>
 
       <main>
-        <div className="account-page-header">
+        <div className="page-header">
           <div className="page-title">
             <h1>Accounts</h1>
             <p>Wow! so richhh, can I have some of your's? 🤑</p>

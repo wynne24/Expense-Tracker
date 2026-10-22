@@ -1,5 +1,4 @@
-import { idToName } from "../utils/formatName";
-import { money } from "../utils/formatMoney";
+import { money, idToName } from "../utils/format";
 import { getIcon, accountIcons } from "../assets/Icons";
 import './CurrentAccount.css'
 

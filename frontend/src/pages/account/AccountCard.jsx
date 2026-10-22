@@ -1,6 +1,5 @@
 import { PiggyBank } from 'lucide-react';
-import { money } from '../../utils/formatMoney'
-import { idToName } from '../../utils/formatName'
+import { money, idToName } from '../../utils/format'
 import { CurrentAccount } from '../../components/CurrentAccount'
 import { getIcon, accountIcons } from '../../assets/Icons'
 import './AccountCard.css'

@@ -1,13 +1,48 @@
 
-.trans-input-container {
-  align-self: flex-start;
+.timeframes {
+  background: var(--gradient-normal);
+  background-color: var(--container-color);
+  color: var(--btn-text);
+  box-shadow: var(--btn-shadow);
+  appearance: none;
+  text-align-last: center;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.timeframes option {
+  text-align: left;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.timeframes:focus {
+  outline: 3px solid var(--text-primary);
+}
+
+/* BODY */
+
+.trans-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trans-input-container,
+.streak-container {
   background-color: var(--bg-color);
   border-radius: 12px;
   padding: 10px;
   transition: background-color 0.3s ease;
 }
 
-.add-trans {
+/* --------------------------------------------------- Input */
+.add-trans,
+.streak {
+  position: relative;
   color: var(--text-primary);
   background-color: var(--container-color);
   border-radius: 8px;
@@ -22,6 +57,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  height: 100%;
   gap: 10px;
 }
 
@@ -31,17 +67,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px;
-  margin-right: 10px;
+  margin-left: 3px;
+  padding: 6px 8px;
   border: none;
-  border-radius: 15px;
+  border-radius: 12px;
   cursor: pointer;
   transition: 
     opacity 0.15s ease,
     transform 0.2s ease;
 
   svg {
-    stroke-width: 3px;
     height: 20px;
     width: 20px;
     color: var(--btn-text);
@@ -56,9 +91,10 @@
 }
 
 .add-trans select {
+  font-weight: 600;
   appearance: none;
   padding: 10px;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   background-color: var(--bg-color-main);
   border: none;
   border-radius: 8px;
@@ -70,13 +106,22 @@
   text-align: left;
 }
 .add-trans select:focus {
-  outline: 2px solid var(--purpink);
+  outline: 3px solid var(--purpink);
 }
 
 .add-trans .trans-type {
   background-color: var(--up);
 }
 
+.add-trans .input-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  #note {
+    margin-right: 45px;
+  }
+}
 .add-trans input {
   color: var(--text-primary);
   background-color: var(--bg-color-main);
@@ -89,15 +134,56 @@
 .add-trans input:focus {
   outline: 2px solid var(--purpink);
 }
+.add-trans .add-plus {
+  position: absolute;
+  padding: 8px;
+  border-radius: 12px;
+  right: 0;
+  bottom: 10px;
+}
+
+/* ------------------------------------------Streak */
+.streak-container {
+  flex: 1;
+
+  svg {
+    filter: drop-shadow(0 0 8px orange);
+    color: orange;
+    fill: gold;
+  }
+}
+.streak {
+  background-color: transparent;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
 
 
-/* History List */
-.trans-history {
+
+/* ------------------------------------------ History List */
+.trans-history-container {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: 10px;
+  height: calc(100% - 20px);
+}
+
+.trans-history,
+.dashboard-content {
   background-color: var(--container-color);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--container-shadow);
   transition: background-color 0.3s ease;
+  height: 100%;
 
   div {
     display: flex;
@@ -126,4 +212,25 @@
 }
 .list-header .filter:focus {
   outline: 2px solid var(--purpink);
+}
+
+/* Dashboard */
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  height: calc(100% - 20px);
+}
+.widgets-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .trans-history-container {
+    grid-template-columns: 1fr;
+  }
 }

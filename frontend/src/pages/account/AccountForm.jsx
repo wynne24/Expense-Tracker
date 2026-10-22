@@ -2,6 +2,7 @@ import './AccountForm.css'
 import { X, PiggyBank } from 'lucide-react'
 import { useState, useRef } from 'react'
 import { accountIcons } from '../../assets/Icons'
+import { numberInput } from '../../utils/strict';
 
 const newAccount = {
   icon: "piggy-bank",
@@ -40,6 +41,13 @@ export function AccountForm({ dialogRef, addAccount }) {
     const v = e.target.value;
     v ? setAccount(cur => ({...cur, name: v})) : 
     setAccount(cur => ({...cur, name: 'New Account'}));
+  }
+
+  const handleBalanceInput = (e, fun) => {
+    const v = e.target.value;
+    if (v === '' || /^[0-9\b]+$/.test(v)) {
+      setValue(v);
+    }
   }
 
   const handleIconChange = (e) => {
@@ -133,6 +141,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                   ref={inputRef}
                   type="number" 
                   placeholder={`${account.currency}0.00`}
+                  onKeyDown={numberInput}
                   onChange={(e) => {
                     setAccount(cur => ({...cur, income: Number(e.target.value)}))
                   }}

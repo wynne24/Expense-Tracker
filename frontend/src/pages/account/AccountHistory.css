@@ -1,13 +1,10 @@
 
 .history-container {
-  background-color: var(--bg-color);
-  border-radius: 12px;
   display: grid;
-  grid-template-columns: 40% 1fr;
-  gap: 10px;
   height: calc(100% - 20px);
-  padding: 10px;
-  transition: background-color 0.3s ease;
+  grid-template-columns: 40% minmax(0, 1fr);
+  box-sizing: border-box;
+  gap: 10px;
 }
 
 .today-list,
@@ -17,6 +14,7 @@
   overflow: hidden;
   box-shadow: var(--container-shadow);
   transition: all 0.3s ease;
+  height: 100%;
 
   div {
     display: flex;
@@ -59,10 +57,10 @@
 .list-header .income-expense {
   justify-content: space-between;
 
-  .income {
+  .total-income {
     color: var(--up);
   }
-  .expense {
+  .total-expense {
     color: var(--down);
   }
   .sub-text {
