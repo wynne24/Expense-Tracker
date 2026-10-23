@@ -1,6 +1,5 @@
 
-.account-container,
-.no-account {
+.account-container {
   display: grid;
   grid-template-columns: 400px 1fr;
   align-items: center;
@@ -40,7 +39,7 @@
   padding: 10px;
   min-width: 294px;
   cursor: pointer;
-  color : var(--text-primary);
+  color : var(--text-disabled);
   transition: all 0.3s ease;
   transition: 
     background-color 0.3s ease,
@@ -50,14 +49,30 @@
   font-size: 30px;
   align-self: start;
 }
+.account-card-sub .account-total-expense,
+.account-card-sub .account-total-income {
+  .text-main {
+    font-size: 10px;
+    font-weight: normal;
+  }
+  p {
+    opacity: 0.7;
+    font-size: 12px;
+  }
+}
 .account-card-sub .account-header {
+
   .account-name {
     font-size: 16px;
   }
 }
 .account-card-sub:hover {
+  opacity: 1;
+  color: var(--text-primary);
   background-color: var(--btn-hover);
-  transition: background-color 0.15s ease;
+  transition: 
+    background-color 0.15s ease,
+    opacity 0.3s ease;
 }
 
 /* Responsive design for smaller screens */
@@ -75,6 +90,15 @@
     display: inline;
     
     .text-main {
+      display: none;
+    }
+  }
+  .account-card-sub .account-total-expense,
+  .account-card-sub .account-total-income {
+    .text-main {
+      display: none;
+    }
+    p {
       display: none;
     }
   }

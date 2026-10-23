@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 
 export function idToName(id) {
   return id.replaceAll("-", " ").replace(/\b\w/g, st => st.toUpperCase())
@@ -8,4 +9,8 @@ export function money(number) {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(number);
+}
+
+export function date(date) {
+  return date.format('YYYY-MM-DD HH:mm:ss')
 }

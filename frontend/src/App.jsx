@@ -7,13 +7,24 @@ import { DashboardPage }from './pages/dashboard/DashboardPage'
 import { GoalPage }from './pages/goal/GoalPage'
 import { AccountPage }from './pages/account/AccountPage'
 import { ProfilePage }from './pages/profile/ProfilePage'
-import { useState } from 'react'
-import { load } from './utils/localStorage'
+import { useEffect, useState } from 'react'
+import { save, load } from './utils/localStorage'
+import { date } from './utils/format'
+import dayjs from 'dayjs'
 import './assets/root.css'
 
 function App() {
   const [accounts, setAccounts] = useState(load('accounts') || []);
+  const [transactions, setTransactions] = useState(load('transactions') || [])
 
+  useEffect(() => {
+    save('accounts', accounts);
+    console.log(accounts);
+    save('transactions', transactions)
+    console.log(transactions);
+  }, [accounts, transactions])
+
+  // Account
   const addAccount = (account) => {
     setAccounts(cur => [...cur, {
       ...account,
@@ -27,6 +38,18 @@ function App() {
       ...account,
       current: account.id === accountId
     })));
+  }
+
+  // Transactions
+  const addTransaction = (transaction) => {
+    const currentAccount = accounts.find(account => account.current);
+
+    setTransactions(cur => [...cur, {
+      ...transaction,
+      accountId: currentAccount.id,
+      id: crypto.randomUUID(),
+      date: date(dayjs()),
+    }])
   }
 
   return (
@@ -45,6 +68,7 @@ function App() {
         <Route path="transactions" element={
           <TransactionPage 
             accounts={accounts}
+            addTransaction={addTransaction}
           />} />
         <Route path="goals" element={<GoalPage />} />
         <Route path="dashboard" element={<DashboardPage />} />

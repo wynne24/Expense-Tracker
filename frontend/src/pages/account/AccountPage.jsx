@@ -9,10 +9,6 @@ import { save } from '../../utils/localStorage'
 export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
   const dialogRef = useRef(null);
 
-  useEffect(() => {
-    save('accounts', accounts);
-  }, [accounts]);
-
   const addAccountForm = () => {
     dialogRef.current.showModal();
   }

@@ -73,6 +73,7 @@
   border-radius: 12px;
   cursor: pointer;
   transition: 
+    background-color 0.15s ease,
     opacity 0.15s ease,
     transform 0.2s ease;
 
@@ -183,7 +184,6 @@
   overflow: hidden;
   box-shadow: var(--container-shadow);
   transition: background-color 0.3s ease;
-  height: 100%;
 
   div {
     display: flex;

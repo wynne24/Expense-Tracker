@@ -23,8 +23,6 @@
   --header-purpink: #583a9f;
   --purple: #6366f1;
   --purpink: #8b5cf6;
-  --gradient-green: linear-gradient(135deg, #7df163 0%, #5cf663 50%, #7ef763 100%);
-  --gradient-red: linear-gradient(135deg, #f16363 0%, #f65c5c 50%, #f75555 100%);
   --gradient-normal: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
   --gradient-light: linear-gradient(135deg, #7274ef 0%, #9971f5 50%, #b671f7 100%);
   --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);

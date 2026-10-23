@@ -3,6 +3,7 @@ import { X, PiggyBank } from 'lucide-react'
 import { useState, useRef } from 'react'
 import { accountIcons } from '../../assets/Icons'
 import { numberInput } from '../../utils/strict';
+import { currencies} from '../../data/currency'
 
 const newAccount = {
   icon: "piggy-bank",
@@ -11,19 +12,13 @@ const newAccount = {
   currency: "฿",
   description: "",
   current: false,
+  initialBalance: 0,
   income: 0,
   expense: 0,
 };
 
-const currencies = [
-  { code: "THB", name: "Thai Baht", symbol: "฿" },
-  { code: "USD", name: "US Dollar", symbol: "$" },
-  { code: "EUR", name: "Euro", symbol: "€" },
-];
-
 export function AccountForm({ dialogRef, addAccount }) {
-  const
-    [account, setAccount] = useState(newAccount);
+  const [account, setAccount] = useState(newAccount);
 
   const inputRef = useRef(null);
 
@@ -43,13 +38,6 @@ export function AccountForm({ dialogRef, addAccount }) {
     setAccount(cur => ({...cur, name: 'New Account'}));
   }
 
-  const handleBalanceInput = (e, fun) => {
-    const v = e.target.value;
-    if (v === '' || /^[0-9\b]+$/.test(v)) {
-      setValue(v);
-    }
-  }
-
   const handleIconChange = (e) => {
     setAccount(cur => ({...cur, icon: e.target.id}));
   }
@@ -57,7 +45,7 @@ export function AccountForm({ dialogRef, addAccount }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!account.income) {
+    if (!account.initialBalance) {
       inputRef.current.focus();
       return;
     }
@@ -143,7 +131,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                   placeholder={`${account.currency}0.00`}
                   onKeyDown={numberInput}
                   onChange={(e) => {
-                    setAccount(cur => ({...cur, income: Number(e.target.value)}))
+                    setAccount(cur => ({...cur, initialBalance: Number(e.target.value)}))
                   }}
                 />
               </div>

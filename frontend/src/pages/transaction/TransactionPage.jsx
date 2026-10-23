@@ -1,24 +1,43 @@
 import { numberInput } from '../../utils/strict.js'
 import { TransactionList } from '../../components/TransactionList'
 import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ExpensePieChart } from '../../components/PieChart.jsx'
+import { categories } from '../../data/category.js'
 import './TransactionPage.css'
 
-export function TransactionPage({ accounts }) {
-  const 
-  [type, setType] = useState('expense'),
-  [amount, setAmount] = useState("");
+const newTransaction = {
+  id: '',
+  type: 'expense',
+  accountId: '',
+  amount: '',
+  category: 'food-drink',
+  note: "",
+  date: '',
+};
 
+export function TransactionPage({ accounts, addTransaction }) {
+  const 
+  [typeToggle, setTypeToggle] = useState(true),
+  [transaction, setTransaction] = useState(newTransaction);
+  
+  useEffect(() => {
+    setTransaction(cur => ({...cur, type: typeToggle ? 'expense' : 'income'}));
+  }, [typeToggle]);
+  
   const handleTypeChange = () => {
-    type === 'expense' ? setType('income') : setType('expense');
+    typeToggle ? setTypeToggle(false) : setTypeToggle(true);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    addTransaction(transaction);
+    setTransaction(newTransaction);
     e.currentTarget.reset();
   };
+
+
 
   const [transactions] = useState([
     { id: 1, category: 'Food', amount: 150 },
@@ -26,6 +45,8 @@ export function TransactionPage({ accounts }) {
     { id: 3, category: 'Shopping', amount: 120 },
     { id: 4, category: 'Food', amount: 119 },
   ]);
+
+  
 
   return (
     <>
@@ -57,26 +78,20 @@ export function TransactionPage({ accounts }) {
               {/* <p>What's up vallnila face!</p> */}
               <div className="input-container">
                 <button 
+                style={{backgroundColor: typeToggle ? '#f75555' : '#72c060'}}
                   className="trans-type" 
                   onClick={handleTypeChange}
                   type="button"
                 >
-                  {type === 'expense' ? <BanknoteArrowDown /> : <BanknoteArrowUp />}
+                  {typeToggle ? <BanknoteArrowDown /> : <BanknoteArrowUp />}
                 </button>
               
-                <select id="category">
-                  <option value="food-drink">Food & Drink</option>
-                  <option value="transportation">Transportation</option>
-                  <option value="entertainment">Entertainment</option>
-                  <option value="shopping">Shopping</option>
-                  <option value="investment">Investment</option>
-                  <option value="health-fitness">Health & Fitness</option>
-                  <option value="education">Education</option>
-                  <option value="travel">Travel</option>
-                  <option value="personal-care">Personal Care</option>
-                  <option value="gifts-donations">Gifts & Donations</option>
-                  <option value="utilities">Utilities</option>
-                  <option value="other">Other</option>
+                <select id="category" value={transaction.category} onChange={(e) => {
+                  setTransaction(cur => ({...cur, category: e.target.value}))}
+                }>
+                  {categories.map((category) => {
+                    return <option key={category.id} value={category.id}>{category.name}</option>
+                  })}
                 </select>
               </div>
 
@@ -85,11 +100,20 @@ export function TransactionPage({ accounts }) {
                   id="amount" 
                   type="number" 
                   placeholder="Amount" 
-                  value={amount}
+                  value={transaction.amount}
                   onKeyDown={numberInput}
-                  onChange={(e) => setAmount(e.target.value)}
+                  onChange={(e) => {
+                    setTransaction(cur => ({...cur, amount: Number(e.target.value)}));
+                  }}
                   autoComplete="off"/>
-                <input id="note" type="text" placeholder="Note" autoComplete="off"/>
+                <input 
+                  id="note" 
+                  type="text" 
+                  placeholder="Note" 
+                  onChange={(e) => {
+                    setTransaction(cur => ({...cur, note: e.target.value}));
+                  }}
+                  autoComplete="off" />
 
                 <button className="add-plus" type="submit">
                   <Plus />
@@ -109,16 +133,6 @@ export function TransactionPage({ accounts }) {
           </div>
         </div>
 
-        {/* <CurrentAccount accounts={accounts} /> */}
-
-        {/* <div className="current-mission">
-          max spend amount from goal appear here
-          as a progress-bar
-          if spent over max, display pig dead and mission fail.try again next month/week etc
-          goal can set as a level.
-        </div> */}
-        piggy's trick! try to use bank account for transactions to prevent physical money loss🤯
-
         <div className="trans-history-container">
           <div className="list-container">
             <div className="trans-history">
@@ -126,10 +140,10 @@ export function TransactionPage({ accounts }) {
                 <div>
                   <p className="name">Transactions History</p>
                   <select className="filter">
-                    <option value="day">Most Recent</option>
-                    <option value="week">Most Spent</option>
-                    <option value="year">Least Spent</option>
-                    <option value="month">Category</option>
+                    <option value="most-recent">Most Recent</option>
+                    <option value="most-spent">Most Spent</option>
+                    <option value="least-spent">Least Spent</option>
+                    <option value="category">Category</option>
                     <option value="all">All</option>
                   </select>
                 </div>

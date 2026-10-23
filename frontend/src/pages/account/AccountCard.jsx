@@ -31,7 +31,7 @@ export function AccountCard({ accounts, changeCurrentAccount }) {
                   </div>
                 </div>
 
-                <p className="account-balance">{account.currency}{money(account.income - account.expense)}</p>
+                <p className="account-balance">{account.currency}{money(account.initialBalance + account.income - account.expense)}</p>
                 
                 <div className="account-total">
                   <div className="account-total-income">
