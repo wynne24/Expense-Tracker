@@ -3,10 +3,9 @@ import { AccountForm } from './AccountForm'
 import { AccountCard } from './AccountCard'
 import { AccountHistory } from './AccountHistory'
 import { Plus } from 'lucide-react'
-import { useRef, useEffect } from 'react'
-import { save } from '../../utils/localStorage'
+import { useRef } from 'react'
 
-export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
+export function AccountPage({ addAccount, changeCurrentAccount, accounts, transactions }) {
   const dialogRef = useRef(null);
 
   const addAccountForm = () => {
@@ -34,7 +33,7 @@ export function AccountPage({ addAccount, changeCurrentAccount, accounts }) {
 
         <AccountCard accounts={accounts} changeCurrentAccount={changeCurrentAccount} />
 
-        <AccountHistory accounts={accounts} />
+        <AccountHistory accounts={accounts} transactions={transactions} />
       </main>
     </>
   );

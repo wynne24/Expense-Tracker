@@ -36,7 +36,7 @@ export function ExpensePieChart({ transactions = [] }) {
         ],
         borderWidth: 2,
         borderColor: textColor,
-        hoverOffset: 20,
+        hoverOffset: 4,
       },
     ],
   };

@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
 export function idToName(id) {
-  return id.replaceAll("-", " ").replace(/\b\w/g, st => st.toUpperCase())
+  return id.replaceAll("-", " ") .replace(/\b\w/g, st => st.toUpperCase());
 }
 
 export function money(number) {

@@ -63,11 +63,13 @@ function App() {
         <Route path="accounts" element={
           <AccountPage
             accounts={accounts} 
+            transactions={transactions}
             addAccount={addAccount}
             changeCurrentAccount={changeCurrentAccount} />} />
         <Route path="transactions" element={
           <TransactionPage 
             accounts={accounts}
+            transactions={transactions}
             addTransaction={addTransaction}
           />} />
         <Route path="goals" element={<GoalPage />} />

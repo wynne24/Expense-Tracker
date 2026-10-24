@@ -3,28 +3,22 @@ import { TransactionList } from '../../components/TransactionList'
 import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ExpensePieChart } from '../../components/PieChart.jsx'
-import { categories } from '../../data/category.js'
+import { expenseCategories, incomeCategories } from '../../data/category.js'
 import './TransactionPage.css'
+import { accountIcons } from '../../assets/Icons.jsx'
 
-const newTransaction = {
-  id: '',
-  type: 'expense',
-  accountId: '',
-  amount: '',
-  category: 'food-drink',
-  note: "",
-  date: '',
-};
-
-export function TransactionPage({ accounts, addTransaction }) {
+export function TransactionPage({ addTransaction, transactions, accounts }) {
   const 
   [typeToggle, setTypeToggle] = useState(true),
-  [transaction, setTransaction] = useState(newTransaction);
+  [transaction, setTransaction] = useState({});
   
   useEffect(() => {
-    setTransaction(cur => ({...cur, type: typeToggle ? 'expense' : 'income'}));
+    setTransaction(cur => ({...cur, 
+      type: typeToggle ? 'expense' : 'income',
+      category: typeToggle ? 'food-&-drink' : 'salary',
+    }));
   }, [typeToggle]);
-  
+
   const handleTypeChange = () => {
     typeToggle ? setTypeToggle(false) : setTypeToggle(true);
   };
@@ -36,17 +30,6 @@ export function TransactionPage({ accounts, addTransaction }) {
     setTransaction(newTransaction);
     e.currentTarget.reset();
   };
-
-
-
-  const [transactions] = useState([
-    { id: 1, category: 'Food', amount: 150 },
-    { id: 2, category: 'Transport', amount: 75 },
-    { id: 3, category: 'Shopping', amount: 120 },
-    { id: 4, category: 'Food', amount: 119 },
-  ]);
-
-  
 
   return (
     <>
@@ -78,7 +61,7 @@ export function TransactionPage({ accounts, addTransaction }) {
               {/* <p>What's up vallnila face!</p> */}
               <div className="input-container">
                 <button 
-                style={{backgroundColor: typeToggle ? '#f75555' : '#72c060'}}
+                  style={{backgroundColor: typeToggle ? '#f75555' : '#72c060'}}
                   className="trans-type" 
                   onClick={handleTypeChange}
                   type="button"
@@ -89,9 +72,12 @@ export function TransactionPage({ accounts, addTransaction }) {
                 <select id="category" value={transaction.category} onChange={(e) => {
                   setTransaction(cur => ({...cur, category: e.target.value}))}
                 }>
-                  {categories.map((category) => {
+                  {typeToggle ? (expenseCategories.map((category) => {
                     return <option key={category.id} value={category.id}>{category.name}</option>
-                  })}
+                  })
+                  ) : (incomeCategories.map((category) => {
+                    return <option key={category.id} value={category.id}>{category.name}</option>
+                  }))}
                 </select>
               </div>
 
@@ -150,8 +136,9 @@ export function TransactionPage({ accounts, addTransaction }) {
 
                 <p>-$300.00</p>
               </div>
+              
 
-              <TransactionList />
+              <TransactionList transactions={transactions} accounts={accounts} />
             </div>
           </div>
 

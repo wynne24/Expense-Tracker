@@ -1,31 +1,58 @@
-import { Pizza, NotebookPen } from 'lucide-react'
+import { NotebookPen } from 'lucide-react'
+import { money, idToName } from '../utils/format'
+import { getIcon, accountIcons, categoryIcons } from '../assets/Icons'
+import { incomeCategories, expenseCategories } from '../data/category'
 import './TransactionList.css';
 
-export function TransactionList() {
+export function TransactionList({ accounts, transactions }) {
+  
+  const getAccountById = (accountId) => {
+    return accounts.find(acc => acc.id === accountId);
+  }
+
+  const getColoryById = (transType, id) => {
+    const category = transType === 'income' ? 
+      incomeCategories.find(cat => cat.id === id) :
+      expenseCategories.find(cat => cat.id === id);
+    return category?.color;
+  }
+
   return (
-    <ul className="list">
-      <li>
-        <div className="list-detail">
-          <div className="category">
-            <Pizza />
-            <p >Food & Drink</p>
-          </div>
+      <ul className="list">
+        {transactions.map((trans) => {
+          return (
+            <li key={trans.id}>
+              <div className="list-detail">
+                <div className="category">
+                  {getIcon(trans.category, categoryIcons, getColoryById(trans.type, trans.category))}
+                  <p >{idToName(trans.category)}</p>
+                </div>
 
-          <div className="note">
-            <NotebookPen />
-            <p>McDonald's</p>
-          </div>
-        </div>
+                <div className="note">
+                  <NotebookPen />
+                  <p>{trans.note}</p>
+                </div>
+              </div>
 
-        <div>
-          <div className="note">
-            <Pizza />
-            <p>Wallet name</p>
-          </div>
+              <div>
+                <div className="note">
+                  {getIcon(getAccountById(trans.accountId).icon, accountIcons)}
+                  <p>{getAccountById(trans.accountId).name}</p>
+                </div>
 
-          <p className="transaction">-$269.00</p>
-        </div>
-      </li>
-    </ul>
+     
+                <p 
+                  style={{color: trans.type === 'income' ? '#77ad77' : '#be8080'}}
+                  className="transaction">
+                    {trans.type === 'income' ? '+' : '-'}
+                    {getAccountById(trans.accountId).currency}
+                    {money(trans.amount)}
+                </p>
+           
+              </div>
+            </li>
+          );
+        })}
+     </ul>
   );
 }

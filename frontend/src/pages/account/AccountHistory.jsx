@@ -2,7 +2,7 @@ import './AccountHistory.css'
 import { money } from '../../utils/format'
 import { TransactionList } from '../../components/TransactionList'
 
-export function AccountHistory({ accounts }) {
+export function AccountHistory({ accounts, transactions }) {
   return (
     <div className="history-container">
       <div className="list-container">
@@ -22,7 +22,7 @@ export function AccountHistory({ accounts }) {
             <p>-$200.00</p>
           </div>
 
-          <TransactionList />
+          <TransactionList accounts={accounts} transactions={transactions} />
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export function AccountHistory({ accounts }) {
                 </div>
               </div>
 
-              <TransactionList />
+              <TransactionList accounts={accounts} transactions={transactions} />
             </div>
           );
         })}
