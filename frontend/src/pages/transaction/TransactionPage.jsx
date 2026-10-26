@@ -1,34 +1,48 @@
-import { numberInput } from '../../utils/strict.js'
-import { TransactionList } from '../../components/TransactionList'
-import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { ExpensePieChart } from '../../components/PieChart.jsx'
-import { expenseCategories, incomeCategories } from '../../data/category.js'
-import './TransactionPage.css'
-import { accountIcons } from '../../assets/Icons.jsx'
+import { numberInput } from "../../utils/strict.js";
+import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from "lucide-react";
+import { useState, useRef } from "react";
+import { expenseCategories, incomeCategories } from "../../data/category.js";
+import "./TransactionPage.css";
+import { TransactionHistory } from "./TransactionHistory.jsx";
 
-export function TransactionPage({ addTransaction, transactions, accounts }) {
-  const 
-  [typeToggle, setTypeToggle] = useState(true),
-  [transaction, setTransaction] = useState({});
-  
-  useEffect(() => {
-    setTransaction(cur => ({...cur, 
-      type: typeToggle ? 'expense' : 'income',
-      category: typeToggle ? 'food-&-drink' : 'salary',
-    }));
-  }, [typeToggle]);
+export function TransactionPage({
+  addTransaction,
+  transactions,
+  accounts,
+  theme,
+}) {
+  const [typeToggle, setTypeToggle] = useState(true),
+    [transaction, setTransaction] = useState({
+      type: "expense",
+      amount: "",
+      note: "",
+      category: "food-&-drink",
+    });
+
+  const inputRef = useRef(null);
 
   const handleTypeChange = () => {
-    typeToggle ? setTypeToggle(false) : setTypeToggle(true);
+    const changed = !typeToggle;
+
+    setTypeToggle(changed);
+    setTransaction((cur) => ({
+      ...cur,
+      type: changed ? "expense" : "income",
+      category: changed ? "food-&-drink" : "salary",
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!transaction.amount) {
+      inputRef.current.focus();
+      return;
+    }
+
     addTransaction(transaction);
-    setTransaction(newTransaction);
-    e.currentTarget.reset();
+    setTransaction((cur) => ({ ...cur, amount: "", note: "" }));
+    inputRef.current.focus();
   };
 
   return (
@@ -54,58 +68,82 @@ export function TransactionPage({ addTransaction, transactions, accounts }) {
 
         <div className="trans-container">
           <div className="trans-input-container">
-            <form 
-              className="add-trans"
-              onSubmit={handleSubmit}
-            >
+            <form className="add-trans" onSubmit={handleSubmit}>
               {/* <p>What's up vallnila face!</p> */}
               <div className="input-container">
-                <button 
-                  style={{backgroundColor: typeToggle ? '#f75555' : '#72c060'}}
-                  className="trans-type" 
+                <button
+                  style={{
+                    backgroundColor: typeToggle ? "#f75555" : "#72c060",
+                  }}
+                  className="trans-type"
                   onClick={handleTypeChange}
                   type="button"
                 >
                   {typeToggle ? <BanknoteArrowDown /> : <BanknoteArrowUp />}
                 </button>
-              
-                <select id="category" value={transaction.category} onChange={(e) => {
-                  setTransaction(cur => ({...cur, category: e.target.value}))}
-                }>
-                  {typeToggle ? (expenseCategories.map((category) => {
-                    return <option key={category.id} value={category.id}>{category.name}</option>
-                  })
-                  ) : (incomeCategories.map((category) => {
-                    return <option key={category.id} value={category.id}>{category.name}</option>
-                  }))}
+
+                <select
+                  id="category"
+                  value={transaction.category}
+                  onChange={(e) => {
+                    setTransaction((cur) => ({
+                      ...cur,
+                      category: e.target.value,
+                    }));
+                  }}
+                >
+                  {typeToggle
+                    ? expenseCategories.map((category) => {
+                        return (
+                          <option key={category.id} value={category.id}>
+                            {category.name}
+                          </option>
+                        );
+                      })
+                    : incomeCategories.map((category) => {
+                        return (
+                          <option key={category.id} value={category.id}>
+                            {category.name}
+                          </option>
+                        );
+                      })}
                 </select>
               </div>
 
               <div className="input-container">
-                <input 
-                  id="amount" 
-                  type="number" 
-                  placeholder="Amount" 
+                <input
+                  ref={inputRef}
+                  id="amount"
+                  type="number"
+                  placeholder="Amount"
                   value={transaction.amount}
                   onKeyDown={numberInput}
                   onChange={(e) => {
-                    setTransaction(cur => ({...cur, amount: Number(e.target.value)}));
+                    setTransaction((cur) => ({
+                      ...cur,
+                      amount: parseFloat(e.target.value),
+                    }));
                   }}
-                  autoComplete="off"/>
-                <input 
-                  id="note" 
-                  type="text" 
-                  placeholder="Note" 
+                  autoComplete="off"
+                />
+                <input
+                  id="note"
+                  type="text"
+                  placeholder="Note"
+                  value={transaction.note}
                   onChange={(e) => {
-                    setTransaction(cur => ({...cur, note: e.target.value}));
+                    setTransaction((cur) => ({
+                      ...cur,
+                      note: e.target.value,
+                    }));
                   }}
-                  autoComplete="off" />
+                  autoComplete="off"
+                />
 
                 <button className="add-plus" type="submit">
                   <Plus />
                 </button>
               </div>
-
             </form>
           </div>
 
@@ -119,40 +157,11 @@ export function TransactionPage({ addTransaction, transactions, accounts }) {
           </div>
         </div>
 
-        <div className="trans-history-container">
-          <div className="list-container">
-            <div className="trans-history">
-              <div className="list-header">
-                <div>
-                  <p className="name">Transactions History</p>
-                  <select className="filter">
-                    <option value="most-recent">Most Recent</option>
-                    <option value="most-spent">Most Spent</option>
-                    <option value="least-spent">Least Spent</option>
-                    <option value="category">Category</option>
-                    <option value="all">All</option>
-                  </select>
-                </div>
-
-                <p>-$300.00</p>
-              </div>
-              
-
-              <TransactionList transactions={transactions} accounts={accounts} />
-            </div>
-          </div>
-
-          <div className="list-container">
-            <div className="dashboard-content">
-              <h2>Overview Dashboard</h2>
-              
-              {/* Render the chart and pass the live state */}
-              <div className="widgets-grid">
-                <ExpensePieChart transactions={transactions} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <TransactionHistory
+          transactions={transactions}
+          accounts={accounts}
+          theme={theme}
+        />
       </main>
     </>
   );

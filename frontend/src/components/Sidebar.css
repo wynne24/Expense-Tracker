@@ -1,6 +1,7 @@
 /* -------------------------- SIDEBAR */
 aside {
-  height: calc(100vh - 20px);
+  z-index: 100;
+  height: auto;
   padding: 10px;
 
   display: flex;
@@ -9,6 +10,7 @@ aside {
   grid-area: sidebar;
   position: fixed;
   top: 10px;
+  bottom: 10px;
 
   background-color: var(--container-color);
   border-radius: 12px;

@@ -1,20 +1,13 @@
 import { NotebookPen } from 'lucide-react'
 import { money, idToName } from '../utils/format'
 import { getIcon, accountIcons, categoryIcons } from '../assets/Icons'
-import { incomeCategories, expenseCategories } from '../data/category'
+import { getColor } from '../utils/get'
 import './TransactionList.css';
 
 export function TransactionList({ accounts, transactions }) {
   
   const getAccountById = (accountId) => {
     return accounts.find(acc => acc.id === accountId);
-  }
-
-  const getColoryById = (transType, id) => {
-    const category = transType === 'income' ? 
-      incomeCategories.find(cat => cat.id === id) :
-      expenseCategories.find(cat => cat.id === id);
-    return category?.color;
   }
 
   return (
@@ -24,18 +17,20 @@ export function TransactionList({ accounts, transactions }) {
             <li key={trans.id}>
               <div className="list-detail">
                 <div className="category">
-                  {getIcon(trans.category, categoryIcons, getColoryById(trans.type, trans.category))}
+                  {getIcon(trans.category, categoryIcons, getColor(trans.type, trans.category))}
                   <p >{idToName(trans.category)}</p>
                 </div>
 
-                <div className="note">
+                {trans.note &&
+                <div className="note trans-note">
                   <NotebookPen />
                   <p>{trans.note}</p>
                 </div>
+                }
               </div>
 
               <div>
-                <div className="note">
+                <div className="note use-account">
                   {getIcon(getAccountById(trans.accountId).icon, accountIcons)}
                   <p>{getAccountById(trans.accountId).name}</p>
                 </div>

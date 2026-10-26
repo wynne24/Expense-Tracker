@@ -14,15 +14,23 @@ import dayjs from 'dayjs'
 import './assets/root.css'
 
 function App() {
+  const [theme, setTheme] = useState(load('theme') || 'light');
   const [accounts, setAccounts] = useState(load('accounts') || []);
   const [transactions, setTransactions] = useState(load('transactions') || [])
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    save('theme', theme);
     save('accounts', accounts);
-    console.log(accounts);
     save('transactions', transactions)
+    console.log(accounts);
     console.log(transactions);
-  }, [accounts, transactions])
+  }, [theme, accounts, transactions])
+
+  // Theme
+  const toggleTheme = () => {
+    setTheme((cur) => cur === "light" ? "dark" : "light");
+  }
 
   // Account
   const addAccount = (account) => {
@@ -56,7 +64,7 @@ function App() {
     <>
       <Sidebar />
 
-      <Header />
+      <Header theme={theme} toggleTheme={toggleTheme} />
     
       <Routes>
         <Route index element={<HomePage />} />
@@ -71,6 +79,7 @@ function App() {
             accounts={accounts}
             transactions={transactions}
             addTransaction={addTransaction}
+            theme={theme}
           />} />
         <Route path="goals" element={<GoalPage />} />
         <Route path="dashboard" element={<DashboardPage />} />

@@ -6,5 +6,4 @@ main .card {
   border-radius: 12px;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
-  transition: background-color 0.3s ease;
 }

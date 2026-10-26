@@ -1,0 +1,42 @@
+
+/* Chart */
+.donut-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: var(--container-color);
+  height: calc(100% - 20px);
+
+  transition: background-color 0.3s ease;
+}
+
+.chart-header {
+  display: grid;
+  grid-template-columns: 40px 120px;
+  align-items: center;
+  gap: 10px;
+}
+.chart-header .trans-type {
+  height: 20px;
+}
+
+.donut-chart p {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.donut-container {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.donut {
+  min-height: 400px;
+}
+

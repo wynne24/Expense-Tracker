@@ -5,9 +5,10 @@
   --container-color: rgb(255, 255, 255);
   --container-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
   --text-primary: rgb(0, 0, 0 ,0.87);
-  --text-secondary: rgb(0, 0, 0 ,0.60);
+  --text-secondary: rgba(0, 0, 0, 0.6);
   --text-disabled: rgb(0, 0, 0 ,0.38);
   --list-line: rgb(0, 0, 0 ,0.1);
+  --btn: rgb(232, 232, 243);
   --btn-hover: rgb(235, 235, 245);
 
 
@@ -40,10 +41,11 @@
   --container-color: rgb(30, 30, 40);
   --container-shadow: 0px 0px 3px rgba(255, 255, 255, 0.2);
   --text-primary: rgb(255, 255, 255 ,0.87);
-  --text-secondary: rgb(255, 255, 255 ,0.60);
+  --text-secondary: rgba(255, 255, 255, 0.6);
   --text-disabled: rgb(255, 255, 255 ,0.38);
   --list-line: rgb(255, 255, 255 ,0.1);
 
+  --btn: rgb(50, 50, 60);
   --btn-hover: rgb(60, 60, 70);
   --btn-shadow: 0px 0px 5px rgba(255, 255, 255, 0.4);
 }

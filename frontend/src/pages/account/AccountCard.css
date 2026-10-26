@@ -19,11 +19,6 @@
   gap: 10px;
   height: calc(200px - 20px);
   width: calc(100% - 20px);
-  transition: background-color 0.3s ease;
-
-  /* Handle scrollbar */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 
 /* Card */

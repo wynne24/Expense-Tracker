@@ -1,8 +1,11 @@
 import './AccountHistory.css'
-import { money } from '../../utils/format'
+import { money, total } from '../../utils/format'
+import { getTxSum, getCur } from '../../utils/get'
 import { TransactionList } from '../../components/TransactionList'
 
 export function AccountHistory({ accounts, transactions }) {
+
+
   return (
     <div className="history-container">
       <div className="list-container">
@@ -19,7 +22,7 @@ export function AccountHistory({ accounts, transactions }) {
               </select>
             </div>
 
-            <p>-$200.00</p>
+            <p>{total(getCur(accounts).currency, getTxSum(transactions))}</p>
           </div>
 
           <TransactionList accounts={accounts} transactions={transactions} />
@@ -43,7 +46,7 @@ export function AccountHistory({ accounts, transactions }) {
                     <option value="">Year</option>
                   </select>
                 </div>
-      
+                
                 <div className="income-expense">
                   <div>
                     <p className="sub-text">Income</p>
@@ -55,12 +58,15 @@ export function AccountHistory({ accounts, transactions }) {
                   </div>
                   <div>
                     <p className="sub-text">Total</p>
-                    <p className="total">{account.currency}{money(account.income - account.expense)}</p>
+                    <p className="total">{total(account.currency, getTxSum(transactions))}</p>
                   </div>
                 </div>
               </div>
-
-              <TransactionList accounts={accounts} transactions={transactions} />
+              
+              <TransactionList 
+                accounts={accounts} 
+                transactions={transactions.filter(trans => trans.accountId === account.id)} 
+              />
             </div>
           );
         })}

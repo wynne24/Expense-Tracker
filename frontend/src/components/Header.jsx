@@ -1,18 +1,7 @@
 import './Header.css'
 import { ChevronLeft, ChevronRight, Moon, Sun, CircleUserRound } from 'lucide-react'
-import { useState, useEffect } from 'react'
 
-export function Header() {
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || "light");
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((cur) => cur === "light" ? "dark" : "light");
-  }
+export function Header({ theme, toggleTheme }) {
 
   return (
     <nav>
