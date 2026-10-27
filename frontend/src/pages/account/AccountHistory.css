@@ -1,7 +1,8 @@
 
 .history-container {
   display: grid;
-  height: calc(100% - 20px);
+  flex: 1;
+  min-height: 0;
   grid-template-columns: 40% minmax(0, 1fr);
   box-sizing: border-box;
   gap: 10px;
@@ -13,7 +14,6 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--container-shadow);
-  transition: all 0.3s ease;
 
   display: flex;
   flex-direction: column;
@@ -26,55 +26,6 @@
     gap: 10px;
   }
 }
-.list-header {
-  color: var(--btn-text);
-  background-color: var(--header-purple);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: calc(35px - 20px);
-  padding: 10px;
-  font-weight: 600;
-}
-.list-header .name {
-  gap: 5px;
-  font-weight: 600;
-}
-.list-header .sub-text {
-  color: var(--btn-secondary);
-  font-size: 14px;
-  margin: 2px 10px 0 0;
-  font-weight: normal;
-}
-.list-header .filter {
-  border: none;
-  border-radius: 12px;
-  padding: 2px;
-  color: var(--text-secondary);
-  background-color: var(--container-color);
-  transition: all 0.3s ease;
-  /* appearance: none; */
-}
-.list-header .filter:focus {
-  outline: 2px solid var(--purpink);
-}
-.list-header .income-expense {
-  justify-content: space-between;
-
-  .total-income {
-    color: var(--up);
-  }
-  .total-expense {
-    color: var(--down);
-  }
-  .sub-text {
-    margin: 3px 0 0 0;
-  }
-  div {
-    gap: 5px;
-  }
-}
-
 .account-list {
   flex: 1;
 }
@@ -87,20 +38,6 @@
     grid-template-columns: 1fr;
   }
 
-  .list-header {
-    overflow-x: auto;
-    overflow-y: hidden;
-    flex-wrap: nowrap;
-
-    /* Handle scrollbar */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    
-    p {
-      flex: 0 0 auto;
-    }
-  }
-
   .total-income,
   .total-expense {
     display: none;
@@ -108,11 +45,5 @@
 
   .sub-text {
     display: none;
-  }
-}
-
-@media (min-width: 701px) {
-  .history-container {
-    max-height: 305px;
   }
 }

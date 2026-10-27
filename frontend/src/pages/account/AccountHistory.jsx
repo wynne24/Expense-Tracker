@@ -1,18 +1,16 @@
-import './AccountHistory.css'
-import { money, total } from '../../utils/format'
-import { getTxSum, getCur } from '../../utils/get'
-import { TransactionList } from '../../components/TransactionList'
+import "./AccountHistory.css";
+import { money, total } from "../../utils/format";
+import { getTxSum, getCur } from "../../utils/get";
+import { TransactionList } from "../../components/TransactionList";
 
 export function AccountHistory({ accounts, transactions }) {
-
-
   return (
     <div className="history-container">
       <div className="list-container">
         <div className="today-list">
           <div className="list-header">
-            <div className="name">
-              <p>Nov 13</p>
+            <div>
+              <p className="name">Nov 13</p>
               <p className="sub-text">Today</p>
 
               <select className="filter">
@@ -32,43 +30,38 @@ export function AccountHistory({ accounts, transactions }) {
       <div className="list-container">
         {accounts.map((account) => {
           if (account.current === true)
-          return (
-            <div key={account.id} className="account-list">
-              <div className="list-header">
-                <div className="name">
-                  <p>{account.name}</p>
-                  <p className="sub-text">Transactions</p>
-                  <select className="filter">
-                    <option value="">All</option>
-                    <option value="">Day</option>
-                    <option value="">Week</option>
-                    <option value="">Month</option>
-                    <option value="">Year</option>
-                  </select>
-                </div>
-                
-                <div className="income-expense">
+            return (
+              <div key={account.id} className="account-list">
+                <div className="list-header">
                   <div>
-                    <p className="sub-text">Income</p>
-                    <p className="total-income">+{account.currency}{money(account.income)}</p>
+                    <p className="name">{account.name}</p>
+                    <p className="sub-text">Transactions</p>
+                    <select className="filter">
+                      <option value="">All</option>
+                      <option value="">Day</option>
+                      <option value="">Week</option>
+                      <option value="">Month</option>
+                      <option value="">Year</option>
+                    </select>
                   </div>
-                  <div>
-                    <p className="sub-text">Expense</p>
-                    <p className="total-expense">-{account.currency}{money(account.expense)}</p>
-                  </div>
-                  <div>
-                    <p className="sub-text">Total</p>
-                    <p className="total">{total(account.currency, getTxSum(transactions))}</p>
+
+                  <div className="income-expense">
+                    <div>
+                      <p className="total">
+                        {total(account.currency, getTxSum(transactions))}
+                      </p>
+                    </div>
                   </div>
                 </div>
+
+                <TransactionList
+                  accounts={accounts}
+                  transactions={transactions.filter(
+                    (trans) => trans.accountId === account.id,
+                  )}
+                />
               </div>
-              
-              <TransactionList 
-                accounts={accounts} 
-                transactions={transactions.filter(trans => trans.accountId === account.id)} 
-              />
-            </div>
-          );
+            );
         })}
       </div>
     </div>

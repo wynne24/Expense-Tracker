@@ -12,7 +12,7 @@ export function TransactionList({ accounts, transactions }) {
 
   return (
       <ul className="list">
-        {transactions.map((trans) => {
+        {transactions.length > 0 ? transactions.map((trans) => {
           return (
             <li key={trans.id}>
               <div className="list-detail">
@@ -47,7 +47,7 @@ export function TransactionList({ accounts, transactions }) {
               </div>
             </li>
           );
-        })}
+        }) : <div className="no-account">Nothing here...🥲</div>}
      </ul>
   );
 }
