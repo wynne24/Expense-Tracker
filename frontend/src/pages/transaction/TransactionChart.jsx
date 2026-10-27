@@ -6,10 +6,10 @@ import { useState } from "react";
 import "./TransactionChart.css";
 
 export function TransactionChart({ transactions, accounts, theme }) {
-  const [chartType, setChartType] = useState(true);
+  const [chartType, setChartType] = useState('expense');
 
   const expenseTrans = transactions
-    .filter((trans) => trans.type === "expense")
+    .filter((trans) => trans.type === chartType)
     .reduce((acc, trans) => {
       const name = idToName(trans.category);
 
@@ -22,7 +22,7 @@ export function TransactionChart({ transactions, accounts, theme }) {
     }, {});
 
     const handleChartTypeChange = () => {
-      chartType ? setChartType(false) : setChartType(true);
+      chartType === 'expense' ? setChartType('income') : setChartType('expense');
     }
 
   return (
@@ -30,14 +30,14 @@ export function TransactionChart({ transactions, accounts, theme }) {
       <div className="donut-chart">
         <div className="chart-header">
           <button 
-            style={{backgroundColor: chartType ? '#f75555' : '#72c060'}}
+            style={{backgroundColor: chartType === 'expense' ? '#f75555' : '#72c060'}}
             className="trans-type" 
             onClick={handleChartTypeChange}
             type="button"
             >
-            {chartType ? <TrendingDown /> : <TrendingUp />}
+            {chartType === 'expense' ? <TrendingDown /> : <TrendingUp />}
           </button>
-          <p>{chartType ? 'Expense' : 'Income'} Chart</p>
+          <p>{chartType === 'expense' ? 'Expense' : 'Income'} Chart</p>
         </div>
 
         <div className="donut-container">

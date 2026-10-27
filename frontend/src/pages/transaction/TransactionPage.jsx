@@ -2,8 +2,9 @@ import { numberInput } from "../../utils/strict.js";
 import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from "lucide-react";
 import { useState, useRef } from "react";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
-import "./TransactionPage.css";
 import { TransactionHistory } from "./TransactionHistory.jsx";
+import dayjs from "dayjs";
+import "./TransactionPage.css";
 
 export function TransactionPage({
   addTransaction,
@@ -12,6 +13,7 @@ export function TransactionPage({
   theme,
 }) {
   const [typeToggle, setTypeToggle] = useState(true),
+    [activeTimeframe, setActiveTimeframe] = useState(transactions),
     [transaction, setTransaction] = useState({
       type: "expense",
       amount: "",
@@ -45,6 +47,31 @@ export function TransactionPage({
     inputRef.current.focus();
   };
 
+  const filterByTimeframe = (val) => {
+    const now = dayjs();
+
+    return transactions.filter((trans) => {
+      const listDate = dayjs(trans.date);
+
+      switch (val) {
+        case "day":
+          return listDate.isSame(now, "day");
+        case "week":
+          return (
+            listDate.isAfter(now.startOf("week")) ||
+            listDate.isSame(now.startOf("week"))
+          );
+        case "month":
+          return listDate.isSame(now, "month");
+        case "year":
+          return listDate.isSame(now, "year");
+        case "all":
+        default:
+          return true;
+      }
+    });
+  };
+
   return (
     <>
       <title>Transactions</title>
@@ -56,12 +83,14 @@ export function TransactionPage({
             <p>Let's sprikle some richeness. ✨</p>
           </div>
 
-          <select className="timeframes">
+          <select
+            className="timeframes"
+            onChange={(e) => setActiveTimeframe(filterByTimeframe((e.target.value)))}
+          >
             <option value="day">Day</option>
             <option value="week">Week</option>
             <option value="month">Month</option>
             <option value="year">Year</option>
-            <option value="ytd">YTD</option>
             <option value="all">All</option>
           </select>
         </div>
@@ -158,7 +187,7 @@ export function TransactionPage({
         </div>
 
         <TransactionHistory
-          transactions={transactions}
+          transactions={activeTimeframe}
           accounts={accounts}
           theme={theme}
         />
