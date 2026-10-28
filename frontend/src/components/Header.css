@@ -30,13 +30,24 @@ nav .left-sec {
   color: var(--text-primary);
   transition: color 0.3s ease;
 }
+nav .acc-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: bold;
+}
 /* Icons */
 .chevron-left, .chevron-right {
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 24px;
   width: 24px;
+  border: none;
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.15s;
@@ -54,19 +65,19 @@ nav .right-sec {
   gap: 15px;
 }
 /* Select */
-.right-sec select {
-  appearance: none;
-  -webkit-appearance: none;
+nav .right-sec .acc-balance {
+  font-size: 14px;
+  font-weight: bold;
   border: none;
   border-radius: 8px;
   padding: 6px 10px;
   text-align: center;
   background-color: rgb(205, 218, 252);
   box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
 }
-.right-sec select:hover {
-  opacity: 80%;
+
+nav .acc-type {
+  color: var(--text-secondary);
 }
 
 /* Theme Switcher */

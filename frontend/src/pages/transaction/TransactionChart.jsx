@@ -5,7 +5,7 @@ import { TrendingUp, TrendingDown } from 'lucide-react'
 import { useState } from "react";
 import "./TransactionChart.css";
 
-export function TransactionChart({ transactions, accounts, theme }) {
+export function TransactionChart({ transactions, accounts, theme, curAccountIndex }) {
   const [chartType, setChartType] = useState('expense');
 
   const expenseTrans = transactions
@@ -43,6 +43,7 @@ export function TransactionChart({ transactions, accounts, theme }) {
         <div className="donut-container">
           <div className="donut">
             <ExpenseDonutChart
+              curAccountIndex={curAccountIndex}
               expenseTrans={expenseTrans}
               accounts={accounts}
               theme={theme}

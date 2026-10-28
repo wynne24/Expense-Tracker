@@ -5,7 +5,9 @@ import { AccountHistory } from './AccountHistory'
 import { Plus } from 'lucide-react'
 import { useRef } from 'react'
 
-export function AccountPage({ addAccount, changeCurrentAccount, accounts, transactions }) {
+export function AccountPage({ addAccount, changeCurAccount, accounts, transactions, curAccountIndex }) {
+  const accountTrans = transactions.filter(trans => trans.accountId === accounts[curAccountIndex].id)
+  
   const dialogRef = useRef(null);
 
   const addAccountForm = () => {
@@ -31,9 +33,9 @@ export function AccountPage({ addAccount, changeCurrentAccount, accounts, transa
 
         <AccountForm dialogRef={dialogRef} addAccount={addAccount} />
 
-        <AccountCard accounts={accounts} changeCurrentAccount={changeCurrentAccount} />
+        <AccountCard accounts={accounts} changeCurAccount={changeCurAccount} curAccountIndex={curAccountIndex} />
 
-        <AccountHistory accounts={accounts} transactions={transactions} />
+        <AccountHistory accounts={accounts} transactions={accountTrans} curAccountIndex={curAccountIndex} />
       </main>
     </>
   );

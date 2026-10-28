@@ -1,46 +1,55 @@
 import { money, idToName } from "../utils/format";
 import { getIcon, accountIcons } from "../assets/Icons";
-import './CurrentAccount.css'
+import "./CurrentAccount.css";
 
-export function CurrentAccount({ accounts }) {
+export function CurrentAccount({ accounts, curAccountIndex }) {
+  const acc = accounts[curAccountIndex];
 
   return (
     <div className="current-account">
-      {accounts.length > 0 ? accounts.map((account) => {
-        if (account.current === true)
-          return (
-            <div key={account.id} className="account-card">
-              <div className="account-header">
-                <div className="header-left-sec">
-                  <div>
-                    {getIcon(account.icon, accountIcons)}
-                    <p className="account-name">{account.name}</p>
-                  </div>
-                  <div>
-                    <p className="text-main">Account type -</p>
-                    <p>{idToName(account.type)}</p>
-                  </div>
-                </div>
-
-                <span>Current</span>
+      {acc ? (
+        <div key={acc.id} className="account-card">
+          <div className="account-header">
+            <div className="header-left-sec">
+              <div>
+                {getIcon(acc.icon, accountIcons)}
+                <p className="account-name">{acc.name}</p>
               </div>
-
-              <p className="account-balance">{account.currency}{money(account.initialBalance + account.income - account.expense)}</p>
-
-              <div className="account-total">
-                <div className="account-total-income">
-                  <p className="text-main">INCOME</p>
-                  <p>+{account.currency}{money(account.income)}</p>
-                </div>
-
-                <div className="account-total-expense">
-                  <p className="text-main">EXPENSE</p>
-                  <p>-{account.currency}{money(account.expense)}</p>
-                </div>
+              <div>
+                <p className="text-main">Account type -</p>
+                <p>{idToName(acc.type)}</p>
               </div>
             </div>
-          );
-      }) : <div className="no-account">Create some account!</div>}
+
+            <span>Current</span>
+          </div>
+
+          <p className="account-balance">
+            {acc.currency}
+            {money(acc.initialBalance + acc.income - acc.expense)}
+          </p>
+
+          <div className="account-total">
+            <div className="account-total-income">
+              <p className="text-main">INCOME</p>
+              <p>
+                +{acc.currency}
+                {money(acc.income)}
+              </p>
+            </div>
+
+            <div className="account-total-expense">
+              <p className="text-main">EXPENSE</p>
+              <p>
+                -{acc.currency}
+                {money(acc.expense)}
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="no-account">Create some account!</div>
+      )}
     </div>
   );
 }

@@ -3,23 +3,26 @@ import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from "lucide-react";
 import { useState, useRef } from "react";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import { TransactionHistory } from "./TransactionHistory.jsx";
-import dayjs from "dayjs";
+import { filterByTimeframe } from "../../utils/get.js";
 import "./TransactionPage.css";
 
 export function TransactionPage({
+  curAccountIndex,
   addTransaction,
   transactions,
   accounts,
   theme,
 }) {
   const [typeToggle, setTypeToggle] = useState(true),
-    [activeTimeframe, setActiveTimeframe] = useState(transactions),
+    [timeframe, setTimeframe] = useState('day'),
     [transaction, setTransaction] = useState({
       type: "expense",
       amount: "",
       note: "",
       category: "food-&-drink",
     });
+
+  const displayTransactions = filterByTimeframe(timeframe, transactions)
 
   const inputRef = useRef(null);
 
@@ -47,31 +50,6 @@ export function TransactionPage({
     inputRef.current.focus();
   };
 
-  const filterByTimeframe = (val) => {
-    const now = dayjs();
-
-    return transactions.filter((trans) => {
-      const listDate = dayjs(trans.date);
-
-      switch (val) {
-        case "day":
-          return listDate.isSame(now, "day");
-        case "week":
-          return (
-            listDate.isAfter(now.startOf("week")) ||
-            listDate.isSame(now.startOf("week"))
-          );
-        case "month":
-          return listDate.isSame(now, "month");
-        case "year":
-          return listDate.isSame(now, "year");
-        case "all":
-        default:
-          return true;
-      }
-    });
-  };
-
   return (
     <>
       <title>Transactions</title>
@@ -85,7 +63,8 @@ export function TransactionPage({
 
           <select
             className="timeframes"
-            onChange={(e) => setActiveTimeframe(filterByTimeframe((e.target.value)))}
+            value={timeframe}
+            onChange={(e) => setTimeframe(e.target.value)}
           >
             <option value="day">Day</option>
             <option value="week">Week</option>
@@ -187,7 +166,8 @@ export function TransactionPage({
         </div>
 
         <TransactionHistory
-          transactions={activeTimeframe}
+          curAccountIndex={curAccountIndex}
+          transactions={displayTransactions}
           accounts={accounts}
           theme={theme}
         />

@@ -1,43 +1,42 @@
 import { total } from "../../utils/format.js";
-import { getCur, getTxSum } from "../../utils/get.js";
+import { getTxSum } from "../../utils/get.js";
 import { TransactionList } from "../../components/TransactionList";
 import { TransactionChart } from "./TransactionChart.jsx";
 import { useState } from "react";
 import "./TransactionHistory.css";
 
-export function TransactionHistory({ transactions, accounts, theme }) {
-  const [newTrans, setNewTrans] = useState(transactions);
+export function TransactionHistory({ transactions, accounts, theme, curAccountIndex }) {
+  const [sortOrder, setSortOrder] = useState("most-recent")
 
-  const filterLists = (val) => {
-    switch (val) {
-      case "most-recent":
-        return [...transactions].sort(
-          (a, b) => new Date(a.date) - new Date(b.date)
-        );
-      case "oldest":
-        return [...transactions].sort(
-          (a, b) => new Date(b.date) - new Date(a.date),
-        );
-      case "most-spent":
-        return transactions
-          .filter((trans) => trans.type === "expense")
-          .sort((a, b) => b.amount - a.amount);
-      case "least-spent":
-        return transactions
-          .filter((trans) => trans.type === "expense")
-          .sort((a, b) => a.amount - b.amount);
-      case "most-income":
-        return transactions
-          .filter((trans) => trans.type === "income")
-          .sort((a, b) => b.amount - a.amount);
-      case "least-income":
-        return transactions
-          .filter((trans) => trans.type === "income")
-          .sort((a, b) => a.amount - b.amount);
-      default:
-        return transactions;
-    }
-  };
+  let newTrans = [...transactions];
+
+  switch (sortOrder) {
+    case "oldest":
+      newTrans.sort((a, b) => new Date(a.date) - new Date(b.date));
+      break;
+    case "most-spent":
+      newTrans = newTrans
+        .filter((trans) => trans.type === "expense")
+        .sort((a, b) => b.amount - a.amount);
+      break;
+    case "least-spent":
+      newTrans = newTrans
+        .filter((trans) => trans.type === "expense")
+        .sort((a, b) => a.amount - b.amount);
+      break;
+    case "most-income":
+      newTrans = newTrans
+        .filter((trans) => trans.type === "income")
+        .sort((a, b) => b.amount - a.amount);
+      break;
+    case "least-income":
+      newTrans = newTrans
+        .filter((trans) => trans.type === "income")
+        .sort((a, b) => a.amount - b.amount);
+      break;
+    default:
+      newTrans.sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
 
   return (
     <div className="trans-history-container">
@@ -49,7 +48,7 @@ export function TransactionHistory({ transactions, accounts, theme }) {
               <select
                 className="filter"
                 onChange={(e) => {
-                  setNewTrans(filterLists((e.target.value)));
+                  setSortOrder(e.target.value);
                 }}
               >
                 <option value="most-recent">Most Recent</option>
@@ -61,22 +60,15 @@ export function TransactionHistory({ transactions, accounts, theme }) {
               </select>
             </div>
 
-            <p>
-              {total(
-                getCur(accounts).currency,
-                getTxSum(newTrans),
-              )}
-            </p>
+            <p>{total(accounts[curAccountIndex].currency, getTxSum(newTrans))}</p>
           </div>
 
-          <TransactionList
-            transactions={newTrans}
-            accounts={accounts}
-          />
+          <TransactionList transactions={newTrans} accounts={accounts} />
         </div>
       </div>
 
       <TransactionChart
+        curAccountIndex={curAccountIndex}
         transactions={transactions}
         accounts={accounts}
         theme={theme}

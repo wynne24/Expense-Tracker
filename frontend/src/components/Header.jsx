@@ -1,26 +1,58 @@
-import './Header.css'
-import { ChevronLeft, ChevronRight, Moon, Sun, CircleUserRound } from 'lucide-react'
+import "./Header.css";
+import { NavLink } from "react-router";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Moon,
+  Sun,
+  CircleUserRound,
+} from "lucide-react";
+import { money, idToName } from "../utils/format";
+import { accountIcons, getIcon } from "../assets/Icons";
 
-export function Header({ theme, toggleTheme }) {
+export function Header({
+  theme,
+  toggleTheme,
+  accounts,
+  setCurAccountIndex,
+  curAccountIndex,
+}) {
+  const acc = accounts[curAccountIndex];
+
+  const nextAcc = () => {
+    setCurAccountIndex((i) => (i === accounts.length - 1 ? 0 : i + 1));
+  };
+  const prevAcc = () => {
+    setCurAccountIndex((i) => (i === 0 ? accounts.length - 1 : i - 1));
+  };
 
   return (
     <nav>
       <section className="left-sec">
-        <a className="chevron-left">
+        <button className="chevron-left" onClick={prevAcc}>
           <ChevronLeft />
-        </a>
-        <span className="page-title">Wallet-1</span>
-        <a className="chevron-right">
-          <ChevronRight />
-        </a>
-      </section>
-    
-      <section className="right-sec">
-        <p>Cash</p>
+        </button>
+        <NavLink to="/accounts" className="acc-title">
+          <p>{acc.name}</p>
+          {getIcon(acc.icon, accountIcons)}
+        </NavLink>
 
-        <select>
-          <option value="today">$3,000.00</option>
-        </select>
+        <button className="chevron-right" onClick={nextAcc}>
+          <ChevronRight />
+        </button>
+      </section>
+
+      <section className="right-sec">
+        <p className="acc-type">{idToName(acc.type)}</p>
+
+        <div className="acc-balance">
+          {acc.currency}
+          {money(
+            acc.initialBalance -
+              acc.expense +
+              acc.income,
+          )}
+        </div>
 
         <button className="theme-switcher-btn" onClick={toggleTheme}>
           {theme === "dark" ? <Sun /> : <Moon />}

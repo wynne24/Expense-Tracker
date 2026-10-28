@@ -1,11 +1,10 @@
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
-import { getCur } from '../utils/get'
 import '../assets/root.css'
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-export function ExpenseDonutChart({ expenseTrans, accounts, theme }) {
+export function ExpenseDonutChart({ expenseTrans, accounts, theme, curAccountIndex }) {
 
   const
   labels = Object.keys(expenseTrans),
@@ -18,7 +17,7 @@ export function ExpenseDonutChart({ expenseTrans, accounts, theme }) {
     labels,
     datasets: [
       {
-        label: ` Expenses (${getCur(accounts).currency})`,
+        label: ` Expenses (${accounts[curAccountIndex].currency})`,
         data,
         backgroundColor,
         borderWidth: 2,
