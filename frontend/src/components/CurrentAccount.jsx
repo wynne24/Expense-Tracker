@@ -26,7 +26,7 @@ export function CurrentAccount({ accounts, curAccountIndex }) {
 
           <p className="account-balance">
             {acc.currency}
-            {money(acc.initialBalance + acc.income - acc.expense)}
+            {money(acc.balance + acc.income - acc.expense || 0)}
           </p>
 
           <div className="account-total">

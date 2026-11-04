@@ -60,7 +60,7 @@ export function TransactionHistory({ transactions, accounts, theme, curAccountIn
               </select>
             </div>
 
-            <p>{total(accounts[curAccountIndex].currency, getTxSum(newTrans))}</p>
+            <p>{total(accounts[curAccountIndex]?.currency || '', getTxSum(newTrans))}</p>
           </div>
 
           <TransactionList transactions={newTrans} accounts={accounts} />

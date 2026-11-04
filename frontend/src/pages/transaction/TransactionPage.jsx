@@ -1,9 +1,16 @@
 import { numberInput } from "../../utils/strict.js";
-import { Plus, BanknoteArrowDown, BanknoteArrowUp, Flame } from "lucide-react";
-import { useState, useRef } from "react";
+import {
+  Plus,
+  BanknoteArrowDown,
+  BanknoteArrowUp,
+  Flame,
+  Lock,
+} from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import { TransactionHistory } from "./TransactionHistory.jsx";
 import { filterByTimeframe } from "../../utils/get.js";
+import { load, save } from "../../utils/localStorage.js";
 import "./TransactionPage.css";
 
 export function TransactionPage({
@@ -14,7 +21,7 @@ export function TransactionPage({
   theme,
 }) {
   const [typeToggle, setTypeToggle] = useState(true),
-    [timeframe, setTimeframe] = useState('day'),
+    [timeframe, setTimeframe] = useState(load("timeframe") || "day"),
     [transaction, setTransaction] = useState({
       type: "expense",
       amount: "",
@@ -22,7 +29,11 @@ export function TransactionPage({
       category: "food-&-drink",
     });
 
-  const displayTransactions = filterByTimeframe(timeframe, transactions)
+  useEffect(() => {
+    save("timeframe", timeframe);
+  }, [timeframe]);
+
+  const displayTransactions = filterByTimeframe(timeframe, transactions);
 
   const inputRef = useRef(null);
 
@@ -55,6 +66,12 @@ export function TransactionPage({
       <title>Transactions</title>
 
       <main>
+        {accounts.length > 0 || (
+          <div className="page-lock">
+            <Lock />
+            Get an account to unlock!
+          </div>
+        )}
         <div className="page-header">
           <div className="page-title">
             <h1>Transactions</h1>
@@ -134,6 +151,7 @@ export function TransactionPage({
                   }}
                   autoComplete="off"
                 />
+
                 <input
                   id="note"
                   type="text"

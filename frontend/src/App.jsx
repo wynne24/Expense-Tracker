@@ -7,6 +7,7 @@ import { DashboardPage } from "./pages/dashboard/DashboardPage";
 import { GoalPage } from "./pages/goal/GoalPage";
 import { AccountPage } from "./pages/account/AccountPage";
 import { ProfilePage } from "./pages/profile/ProfilePage";
+import { SettingPage } from "./pages/setting/SettingPage";
 import { useEffect, useState } from "react";
 import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
@@ -18,22 +19,31 @@ function App() {
   const [accounts, setAccounts] = useState(load("accounts") || []);
   const [transactions, setTransactions] = useState(load("transactions") || []);
   const [curAccountIndex, setCurAccountIndex] = useState(load("currentAccount") || 0);
+  const [goals, setGoals] = useState(load("goals") || []);
+  const [curGoalIndex, setCurGoalIndex] = useState(load("currentGoal") || 0);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     save("theme", theme);
     save("accounts", accounts);
     save("transactions", transactions);
-    save("currentAccount", curAccountIndex)
-    console.log('account', accounts, 'transaction', transactions, 'curIndex', curAccountIndex);
-  }, [theme, accounts, transactions, curAccountIndex]);
+    save("currentAccount", curAccountIndex);
+    save("goals", goals);
+    save("currentGoal", curGoalIndex);
+    console.log(
+      'account', accounts, 
+      'transaction', transactions, 
+      'curIndex', curAccountIndex,
+      'goals', goals
+    );
+  }, [theme, accounts, transactions, curAccountIndex, goals, curGoalIndex]);
 
   // Theme
   const toggleTheme = () => {
     setTheme((cur) => (cur === "light" ? "dark" : "light"));
   };
 
-  // Account
+  // Accounts
   const addAccount = (account) => {
     setAccounts((cur) => [
       ...cur,
@@ -54,9 +64,21 @@ function App() {
       ...cur,
       {
         ...transaction,
-        accountId: accounts[curAccountIndex].id,
+        accountId: accounts[curAccountIndex]?.id,
         id: crypto.randomUUID(),
         date: date(dayjs()),
+      },
+    ]);
+  };
+
+  // Goals
+  const addGoal = (goal) => {
+    setGoals((cur) => [
+      ...cur,
+      {
+        ...goal,
+        id: crypto.randomUUID(),
+        startDate: date(dayjs()),
       },
     ]);
   };
@@ -99,10 +121,19 @@ function App() {
             />
           }
         />
-        <Route path="goals" element={<GoalPage />} />
+        <Route path="goals" 
+          element={
+            <GoalPage 
+              accounts={accounts}
+              addGoal={addGoal}
+              goals={goals}
+              curGoalIndex={curGoalIndex}
+            />
+          } 
+        />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="profile" element={<ProfilePage />} />
-        <Route path="settings" element={<HomePage />} />
+        <Route path="settings" element={<SettingPage />} />
       </Routes>
     </>
   );

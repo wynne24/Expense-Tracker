@@ -1,6 +1,8 @@
 import { incomeCategories, expenseCategories } from '../data/category'
 import dayjs from 'dayjs';
 
+const now = dayjs();
+
 export function getColor(transType, id) {
   const category = transType === 'income' ? 
     incomeCategories.find(cat => cat.id === id) :
@@ -18,8 +20,6 @@ export function getTxSum(trans) {
 }
 
 export function filterByTimeframe(val, transactions) {
-  const now = dayjs();
-
   return transactions.filter((trans) => {
     const listDate = dayjs(trans.date);
 
@@ -41,3 +41,15 @@ export function filterByTimeframe(val, transactions) {
     }
   });
 };
+
+export function getPeriodEndDate(number) {
+  return dayjs(now).add(number, 'day').format('YYYY-MM-DD');
+}
+
+export function getDaysLeft(endDate) {
+  return dayjs(endDate).diff(now, 'day');
+}
+
+export function getDaysElapsed(startDate) {
+  return now.diff(dayjs(startDate), 'day');
+}

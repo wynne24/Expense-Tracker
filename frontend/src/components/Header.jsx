@@ -6,6 +6,7 @@ import {
   Moon,
   Sun,
   CircleUserRound,
+  Bell
 } from "lucide-react";
 import { money, idToName } from "../utils/format";
 import { accountIcons, getIcon } from "../assets/Icons";
@@ -33,8 +34,8 @@ export function Header({
           <ChevronLeft />
         </button>
         <NavLink to="/accounts" className="acc-title">
-          <p>{acc.name}</p>
-          {getIcon(acc.icon, accountIcons)}
+          <p>{acc?.name}</p>
+          {getIcon(acc?.icon, accountIcons)}
         </NavLink>
 
         <button className="chevron-right" onClick={nextAcc}>
@@ -43,19 +44,23 @@ export function Header({
       </section>
 
       <section className="right-sec">
-        <p className="acc-type">{idToName(acc.type)}</p>
+        <p className="acc-type">{idToName(acc?.type)}</p>
 
         <div className="acc-balance">
-          {acc.currency}
+          {acc?.currency}
           {money(
-            acc.initialBalance -
-              acc.expense +
-              acc.income,
-          )}
+            acc?.balance -
+              acc?.expense +
+              acc?.income
+          || 0)}
         </div>
 
-        <button className="theme-switcher-btn" onClick={toggleTheme}>
+        <button className="header-btn theme-switcher-btn" onClick={toggleTheme}>
           {theme === "dark" ? <Sun /> : <Moon />}
+        </button>
+
+        <button className="header-btn">
+          <Bell />
         </button>
 
         <a className="user-icon">

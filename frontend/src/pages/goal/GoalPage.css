@@ -1,0 +1,194 @@
+
+.cur-goal-container {
+  display: flex;
+  gap: 10px;
+  background-color: var(--bg-color);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.cur-goal-right,
+.cur-goal {
+  color: var(--text-primary);
+  background-color: var(--container-color);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: var(--container-shadow);
+  box-sizing: border-box;
+  transition: 
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  /* height: 110px; */
+  gap: 10px;
+}
+.cur-goal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cur-goal-top {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+.cur-goal-top .top-sec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cur-goal-top .bot-sec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+}
+.cur-goal-top .top-sec div {
+  font-size: 14px;
+  color: var(--down);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    color: var(--down);
+    height: 20px;
+    width: 20px;
+    stroke-width: 3px;
+  }
+}
+
+.cur-goal-top .name { font-weight: bold; }
+.cur-goal-top .sub-text { 
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.cur-goal-top a {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--btn-text);
+  background: var(--gradient-normal);
+  text-decoration: none;
+  padding: 4px 8px;
+  box-shadow: var(--btn-shadow);
+
+  svg {
+    color: var(--btn-text);
+  }
+}
+.cur-goal-bottom {
+  display: flex;
+  gap: 10px;
+}
+
+.cur-goal-right {
+  display: flex;
+  flex-direction: column;
+  
+  svg {
+    height: 21px;
+    width: 21px;
+  }
+}
+.cur-goal-right .target,
+.cur-goal-right .spent,
+.cur-goal-right .class,
+.cur-goal-right .due {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.cur-goal-right .target svg {
+  color: var(--flag-color);
+}
+.cur-goal-right .spent svg {
+  color: rgb(22, 211, 37);
+}
+.cur-goal-right .target .plan,
+.cur-goal-right .spent .plan {color: var(--up);}
+
+.cur-goal-right .class svg {
+  fill: var(--saver-fill);
+  color: var(--saver-color);
+}
+.cur-goal-right .due svg {
+  color: rgb(208, 79, 79);
+}
+
+
+
+
+/* Progress Bar */
+.progress-wrapper {
+  position: relative;
+  width: 100%;
+}
+.progress-track {
+  position: relative;
+  background-color: var(--bg-color);
+  overflow: hidden;
+  border-radius: 8px;
+  height: 10px;
+  width: 100%;
+}
+.progress {
+  border-radius: 4px;
+  background: var(--gradient-normal);
+  height: 100%;
+  transition: width 0.4s ease;
+}
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--text-disabled);
+  transform: translateX(-50%);
+}
+
+.piggy-track {
+  display: flex;
+  flex-direction: row-reverse;
+
+  svg {
+    filter: drop-shadow(0 0 4px var(--piggy-glow));
+    color: var(--text-primary);
+    fill: pink;
+    z-index: 50;
+  }
+}
+
+.progress-marker {
+  position: relative;
+  height: 24px;
+  top: -26px;
+}
+.progress-marker p {
+  color: var(--text-disabled);
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.end-point {
+  align-self: flex-start;
+}
+.end-point p {
+  font-weight: bold;
+  font-size: 14px;
+}
+.end-point svg {
+  filter: drop-shadow(0 0 8px var(--sword-glow));
+  color: var(--flag-color);
+  fill: var(--flag-fill);
+}
+

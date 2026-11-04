@@ -9,7 +9,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
   const [todayType, setTodayType] = useState('all');
   const [timeframe, setTimeframe] = useState('all');
 
-  const todayList = transactions.filter(trans => todayType === 'all' || trans.type === todayType);
+  const todayList = filterByTimeframe('day', transactions);
   const accountList = filterByTimeframe(timeframe, transactions);
 
   return (
@@ -31,7 +31,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
               </select>
             </div>
 
-            <p>{total(accounts[curAccountIndex].currency, getTxSum(transactions))}</p>
+            <p>{total(accounts[curAccountIndex]?.currency || '', getTxSum(todayList))}</p>
           </div>
 
           <TransactionList accounts={accounts} transactions={todayList} />

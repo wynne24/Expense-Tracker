@@ -1,18 +1,26 @@
-import './AccountPage.css'
-import { AccountForm } from './AccountForm'
-import { AccountCard } from './AccountCard'
-import { AccountHistory } from './AccountHistory'
-import { Plus } from 'lucide-react'
-import { useRef } from 'react'
+import "./AccountPage.css";
+import { AccountForm } from "./AccountForm";
+import { AccountCard } from "./AccountCard";
+import { AccountHistory } from "./AccountHistory";
+import { Plus } from "lucide-react";
+import { useRef } from "react";
 
-export function AccountPage({ addAccount, changeCurAccount, accounts, transactions, curAccountIndex }) {
-  const accountTrans = transactions.filter(trans => trans.accountId === accounts[curAccountIndex].id)
-  
+export function AccountPage({
+  addAccount,
+  changeCurAccount,
+  accounts,
+  transactions,
+  curAccountIndex,
+}) {
+  const accountTrans = transactions.filter(
+    (trans) => trans.accountId === accounts[curAccountIndex].id,
+  );
+
   const dialogRef = useRef(null);
 
   const addAccountForm = () => {
     dialogRef.current.showModal();
-  }
+  };
 
   return (
     <>
@@ -33,9 +41,18 @@ export function AccountPage({ addAccount, changeCurAccount, accounts, transactio
 
         <AccountForm dialogRef={dialogRef} addAccount={addAccount} />
 
-        <AccountCard accounts={accounts} changeCurAccount={changeCurAccount} curAccountIndex={curAccountIndex} />
+        <AccountCard
+          accounts={accounts}
+          changeCurAccount={changeCurAccount}
+          curAccountIndex={curAccountIndex}
+        />
 
-        <AccountHistory accounts={accounts} transactions={accountTrans} curAccountIndex={curAccountIndex} />
+        {accounts.length > 0 ? <AccountHistory
+          accounts={accounts}
+          transactions={accountTrans}
+          curAccountIndex={curAccountIndex}
+        />
+        : ''}
       </main>
     </>
   );

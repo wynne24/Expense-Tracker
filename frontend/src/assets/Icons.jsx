@@ -1,6 +1,9 @@
 import { 
   Wallet, CreditCard, Banknote, Landmark, CircleDollarSign, Coins, Bitcoin, PiggyBank, 
-  Pizza, CarFront, ShoppingCart, Martini, TrendingUp, HeartPulse, GraduationCap, Plane, Dumbbell, Gift, Hammer, Shirt, Globe, HandCoins, BanknoteCheck, Layers2, Target, ClockArrowUp, UserRoundArrowLeft, Laptop, LayersPlus
+  Pizza, CarFront, ShoppingCart, Martini, TrendingUp, HeartPulse, GraduationCap, Plane, Dumbbell, Gift, Hammer, Shirt, Globe, HandCoins, BanknoteCheck, Layers2, Target, ClockArrowUp, UserRoundArrowLeft, Laptop, LayersPlus,
+  Shield,
+  Swords,
+  Wand
 } from 'lucide-react'
 
 export const getIcon = (selectedIconId, icons, color) => {
@@ -50,3 +53,8 @@ export const categoryIcons = [
   {id: "other", svg: Globe},
 ];
 
+export const classIcons = [
+  {id: "saver", svg: Shield},
+  {id: "earner", svg: Swords},
+  {id: "planner", svg: Wand}
+]

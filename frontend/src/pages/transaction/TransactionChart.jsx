@@ -1,4 +1,4 @@
-import { ExpenseDonutChart } from "../../components/Chart.jsx";
+import { DonutChart } from "../../components/charts/DonutChart.jsx";
 import { idToName } from "../../utils/format";
 import { getColor } from "../../utils/get";
 import { TrendingUp, TrendingDown } from 'lucide-react'
@@ -42,7 +42,7 @@ export function TransactionChart({ transactions, accounts, theme, curAccountInde
 
         <div className="donut-container">
           <div className="donut">
-            <ExpenseDonutChart
+            <DonutChart
               curAccountIndex={curAccountIndex}
               expenseTrans={expenseTrans}
               accounts={accounts}

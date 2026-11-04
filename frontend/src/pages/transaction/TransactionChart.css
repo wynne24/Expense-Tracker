@@ -14,7 +14,7 @@
 
 .chart-header {
   display: grid;
-  grid-template-columns: 40px 120px;
+  grid-template-columns: 40px 1fr;
   align-items: center;
   gap: 10px;
 }

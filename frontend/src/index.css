@@ -65,6 +65,7 @@ svg {
 }
 
 main {
+  position: relative;
   min-width: 0;
   min-height: 0;
   height: calc(100vh - 105px);
@@ -105,4 +106,22 @@ main .page-title {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.page-lock {
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--btn-text);
+  inset: 0;
+  position: absolute;
+  box-sizing: content-box;
+  background-color: rgba(0, 0, 0, 0.6);
+  margin: -10px;
+
+  svg {
+    color: var(--btn-text);
+  }
 }

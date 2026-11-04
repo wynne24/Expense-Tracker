@@ -11,8 +11,7 @@ const newAccount = {
   type: "cash",
   currency: "฿",
   description: "",
-  current: false,
-  initialBalance: 0,
+  balance: 0,
   income: 0,
   expense: 0,
 };
@@ -45,7 +44,7 @@ export function AccountForm({ dialogRef, addAccount }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!account.initialBalance) {
+    if (!account.balance) {
       inputRef.current.focus();
       return;
     }
@@ -131,7 +130,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                   placeholder={`${account.currency}0.00`}
                   onKeyDown={numberInput}
                   onChange={(e) => {
-                    setAccount(cur => ({...cur, initialBalance: Number(e.target.value)}))
+                    setAccount(cur => ({...cur, balance: parseFloat(e.target.value)}))
                   }}
                 />
               </div>

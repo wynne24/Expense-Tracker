@@ -1,5 +1,6 @@
 /* -------------------------- NAVBAR */
 nav {
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -7,6 +8,7 @@ nav {
   height: 55px;
   min-width: 0;
   grid-area: header;
+  overflow: hidden;
 
   background-color: var(--container-color);
   border-radius: 12px;
@@ -38,6 +40,7 @@ nav .acc-title {
   color: var(--text-primary);
   text-decoration: none;
   font-weight: bold;
+  white-space: nowrap;
 }
 /* Icons */
 .chevron-left, .chevron-right {
@@ -78,10 +81,11 @@ nav .right-sec .acc-balance {
 
 nav .acc-type {
   color: var(--text-secondary);
+  font-size: 14px;
 }
 
 /* Theme Switcher */
-.theme-switcher-btn {
+.header-btn {
   background-color: transparent;
   display: flex;
   align-items: center;
@@ -97,7 +101,7 @@ nav .acc-type {
   height: 18px;
   }
 }
-.theme-switcher-btn:hover {
+.header-btn:hover {
   opacity: 0.7;
 }
 /* User Profile Icon */
@@ -115,4 +119,11 @@ nav .acc-type {
 }
 .user-icon:hover {
   opacity: 60%;
+}
+
+@media (max-width: 700px) {
+  nav .acc-type,
+  nav .acc-title svg {
+    display: none;
+  }
 }

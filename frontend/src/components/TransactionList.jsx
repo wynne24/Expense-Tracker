@@ -7,7 +7,7 @@ import './TransactionList.css';
 export function TransactionList({ accounts, transactions }) {
   
   const getAccountById = (accountId) => {
-    return accounts.find(acc => acc.id === accountId);
+    return accounts.find(acc => acc?.id === accountId);
   }
 
   return (
