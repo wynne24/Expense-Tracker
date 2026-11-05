@@ -61,7 +61,7 @@
 }
 
 .trans-type {
-  background: var(--gradient-red);
+  background: var(--down);
   box-shadow: var(--container-shadow);
   display: flex;
   justify-content: center;
@@ -143,25 +143,6 @@
 }
 
 /* ------------------------------------------Streak */
-.streak-container {
+.trans-input-goal {
   flex: 1;
-
-  svg {
-    filter: drop-shadow(0 0 8px orange);
-    color: orange;
-    fill: gold;
-  }
-}
-.streak {
-  background-color: transparent;
-  box-shadow: none;
-  display: flex;
-  justify-content: center;
-  white-space: nowrap;
-
-  div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
 }

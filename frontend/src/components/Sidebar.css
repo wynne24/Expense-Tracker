@@ -38,7 +38,7 @@ aside.hide {
     color: var(--text-primary);
     height: 30px;
     width: 30px;
-    fill: rgba(255, 174, 189, 0.5);
+    fill: var(--pig);
   }
   .sidebar-header a,
   .sidebar-header p {

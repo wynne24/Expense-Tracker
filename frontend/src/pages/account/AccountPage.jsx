@@ -7,7 +7,7 @@ import { useRef } from "react";
 
 export function AccountPage({
   addAccount,
-  changeCurAccount,
+  setCurAccountIndex,
   accounts,
   transactions,
   curAccountIndex,
@@ -43,7 +43,7 @@ export function AccountPage({
 
         <AccountCard
           accounts={accounts}
-          changeCurAccount={changeCurAccount}
+          setCurAccountIndex={setCurAccountIndex}
           curAccountIndex={curAccountIndex}
         />
 

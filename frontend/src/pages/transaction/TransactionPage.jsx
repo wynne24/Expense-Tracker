@@ -3,14 +3,15 @@ import {
   Plus,
   BanknoteArrowDown,
   BanknoteArrowUp,
-  Flame,
   Lock,
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import { NavLink } from 'react-router'
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import { TransactionHistory } from "./TransactionHistory.jsx";
 import { filterByTimeframe } from "../../utils/get.js";
 import { load, save } from "../../utils/localStorage.js";
+import { GoalCard } from '../goal/GoalCard.jsx'
 import "./TransactionPage.css";
 
 export function TransactionPage({
@@ -19,6 +20,8 @@ export function TransactionPage({
   transactions,
   accounts,
   theme,
+  goals,
+  curGoalIndex
 }) {
   const [typeToggle, setTypeToggle] = useState(true),
     [timeframe, setTimeframe] = useState(load("timeframe") || "day"),
@@ -55,7 +58,7 @@ export function TransactionPage({
       inputRef.current.focus();
       return;
     }
-
+    
     addTransaction(transaction);
     setTransaction((cur) => ({ ...cur, amount: "", note: "" }));
     inputRef.current.focus();
@@ -146,7 +149,7 @@ export function TransactionPage({
                   onChange={(e) => {
                     setTransaction((cur) => ({
                       ...cur,
-                      amount: parseFloat(e.target.value),
+                      amount: Math.abs(parseFloat(e.target.value)),
                     }));
                   }}
                   autoComplete="off"
@@ -173,13 +176,10 @@ export function TransactionPage({
             </form>
           </div>
 
-          <div className="streak-container">
-            <div className="streak">
-              <div>
-                <Flame />
-                <p>5 Days Streak! Fire~! Oink!</p>
-              </div>
-            </div>
+          <div className="list-container trans-input-goal">
+            <NavLink to="/goals" style={{textDecoration: 'none'}}>
+              <GoalCard goal={goals[curGoalIndex]} style={{margin: "0"}}/>
+            </NavLink>
           </div>
         </div>
 

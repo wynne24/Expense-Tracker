@@ -6,23 +6,26 @@ import { getPeriodEndDate } from "../../utils/get";
 import './GoalForm.css'
  
 const newGoal = {
-  id: "",
   name: 'New Goal',
   affectedBy: 'all',
-  dueDate: '',
-  saveTarget: '',
-  earnTarget: '',
-  saved: 0,
-  earned: 0,
+  dueDate: getPeriodEndDate(7),
   progress: 0,
   class: 'saver',
   challenge: 'none',
+  status: 'active',
+  saved: 0,
+  earned: 0,
+  // id: "",
+  // saveTarget: '',
+  // earnTarget: '',
+  // isArchived: 'Finish date'
 };
 
 export function GoalForm({ dialogRef, accounts, addGoal }) {
   const [goal, setGoal] = useState(newGoal);
   const [classes, setClasses] = useState('saver');
   const [dateInput, setDateInput] = useState(false);
+  const [period, setPeriod] = useState('week');
 
   const inputRef = useRef(null);
 
@@ -35,35 +38,44 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
 
     if (val === 'set-date') {
       setDateInput(true);
-      val = '';
-    } else setDateInput(false);
+      setPeriod(val);
+      return;
+    }
 
+    setDateInput(false);
+
+    let dueDate = '';
     switch (val) {
       case 'week':
-        val = getPeriodEndDate(7);
+        dueDate = getPeriodEndDate(7);
         break;
       case 'month':
-        val = getPeriodEndDate(30);
+        dueDate = getPeriodEndDate(30);
         break;
       case 'year':
-        val = getPeriodEndDate(365);
+        dueDate = getPeriodEndDate(365);
         break;
-      default:
-        val = '';
     }
-  
-    setGoal(cur => ({...cur, dueDate: val}));
+    
+    setPeriod(val);
+    setGoal(cur => ({...cur, dueDate}));
   }
 
   const handleClassChange = (e) => {
     const val = e.target.id;
-    setGoal(cur => ({...cur, class: val}));
+
+    setGoal(cur => ({
+      ...cur, 
+      class: val, 
+      dueDate: val === 'saver' ? getPeriodEndDate(7) : ''}));
     setClasses(val);
+    setPeriod(val === 'saver' ? 'week' : 'none');
+    setDateInput(false);
   }
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    
     if (classes === 'saver' && !goal.saveTarget) {
       inputRef.current.focus();
       return;
@@ -76,10 +88,12 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
       inputRef.current.focus();
       return;
     }
-
+    
     addGoal(goal);
     closeGoalForm();
-    setGoal(newGoal);
+    setGoal({...newGoal, dueDate: getPeriodEndDate(7)});
+    setClasses('saver');
+    setDateInput(false);
     e.currentTarget.reset();
   }
 
@@ -137,9 +151,10 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
           </div>
 
           <p className="class-tips">Class: {idToName(goal.class)}</p>
-          {classes === 'saver' && <p className="class-tips">Spend less than the target during the period</p>}
-          {classes === 'earner' && <p className="class-tips">Reach your target within the period</p>}
-          {classes === 'planner' && <p className="class-tips">Earn and save in the period of time</p>}
+          {classes === 'saver' && <p className="class-tips">Spend less than the target until end of period.</p>}
+          {classes === 'earner' && <p className="class-tips">Reach your target within the period.</p>}
+          {classes === 'planner' && <p className="class-tips">Spend less than the "Save Target" until the end of period,
+            and earn until you reach your "Earn Target" before the time ends.</p>}
         </div>
 
         <div className="input-container">
@@ -213,7 +228,7 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
               <Fragment>
                 <div className="select-input">
                   <p>Period</p>
-                  <select onChange={handlePeriod} value={goal.dueDate}>
+                  <select onChange={handlePeriod} value={period}>
                     {classes !== 'saver' && <option value="none" className="none">None</option>}
                     <option value="week">Week</option>
                     <option value="month">Month</option>
@@ -235,8 +250,8 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
           {classes === 'planner' && <div className="start-amount-input earn-target">
             <div className="select-input">
               <p>Period</p>
-              <select onChange={handlePeriod}>
-                <option value="" className="none">None</option>
+              <select onChange={handlePeriod} value={period}>
+                <option value="none" className="none">None</option>
                 <option value="week">Week</option>
                 <option value="month">Month</option>
                 <option value="year">Year</option>
@@ -258,27 +273,27 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
           <select onChange={(e) => {
             setGoal(cur => ({...cur, challenge: e.target.value}));
           }}>
-            <option value="">None</option>
+            <option value="none">None</option>
 
             {classes === 'saver' && (
               <Fragment>
-                <option value="chall-1">Easy - Spend less than 10% of the target!</option>
-                <option value="chall-2">Medium - Spend less than 30% of the target!</option>
-                <option value="chall-3">Hard - Spend less than 50% of the target!</option>
+                <option value="easy">Easy - Spend less than 10% of the target!</option>
+                <option value="medium">Medium - Spend less than 30% of the target!</option>
+                <option value="hard">Hard - Spend less than 50% of the target!</option>
               </Fragment>
             )}
             {classes === 'earner' && (
               <Fragment>
-                <option value="chall-1">Easy - Reach the target before time is up!</option>
-                <option value="chall-2">Medium - Beat your target by 10% before the period ends!</option>
-                <option value="chall-3">Hard - Reach your target with only half of the period</option>
+                <option value="easy">Easy - Reach the target before time is up!</option>
+                <option value="medium">Medium - Beat your target by 10% before the period ends!</option>
+                <option value="hard">Hard - Reach your target with only half of the period</option>
               </Fragment>
             )}
             {classes === 'planner' && (
               <Fragment>
-                <option value="chall-1">Easy - Save more than spend! - Easy</option>
-                <option value="chall-2">Medium - Earn as much as you spend!</option>
-                <option value="chall-3">Hard - Earn 50% more than spend!</option>
+                <option value="easy">Easy - Save more than spend!</option>
+                <option value="medium">Medium - Earn as much as you spend!</option>
+                <option value="hard">Hard - Earn 50% more than spend!</option>
               </Fragment>
             )}
           </select>

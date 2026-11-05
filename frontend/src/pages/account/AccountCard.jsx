@@ -4,7 +4,7 @@ import { CurrentAccount } from '../../components/CurrentAccount'
 import { getIcon, accountIcons } from '../../assets/Icons'
 import './AccountCard.css'
 
-export function AccountCard({ accounts, changeCurAccount, curAccountIndex }) {
+export function AccountCard({ accounts, setCurAccountIndex, curAccountIndex }) {
 
   return (
     <div className="account-container"> 
@@ -18,7 +18,7 @@ export function AccountCard({ accounts, changeCurAccount, curAccountIndex }) {
             <button 
               key={account.id} 
               className="account-card-sub"
-              onClick={() => changeCurAccount(i)}>
+              onClick={() => setCurAccountIndex(i)}>
               <div className="account-header">
                 <div className="header-left-sec">
                   <div>

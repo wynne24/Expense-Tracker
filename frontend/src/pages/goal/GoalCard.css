@@ -1,0 +1,56 @@
+
+.goal-card {
+  color: var(--text-primary);
+  background-color: var(--container-color);
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.goal-card-active {
+  border: 3px solid var(--text-disabled);
+}
+.saver-active svg {filter: drop-shadow(0 0 8px var(--shield-glow));}
+.earner-active svg {filter: drop-shadow(0 0 8px var(--sword-glow));}
+.planner-active svg {filter: drop-shadow(0 0 5px var(--wand-glow));}
+
+.goal-card:hover {
+  background-color: var(--btn-hover);
+}
+.goal-card .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.goal-card .top-row .left,
+.goal-card .top-row .right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.goal-card .top-row .left .level {
+  background-color: var(--btn-yellow);
+  padding: 2px 5px;
+  border-radius: 4px;
+  box-shadow: var(--container-shadow);
+}
+.goal-card .top-row .left .name {
+  font-weight: bold;
+  font-size: 15px;
+}
+.goal-card .top-row .right {
+  gap: 15px;
+}
+
+.goal-card .bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}

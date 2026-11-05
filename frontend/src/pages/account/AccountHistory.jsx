@@ -23,6 +23,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
 
               <select 
                 className="filter"
+                value={todayType}
                 onChange={e => setTodayType(e.target.value)}
               >
                 <option value="all">All</option>

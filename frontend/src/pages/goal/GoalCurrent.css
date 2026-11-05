@@ -48,13 +48,13 @@
 }
 .cur-goal-top .top-sec div {
   font-size: 14px;
-  color: var(--down);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 5px;
 
   svg {
-    color: var(--down);
+    color: var(--text-secondary);
     height: 20px;
     width: 20px;
     stroke-width: 3px;
@@ -114,11 +114,6 @@
 }
 .cur-goal-right .target .plan,
 .cur-goal-right .spent .plan {color: var(--up);}
-
-.cur-goal-right .class svg {
-  fill: var(--saver-fill);
-  color: var(--saver-color);
-}
 .cur-goal-right .due svg {
   color: rgb(208, 79, 79);
 }
@@ -145,6 +140,9 @@
   height: 100%;
   transition: width 0.4s ease;
 }
+.progress-red {
+  background: var(--gradient-red);
+}
 .tick {
   position: absolute;
   top: 0;
@@ -157,13 +155,21 @@
 .piggy-track {
   display: flex;
   flex-direction: row-reverse;
+  min-width: 24px;
+  transition: width 0.4s ease;
 
   svg {
-    filter: drop-shadow(0 0 4px var(--piggy-glow));
+    /* filter: drop-shadow(0 0 4px var(--piggy-glow)); */
     color: var(--text-primary);
-    fill: pink;
+    fill: var(--pig);
     z-index: 50;
   }
+}
+
+.end-point .skull svg {
+  filter: drop-shadow(0 0 4px red);
+  color: var(--text-primary);
+  fill: none;
 }
 
 .progress-marker {
@@ -192,3 +198,16 @@
   fill: var(--flag-fill);
 }
 
+.saver svg {
+  color: var(--shield-color);
+  fill: var(--shield-fill);
+}
+
+.earner svg {
+  color: var(--sword-color);
+  fill: var(--sword-fill);
+}
+
+.planner svg {
+  color: var(--wand-color);
+}

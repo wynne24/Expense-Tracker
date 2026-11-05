@@ -13,6 +13,7 @@ import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
 import dayjs from "dayjs";
 import "./assets/root.css";
+import { updateGoalbyTrans } from "./utils/update";
 
 function App() {
   const [theme, setTheme] = useState(load("theme") || "light");
@@ -31,9 +32,6 @@ function App() {
     save("goals", goals);
     save("currentGoal", curGoalIndex);
     console.log(
-      'account', accounts, 
-      'transaction', transactions, 
-      'curIndex', curAccountIndex,
       'goals', goals
     );
   }, [theme, accounts, transactions, curAccountIndex, goals, curGoalIndex]);
@@ -54,21 +52,24 @@ function App() {
     ]);
   };
 
-  const changeCurAccount = (i) => {
-    setCurAccountIndex(i);
-  };
-
   // Transactions
   const addTransaction = (transaction) => {
-    setTransactions((cur) => [
-      ...cur,
-      {
-        ...transaction,
-        accountId: accounts[curAccountIndex]?.id,
-        id: crypto.randomUUID(),
-        date: date(dayjs()),
-      },
-    ]);
+    const accountId = accounts[curAccountIndex]?.id;
+    const transToAdd = {
+      ...transaction,
+      accountId,
+      id: crypto.randomUUID(),
+      date: date(dayjs()),
+    }
+
+    const curGoal = goals[curGoalIndex];
+    if (curGoal) {
+      setGoals((curGoals) => curGoals.map((goal) => goal.id === curGoal?.id ?
+        updateGoalbyTrans(goal, transToAdd) :
+        goal
+      ));
+    }
+    setTransactions(cur => [...cur, transToAdd]);
   };
 
   // Goals
@@ -105,7 +106,7 @@ function App() {
               transactions={transactions}
               curAccountIndex={curAccountIndex}
               addAccount={addAccount}
-              changeCurAccount={changeCurAccount}
+              setCurAccountIndex={setCurAccountIndex}
             />
           }
         />
@@ -118,6 +119,9 @@ function App() {
               curAccountIndex={curAccountIndex}
               addTransaction={addTransaction}
               theme={theme}
+              setGoals={setGoals}
+              goals={goals}
+              curGoalIndex={curGoalIndex}
             />
           }
         />
@@ -128,6 +132,7 @@ function App() {
               addGoal={addGoal}
               goals={goals}
               curGoalIndex={curGoalIndex}
+              setCurGoalIndex={setCurGoalIndex}
             />
           } 
         />

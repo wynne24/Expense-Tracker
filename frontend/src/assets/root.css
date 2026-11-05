@@ -27,29 +27,35 @@
   --purpink: #8b5cf6;
   --gradient-normal: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
   --gradient-light: linear-gradient(135deg, #7274ef 0%, #9971f5 50%, #b671f7 100%);
+  --gradient-red: linear-gradient(135deg, #b5005b 0%, #ff0370 50%, #f75590 100%);
   --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
 
   /* Stock Color */
   --up: rgb(119, 173, 119);
   --down: rgb(190, 128, 128);
+  --mid: rgb(209, 179, 82);
   --stock-up: rgb(0, 150, 0);
   --stock-down: rgb(200, 0, 0);
   --btn-red: #f75555;
+  --btn-yellow: #df9a46;
   --btn-green: #72c060;
 
   /* Goal Class */
+  --pig: pink;
   --piggy-glow: rgba(208, 18, 50, 0.5);
-  --sword-glow: rgb(225, 192, 0);
-  --sword-color: #ffd700;
-  --sword-fill: white;
   --flag-color: #ffa500;
   --flag-fill: yellow;
 
-  --saver-fill: #9898e2;
-  --saver-color: #3e3ecf;
+  --sword-glow: rgb(225, 192, 0);
+  --sword-color: #ffd700;
+  --sword-fill: white;
 
-  --planner-fill: #b83e6f80;
-  --planner-color: #a01c67;
+  --shield-glow: rgb(0, 172, 225);
+  --shield-fill: #b3b3e9;
+  --shield-color: #3f3fe1;
+
+  --wand-glow: rgb(230, 0, 230);
+  --wand-color: #f7008c;
 }
 
 :root[data-theme="dark"] {
@@ -69,5 +75,7 @@
 
   --piggy-glow: rgba(255, 192, 203, 0.5);
   --sword-glow: rgba(255, 217, 0, 0.5);
-  
+  --wand-glow: rgb(255, 110, 243);
+
+  --pig: rgb(233, 150, 162);
 }

@@ -1,8 +1,6 @@
 import { incomeCategories, expenseCategories } from '../data/category'
 import dayjs from 'dayjs';
 
-const now = dayjs();
-
 export function getColor(transType, id) {
   const category = transType === 'income' ? 
     incomeCategories.find(cat => cat.id === id) :
@@ -22,6 +20,7 @@ export function getTxSum(trans) {
 export function filterByTimeframe(val, transactions) {
   return transactions.filter((trans) => {
     const listDate = dayjs(trans.date);
+    const now = dayjs();
 
     switch (val) {
       case "day":
@@ -43,13 +42,33 @@ export function filterByTimeframe(val, transactions) {
 };
 
 export function getPeriodEndDate(number) {
-  return dayjs(now).add(number, 'day').format('YYYY-MM-DD');
+  return dayjs().add(number, 'day').format('YYYY-MM-DD');
 }
 
 export function getDaysLeft(endDate) {
-  return dayjs(endDate).diff(now, 'day');
+  return dayjs(endDate).diff(dayjs(), 'day');
 }
 
 export function getDaysElapsed(startDate) {
-  return now.diff(dayjs(startDate), 'day');
+  return dayjs().diff(dayjs(startDate), 'day');
+}
+
+export function getPercent(cur, target) {
+  return target > 0 ? Math.min(100, (cur / target) * 100) : null;
+}
+
+export function getGoalProgress(goal) {
+  const saveTarget = parseFloat(goal?.saveTarget);
+  const earnTarget = parseFloat(goal?.earnTarget);
+
+  if (goal?.class === 'saver') {
+    return Math.floor(getPercent(goal.saved, saveTarget) ?? 0);
+  }
+  if (goal?.class === 'earner') {
+    return Math.floor(getPercent(goal.earned, earnTarget) ?? 0);
+  }
+  if (goal?.class === 'planner') {
+    return Math.floor(getPercent(goal.earned, earnTarget) ?? 0);
+  }
+  return 0;
 }
