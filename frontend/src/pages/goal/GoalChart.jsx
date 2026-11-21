@@ -4,11 +4,11 @@ import { BarChart } from '../../components/charts/BarChart.jsx';
 import './GoalChart.css'
 
 // Column chart for saver earner or planner - is the plan of save and earn more than 1 month period
-export function GoalChart() {
-  const [chartType, setChartType] = useState('completed');
+export function GoalChart({ goalCompleted, goalFailed }) {
+  const [chartType, setChartType] = useState(true);
 
   const handleChartTypeChange = () => {
-    chartType === 'completed' ? setChartType('failed') : setChartType('completed');
+    chartType ? setChartType(false) : setChartType(true);
   }
 
   return (
@@ -17,20 +17,22 @@ export function GoalChart() {
       <div className="bar-chart">
         <div className="chart-header">
           <button 
-            style={{backgroundColor: chartType === 'completed' ? '#72c060' : '#f75555'}}
+            style={{backgroundColor: chartType ? '#72c060' : '#f75555'}}
             className="trans-type bar-trans-type" 
             onClick={handleChartTypeChange}
             type="button"
             >
-            {chartType === 'completed' ? <Trophy /> : <Ghost />}
+            {chartType ? <Trophy /> : <Ghost />}
           </button>
-          <p>{chartType === 'completed' ? 'Completed Goals' : 'Failed Goals'} Chart</p>
+          <p>{chartType ? 'Completed Goals' : 'Failed Goals'} Chart</p>
         </div>
 
         <div className="bar-container">
           <div className="bar">
             <BarChart
               chartType={chartType}
+              goalCompleted={goalCompleted}
+              goalFailed={goalFailed}
             />
           </div>
         </div>

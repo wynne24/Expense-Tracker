@@ -17,6 +17,13 @@ export function getTxSum(trans) {
   return sum;
 }
 
+export function filterByTransType(val, transactions) {
+  if (val !== 'all') {
+    return transactions.filter((trans) => trans.type === val);
+  }
+  return transactions;
+}
+
 export function filterByTimeframe(val, transactions) {
   return transactions.filter((trans) => {
     const listDate = dayjs(trans.date);

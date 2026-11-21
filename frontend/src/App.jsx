@@ -11,9 +11,9 @@ import { SettingPage } from "./pages/setting/SettingPage";
 import { useEffect, useState } from "react";
 import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
+import { updateGoalbyTrans } from "./utils/update";
 import dayjs from "dayjs";
 import "./assets/root.css";
-import { updateGoalbyTrans } from "./utils/update";
 
 function App() {
   const [theme, setTheme] = useState(load("theme") || "light");
@@ -21,7 +21,7 @@ function App() {
   const [transactions, setTransactions] = useState(load("transactions") || []);
   const [curAccountIndex, setCurAccountIndex] = useState(load("currentAccount") || 0);
   const [goals, setGoals] = useState(load("goals") || []);
-  const [curGoalIndex, setCurGoalIndex] = useState(load("currentGoal") || 0);
+  const [curGoalId, setCurGoalId] = useState(load("curGoalId") || '');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -30,11 +30,11 @@ function App() {
     save("transactions", transactions);
     save("currentAccount", curAccountIndex);
     save("goals", goals);
-    save("currentGoal", curGoalIndex);
+    save("curGoalId", curGoalId);
     console.log(
       'goals', goals
     );
-  }, [theme, accounts, transactions, curAccountIndex, goals, curGoalIndex]);
+  }, [theme, accounts, transactions, curAccountIndex, goals]);
 
   // Theme
   const toggleTheme = () => {
@@ -61,14 +61,12 @@ function App() {
       id: crypto.randomUUID(),
       date: date(dayjs()),
     }
-
-    const curGoal = goals[curGoalIndex];
-    if (curGoal) {
-      setGoals((curGoals) => curGoals.map((goal) => goal.id === curGoal?.id ?
-        updateGoalbyTrans(goal, transToAdd) :
-        goal
-      ));
-    }
+   
+    setGoals((curGoals) => curGoals.map((goal) => goal.id === curGoalId ?
+      updateGoalbyTrans(goal, transToAdd) :
+      goal
+    ));
+    
     setTransactions(cur => [...cur, transToAdd]);
   };
 
@@ -121,7 +119,7 @@ function App() {
               theme={theme}
               setGoals={setGoals}
               goals={goals}
-              curGoalIndex={curGoalIndex}
+              curGoalId={curGoalId}
             />
           }
         />
@@ -131,8 +129,8 @@ function App() {
               accounts={accounts}
               addGoal={addGoal}
               goals={goals}
-              curGoalIndex={curGoalIndex}
-              setCurGoalIndex={setCurGoalIndex}
+              curGoalId={curGoalId}
+              setCurGoalId={setCurGoalId}
             />
           } 
         />

@@ -5,7 +5,7 @@ import { TransactionChart } from "./TransactionChart.jsx";
 import { useState } from "react";
 import "./TransactionHistory.css";
 
-export function TransactionHistory({ transactions, accounts, theme, curAccountIndex }) {
+export function TransactionHistory({ transactions, theme, accounts, curAccountIndex }) {
   const [sortOrder, setSortOrder] = useState("most-recent")
 
   let newTrans = [...transactions];
@@ -68,9 +68,7 @@ export function TransactionHistory({ transactions, accounts, theme, curAccountIn
       </div>
 
       <TransactionChart
-        curAccountIndex={curAccountIndex}
         transactions={transactions}
-        accounts={accounts}
         theme={theme}
       />
     </div>

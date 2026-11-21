@@ -4,7 +4,7 @@ import '../../assets/root.css'
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-export function DonutChart({ expenseTrans, accounts, theme, curAccountIndex }) {
+export function DonutChart({ expenseTrans, theme, chartType }) {
 
   const
   labels = Object.keys(expenseTrans),
@@ -17,7 +17,7 @@ export function DonutChart({ expenseTrans, accounts, theme, curAccountIndex }) {
     labels,
     datasets: [
       {
-        label: ` Expenses (${accounts[curAccountIndex]?.currency})`,
+        label: ' Total',
         data,
         backgroundColor,
         borderWidth: 2,

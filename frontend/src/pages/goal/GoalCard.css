@@ -23,29 +23,35 @@
 .goal-card:hover {
   background-color: var(--btn-hover);
 }
-.goal-card .top-row {
+.goal-card .top-row .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.goal-card .top-row .left,
-.goal-card .top-row .right {
+.goal-card .top-row .top .left,
+.goal-card .top-row .top .right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.goal-card .top-row .left .level {
+.goal-card .top-row .top .left .level {
   background-color: var(--btn-yellow);
   padding: 2px 5px;
   border-radius: 4px;
   box-shadow: var(--container-shadow);
 }
-.goal-card .top-row .left .name {
+.goal-card .top-row .top .left .name {
   font-weight: bold;
   font-size: 15px;
 }
-.goal-card .top-row .right {
+.goal-card .top-row .top .right {
   gap: 15px;
+}
+
+.goal-card-acc-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+  justify-self: flex-start;
 }
 
 .goal-card .bottom-row {

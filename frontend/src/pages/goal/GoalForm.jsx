@@ -41,9 +41,9 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
       setPeriod(val);
       return;
     }
-
+    
     setDateInput(false);
-
+    
     let dueDate = '';
     switch (val) {
       case 'week':
@@ -240,7 +240,7 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
                 {dateInput && (
                   <div className="select-input">
                     <p>Due date</p>
-                    <input type="date" onChange={handlePeriod} className="set-date"/>
+                    <input type="date" onChange={e => setGoal(cur => ({...cur, dueDate: e.target.value}))} className="set-date"/>
                   </div>
                 )}
               </Fragment>
@@ -262,7 +262,7 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
             {dateInput && (
               <div className="select-input">
                 <p>Due date</p>
-                <input type="date" onChange={handlePeriod} className="set-date"/>
+                <input type="date" onChange={e => setGoal(cur => ({...cur, dueDate: e.target.value}))} className="set-date"/>
               </div>
             )}
           </div>}

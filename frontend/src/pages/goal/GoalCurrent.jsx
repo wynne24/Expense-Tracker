@@ -15,8 +15,8 @@ import { Fragment } from "react";
 import './GoalCurrent.css'
 import dayjs from 'dayjs'
 
-export function GoalCurrent({ goals, curGoalIndex, accounts }) {
-  const goal = goals[curGoalIndex];
+export function GoalCurrent({ goals, curGoalId, accounts }) {
+  const goal = goals.find(g => g.id === curGoalId);
 
   const handleDueDateColor = (num) => {
     if (num < 31) return '#d1b352';
@@ -42,10 +42,16 @@ export function GoalCurrent({ goals, curGoalIndex, accounts }) {
             <div className="top-sec">
               <p className="name">{goal.name}</p>
               <div>
-                {goal.dueDate && <AlarmClock />}
-                <p style={{color: handleDueDateColor(goal.dueDate)}}>
-                  {goal.dueDate && `${getDaysLeft(goal.dueDate)} Days left!`}
-                </p>
+                {goal.status === 'active' &&
+                  <Fragment>
+                    {goal.dueDate && <AlarmClock />}
+                    <p style={{color: handleDueDateColor(goal.dueDate)}}>
+                      {goal.dueDate && `${getDaysLeft(goal.dueDate)} Days left!`}
+                    </p>
+                  </Fragment>
+                }
+                {goal.status === 'complete' && <p style={{color: '#77ad77'}}>Completed!</p>}
+                {goal.status === 'fail' && <p style={{color: '#be8080'}}>Failed!</p>}
               </div>
             </div>
 

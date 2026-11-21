@@ -1,0 +1,67 @@
+
+.dashboard {
+  container: dashboard / inline-size;
+}
+.db-grid-area {
+  display: grid;
+  grid-template-areas:
+    "total"
+    "chart"
+    "compare";
+  gap: 10px;
+}
+
+.db-total-container {
+  display: flex;
+  grid-area: total;
+  gap: 10px;
+}
+
+.total-card, .chart-card, .compare-card {
+  height: 100px;
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: var(--container-shadow);
+  background-color: var(--container-color);
+}
+
+.db-chart-container {
+  display: flex;
+  gap: 10px;
+  grid-area: chart;
+}
+
+.chart-card {
+  height: 263px;
+  flex: 1;
+}
+
+.db-compare-container {
+  display: flex;
+  gap: 10px;
+  grid-area: compare;
+}
+.compare-card {
+  flex: 1;
+}
+
+@container dashboard (max-width: 768px) {
+  .db-grid-area {
+    grid-template-areas:
+      "total chart"
+      "total compare"
+  }
+  .db-total-container {
+    flex-direction: column;
+  }
+}
+
+@container dashboard (max-width: 640px) {
+  .db-grid-area {
+    grid-template-areas:
+      "total"
+      "chart"
+      "compare"
+  }
+}

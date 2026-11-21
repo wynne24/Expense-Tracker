@@ -1,17 +1,19 @@
-import { Trophy, CircleX, BadgeCheck, BadgeX } from 'lucide-react'
+import { Trophy, CircleX, Goal } from 'lucide-react'
 import { GoalChart } from './GoalChart'
 import { GoalCard } from './GoalCard'
+import { Fragment, useState } from 'react';
+import { getIcon, classIcons } from '../../assets/Icons';
 import dayjs from 'dayjs';
 import './GoalDetail.css'
-import { useState } from 'react';
 
-export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
+export function GoalDetail({ goals, curGoalId, setCurGoalId, accounts }) {
   const activeGoals = goals.filter(goal => goal.status === 'active');
   const goaled = goals.filter(goal => goal.status !== 'active');
   const goalCompleted = goaled.filter(goal => goal.status === 'complete');
   const goalFailed = goaled.filter(goal => goal.status === 'fail');
 
   const [goalHistory, setGoalHistory] = useState(goaled);
+  const [goalHisTypeSum, setGoalHisTypeSum] = useState('all')
 
   const handleGoalHistory = (val) => {
     switch (val) {
@@ -24,6 +26,7 @@ export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
       default:
         setGoalHistory(goaled);
     }
+    setGoalHisTypeSum(val);
   }
 
   return (
@@ -42,8 +45,9 @@ export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
                   key={goal.id}
                   i={i}
                   goal={goal}
-                  curGoalIndex={curGoalIndex}
-                  setCurGoalIndex={setCurGoalIndex} 
+                  curGoalId={curGoalId}
+                  setCurGoalId={setCurGoalId} 
+                  accounts={accounts}
                 />
               );
             })}
@@ -61,11 +65,26 @@ export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
             </select>
 
             <div className="score">
-              <Trophy />
-              <p className='completed'>{goalCompleted.length}</p>
+              {goalHisTypeSum === 'all' && (
+                <Fragment>
+                  <Goal />
+                  <p>{goalHistory.length}</p>
+                </Fragment>
+              )}
 
-              <CircleX />
-              <p className='failed'>{goalFailed.length}</p>
+              {goalHisTypeSum === 'completed' && (
+                <Fragment>
+                  <Trophy />
+                  <p className='completed'>{goalCompleted.length}</p>
+                </Fragment>
+              )}
+
+              {goalHisTypeSum === 'failed' && (
+                <Fragment>
+                  <CircleX />
+                  <p className='failed'>{goalFailed.length}</p>
+                </Fragment>
+              )}
             </div>
           </div>
 
@@ -75,7 +94,7 @@ export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
                 key={his.id}
                 className={his.status === 'fail' ? "goal-history-card fail" : "goal-history-card"}>
                 <div className='icon'>
-                  {his.status === 'fail' ? <BadgeX /> : <BadgeCheck />}
+                  {getIcon(his.class, classIcons)}
                 </div>
 
                 <div className='details'>
@@ -91,7 +110,7 @@ export function GoalDetail({ goals, curGoalIndex, setCurGoalIndex }) {
         </div>
       </div>
 
-      <GoalChart />
+      <GoalChart goalCompleted={goalCompleted} goalFailed={goalFailed} />
       
     </div>
   );

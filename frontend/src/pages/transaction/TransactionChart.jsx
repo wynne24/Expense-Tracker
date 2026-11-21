@@ -2,10 +2,10 @@ import { DonutChart } from "../../components/charts/DonutChart.jsx";
 import { idToName } from "../../utils/format";
 import { getColor } from "../../utils/get";
 import { TrendingUp, TrendingDown } from 'lucide-react'
-import { useState } from "react";
+import { useState, memo } from "react";
 import "./TransactionChart.css";
 
-export function TransactionChart({ transactions, accounts, theme, curAccountIndex }) {
+export const TransactionChart = memo(function TransactionChart({ transactions, theme }) {
   const [chartType, setChartType] = useState('expense');
 
   const expenseTrans = transactions
@@ -43,14 +43,13 @@ export function TransactionChart({ transactions, accounts, theme, curAccountInde
         <div className="donut-container">
           <div className="donut">
             <DonutChart
-              curAccountIndex={curAccountIndex}
               expenseTrans={expenseTrans}
-              accounts={accounts}
               theme={theme}
+              chartType={chartType}
             />
           </div>
         </div>
       </div>
     </div>
   );
-}
+});

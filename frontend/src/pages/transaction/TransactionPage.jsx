@@ -21,7 +21,7 @@ export function TransactionPage({
   accounts,
   theme,
   goals,
-  curGoalIndex
+  curGoalId
 }) {
   const [typeToggle, setTypeToggle] = useState(true),
     [timeframe, setTimeframe] = useState(load("timeframe") || "day"),
@@ -35,6 +35,8 @@ export function TransactionPage({
   useEffect(() => {
     save("timeframe", timeframe);
   }, [timeframe]);
+
+  const goal = goals.find(g => g.id === curGoalId);
 
   const displayTransactions = filterByTimeframe(timeframe, transactions);
 
@@ -178,7 +180,7 @@ export function TransactionPage({
 
           <div className="list-container trans-input-goal">
             <NavLink to="/goals" style={{textDecoration: 'none'}}>
-              <GoalCard goal={goals[curGoalIndex]} style={{margin: "0"}}/>
+              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">Nothing here...🥲</div>}
             </NavLink>
           </div>
         </div>

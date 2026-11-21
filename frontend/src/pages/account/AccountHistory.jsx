@@ -1,6 +1,6 @@
 import "./AccountHistory.css";
 import { total } from "../../utils/format";
-import { getTxSum, filterByTimeframe } from "../../utils/get";
+import { getTxSum, filterByTimeframe, filterByTransType } from "../../utils/get";
 import { TransactionList } from "../../components/TransactionList";
 import { useState } from "react";
 import dayjs from "dayjs";
@@ -9,7 +9,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
   const [todayType, setTodayType] = useState('all');
   const [timeframe, setTimeframe] = useState('all');
 
-  const todayList = filterByTimeframe('day', transactions);
+  const todayList = filterByTransType(todayType, filterByTimeframe('day', transactions));
   const accountList = filterByTimeframe(timeframe, transactions);
 
   return (

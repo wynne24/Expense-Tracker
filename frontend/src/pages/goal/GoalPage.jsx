@@ -4,7 +4,7 @@ import { GoalDetail } from "./GoalDetail";
 import { GoalCurrent } from "./GoalCurrent";
 import { useRef } from "react";
 
-export function GoalPage({ accounts, addGoal, goals, curGoalIndex, setCurGoalIndex }) {
+export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId }) {
   const dialogRef = useRef(null);
 
   const addGoalForm = () => {
@@ -29,12 +29,13 @@ export function GoalPage({ accounts, addGoal, goals, curGoalIndex, setCurGoalInd
 
         <GoalForm dialogRef={dialogRef} accounts={accounts} addGoal={addGoal} />
 
-        <GoalCurrent goals={goals} curGoalIndex={curGoalIndex} accounts={accounts}/>
+        <GoalCurrent goals={goals} curGoalId={curGoalId} accounts={accounts}/>
 
         <GoalDetail
           goals={goals}
-          curGoalIndex={curGoalIndex}
-          setCurGoalIndex={setCurGoalIndex}
+          curGoalId={curGoalId}
+          setCurGoalId={setCurGoalId}
+          accounts={accounts}
         />
       </main>
     </>
