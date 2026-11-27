@@ -9,12 +9,9 @@ export function AccountPage({
   addAccount,
   setCurAccountIndex,
   accounts,
-  transactions,
+  accountTrans,
   curAccountIndex,
 }) {
-  const accountTrans = transactions.filter(
-    (trans) => trans.accountId === accounts[curAccountIndex].id,
-  );
 
   const dialogRef = useRef(null);
 

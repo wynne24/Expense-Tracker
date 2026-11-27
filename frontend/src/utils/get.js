@@ -61,7 +61,7 @@ export function getDaysElapsed(startDate) {
 }
 
 export function getPercent(cur, target) {
-  return target > 0 ? Math.min(100, (cur / target) * 100) : null;
+  return target > 0 ? Math.min(100, (cur / target) * 100) : 0;
 }
 
 export function getGoalProgress(goal) {

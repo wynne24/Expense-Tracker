@@ -67,10 +67,12 @@ export function TransactionHistory({ transactions, theme, accounts, curAccountIn
         </div>
       </div>
 
-      <TransactionChart
-        transactions={transactions}
-        theme={theme}
-      />
+      <div className="list-container">
+        <TransactionChart
+          transactions={transactions}
+          theme={theme}
+        />
+      </div>
     </div>
   );
 }

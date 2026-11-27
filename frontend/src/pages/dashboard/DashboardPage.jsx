@@ -1,78 +1,66 @@
-import "./DashboardPage.css"
+import "./DashboardPage.css";
+import { useState, useEffect } from "react";
+import { Timeframe } from "../../components/Timeframe";
+import { save, load } from "../../utils/localStorage";
+import { filterByTimeframe } from "../../utils/get";
+import { DashboardTop } from "./DashboardTop";
+import { DashboardMid } from "./DashboardMid";
+import { DashboardTrans } from "./DashboardTrans";
 
-export function DashboardPage() {
+export function DashboardPage({
+  accounts,
+  transactions,
+  curAccountIndex,
+  goals,
+  curGoalId,
+  theme,
+}) {
+  const [dbTimeframe, setDbTimeframe] = useState(load("dbTimeframe") || "day");
+
+  const acc = accounts[curAccountIndex];
+  const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
+  const accGoals = [...goals].filter((goal) => goal.affectedBy === acc.id);
+  const goal = goals.find((g) => g.id === curGoalId);
+
+  const displayTrans = filterByTimeframe(dbTimeframe, accTrans);
+
+  useEffect(() => {
+    save("dbTimeframe", dbTimeframe);
+  }, [dbTimeframe]);
+
   return (
     <>
-    <title>Dashboard</title>
+      <title>Dashboard</title>
 
-    <main className="dashboard">
-      <div className="page-title">
-        <h1>Dashboard</h1>
-        <p>You're have been so far! 🫡</p>
-      </div>
-
-      <div className="db-grid-area">
-        <div className="db-total-container">
-          <div className="total-card">
-            Context
-            Context
-            Context
+      <main className="dashboard">
+        <div className="page-header">
+          <div className="page-title">
+            <h1>Dashboard</h1>
+            <p>You're have been so far! 🫡</p>
           </div>
-
-          <div className="total-card">
-            Context
-            Context
-            Context
-          </div>
-
-          <div className="total-card">
-            Context
-            Context
-            Context
-          </div>
-
-          <div className="total-card">
-            Context
-            Context
-            Context
-          </div>
+          <Timeframe timeframe={dbTimeframe} setTimeframe={setDbTimeframe} />
         </div>
 
-        <div className="db-chart-container">
-          <div className="chart-card">
-            Context
-            Context
-            Context
-          </div>
+        <div className="db-grid-area">
+          <DashboardTop acc={acc} accountTrans={accTrans} accGoals={accGoals} />
 
-          <div className="chart-card">
-            Context
-            Context
-            Context
-          </div>
+          <DashboardMid
+            displayTrans={displayTrans}
+            theme={theme}
+            goal={goal}
+            dbTimeframe={dbTimeframe}
+            acc={acc}
+          />
+
+          <DashboardTrans
+            acc={acc}
+            accounts={accounts}
+            displayTrans={displayTrans}
+            curAccountIndex={curAccountIndex}
+          />
         </div>
-
-        <div className="db-compare-container">
-          <div className="compare-card">
-            Context
-            Context
-            Context
-          </div>
-
-          <div className="compare-card">
-            Context
-            Context
-            Context
-          </div>
-
-          <div className="compare-card">
-            Context
-            Context
-            Context
-          </div>
-        </div>
-      </div>
-    </main>
+      </main>
     </>
   );
-}6
+}
+6;

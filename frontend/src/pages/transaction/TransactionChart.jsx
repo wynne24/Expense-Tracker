@@ -26,28 +26,26 @@ export const TransactionChart = memo(function TransactionChart({ transactions, t
     }
 
   return (
-    <div className="list-container">
-      <div className="donut-chart">
-        <div className="chart-header">
-          <button 
-            style={{backgroundColor: chartType === 'expense' ? '#f75555' : '#72c060'}}
-            className="trans-type" 
-            onClick={handleChartTypeChange}
-            type="button"
-            >
-            {chartType === 'expense' ? <TrendingDown /> : <TrendingUp />}
-          </button>
-          <p>{chartType === 'expense' ? 'Expense' : 'Income'} Chart</p>
-        </div>
+    <div className="donut-chart">
+      <div className="chart-header">
+        <button 
+          style={{backgroundColor: chartType === 'expense' ? '#f75555' : '#72c060'}}
+          className="trans-type" 
+          onClick={handleChartTypeChange}
+          type="button"
+          >
+          {chartType === 'expense' ? <TrendingDown /> : <TrendingUp />}
+        </button>
+        <p>{chartType === 'expense' ? 'Expense' : 'Income'} Chart</p>
+      </div>
 
-        <div className="donut-container">
-          <div className="donut">
-            <DonutChart
-              expenseTrans={expenseTrans}
-              theme={theme}
-              chartType={chartType}
-            />
-          </div>
+      <div className="donut-container">
+        <div className="donut">
+          <DonutChart
+            expenseTrans={expenseTrans}
+            theme={theme}
+            chartType={chartType}
+          />
         </div>
       </div>
     </div>

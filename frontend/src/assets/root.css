@@ -23,6 +23,8 @@
   --des-bg: rgba(0, 0, 0, 0.1);
   --header-purple: rgb(51, 53, 136);
   --header-purpink: #583a9f;
+  --header-pink: #672f8f;
+  --header-lightpink: #772f88;
   --purple: #6366f1;
   --purpink: #8b5cf6;
   --gradient-normal: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);

@@ -1,67 +1,247 @@
-
+/* Dashboard Container */
 .dashboard {
   container: dashboard / inline-size;
+  overflow-y: auto;
+  transition: background-color 0.3s ease;
 }
 .db-grid-area {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: minmax(100px, 1fr);
   grid-template-areas:
-    "total"
-    "chart"
-    "compare";
+    "total total"
+    "chart trans";
   gap: 10px;
-}
-
-.db-total-container {
-  display: flex;
-  grid-area: total;
-  gap: 10px;
-}
-
-.total-card, .chart-card, .compare-card {
-  height: 100px;
-  flex: 1;
+  background-color: var(--bg-color);
   padding: 10px;
+  border-radius: 16px;
+  min-height: 0;
+}
+
+.db-top-container,
+.db-chart-container,
+.db-trans-container,
+.db-goal-container {
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.db-top-container {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-area: total;
+}
+
+.db-chart-container {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  grid-area: chart;
+}
+
+.db-trans-container {
+  grid-area: trans;
+}
+
+.db-trans-box, .db-chart-box {
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.account-trans-list {
+  height: 100%;
+  max-height: 280px;
+}
+
+.db-trans-container .most-trans {
+  display: flex;
+  gap: 10px;
+}
+
+.db-goal-container {
+  grid-template-columns: 35% 1fr;
+  grid-area: goal;
+}
+
+/* Header Colors */
+.small-card .first {
+  background-color: var(--header-purple);
+}
+.small-card .second {
+  background-color: var(--header-purpink);
+}
+.small-card .third {
+  background-color: var(--header-pink);
+}
+.small-card .fourth {
+  background-color: var(--header-lightpink);
+}
+.small-card .header {
+  font-size: clamp(14px, 10px + 0.5vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.small-card .header svg {
+  height: clamp(20px, 13px + 1vw, 24px);
+  width: clamp(20px, 13px + 1vw, 24px);
+}
+
+/* Cards */
+.small-card {
+  flex: 1;
   border-radius: 12px;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
 }
-
-.db-chart-container {
-  display: flex;
-  gap: 10px;
-  grid-area: chart;
+.small-card .header svg, .header svg {
+  color: var(--btn-color);
 }
 
-.chart-card {
-  height: 263px;
+.small-card {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-info .total,
+.goal-info .total {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card-info {
+  height: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.goal-info-box {
+  display: flex;
+  height: 100%;
+}
+.goal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+/* Total Card */
+.small-card .name {
+  font-size: 16px;
+  background-color: var(--header-purple);
+}
+.small-card .percent {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.small-card .green {
+  color: var(--up);
+}
+.small-card .red {
+  color: var(--down);
+}
+
+/* Trans Card */
+.most-trans {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  grid-area: most;
+}
+
+.list-header .db-date {
+  color: var(--btn-secondary);
+  font-size: 12px;
+}
+.small-card .category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cate-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.small-card .category div svg {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+}
+.small-card .category .date {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.small-card .note {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  gap: 5px;
+}
+.small-card .note svg {
+  height: 14px;
+  width: 14px;
+  color: var(--text-secondary);
+}
+
+/* Line Chart */
+.db-line-chart {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: var(--container-color);
+  min-height: 0;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: bold;
+  gap: 20px;
+  /* height: auto; */
   flex: 1;
 }
-
-.db-compare-container {
+.db-chart-header {
   display: flex;
   gap: 10px;
-  grid-area: compare;
+  white-space: nowrap;
 }
-.compare-card {
+.line-chart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  height: auto;
   flex: 1;
 }
 
 @container dashboard (max-width: 768px) {
   .db-grid-area {
-    grid-template-areas:
-      "total chart"
-      "total compare"
-  }
-  .db-total-container {
-    flex-direction: column;
-  }
-}
-
-@container dashboard (max-width: 640px) {
-  .db-grid-area {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "total"
       "chart"
-      "compare"
+      "trans";
+    min-height: auto;
+  }
+  .db-top-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .db-chart-container {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

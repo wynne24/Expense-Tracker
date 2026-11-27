@@ -15,7 +15,10 @@ export function money(number) {
 }
 
 export function date(date) {
-  return date.format('YYYY-MM-DD HH:mm:ss')
+  return date.format('YYYY-MM-DD HH:mm:ss');
+}
+export function dateDisplay(date) {
+  return dayjs(date).format('MMM DD, YY');
 }
 
 export function total(currency, num) {

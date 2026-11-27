@@ -1,0 +1,24 @@
+
+.timeframes {
+  background: var(--gradient-normal);
+  background-color: var(--container-color);
+  color: var(--btn-text);
+  box-shadow: var(--container-shadow);
+  appearance: none;
+  text-align-last: center;
+  font-weight: bold;
+  /* text-shadow: 0 0 5px rgba(255, 255, 255, 0.2); */
+  padding: 10px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.timeframes option {
+  text-align: left;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.timeframes:focus {
+  outline: 3px solid var(--text-primary);
+}

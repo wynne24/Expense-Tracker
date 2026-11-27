@@ -12,6 +12,7 @@ import { TransactionHistory } from "./TransactionHistory.jsx";
 import { filterByTimeframe } from "../../utils/get.js";
 import { load, save } from "../../utils/localStorage.js";
 import { GoalCard } from '../goal/GoalCard.jsx'
+import { Timeframe } from '../../components/Timeframe.jsx'
 import "./TransactionPage.css";
 
 export function TransactionPage({
@@ -83,17 +84,7 @@ export function TransactionPage({
             <p>Let's sprikle some richeness. ✨</p>
           </div>
 
-          <select
-            className="timeframes"
-            value={timeframe}
-            onChange={(e) => setTimeframe(e.target.value)}
-          >
-            <option value="day">Day</option>
-            <option value="week">Week</option>
-            <option value="month">Month</option>
-            <option value="year">Year</option>
-            <option value="all">All</option>
-          </select>
+          <Timeframe timeframe={timeframe} setTimeframe={setTimeframe}/>
         </div>
 
         <div className="trans-container">
@@ -180,7 +171,7 @@ export function TransactionPage({
 
           <div className="list-container trans-input-goal">
             <NavLink to="/goals" style={{textDecoration: 'none'}}>
-              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">Nothing here...🥲</div>}
+              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">Nothing going on yet...🥲</div>}
             </NavLink>
           </div>
         </div>

@@ -31,9 +31,7 @@ function App() {
     save("currentAccount", curAccountIndex);
     save("goals", goals);
     save("curGoalId", curGoalId);
-    console.log(
-      'goals', goals
-    );
+    // console.log( transactions, accounts, goals, );
   }, [theme, accounts, transactions, curAccountIndex, goals]);
 
   // Theme
@@ -51,6 +49,9 @@ function App() {
       },
     ]);
   };
+  const accountTrans = transactions.filter(
+    (trans) => trans.accountId === accounts[curAccountIndex].id,
+  );
 
   // Transactions
   const addTransaction = (transaction) => {
@@ -101,7 +102,7 @@ function App() {
           element={
             <AccountPage
               accounts={accounts}
-              transactions={transactions}
+              accountTrans={accountTrans}
               curAccountIndex={curAccountIndex}
               addAccount={addAccount}
               setCurAccountIndex={setCurAccountIndex}
@@ -134,7 +135,17 @@ function App() {
             />
           } 
         />
-        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="dashboard" element={
+          <DashboardPage 
+            accounts={accounts}
+            transactions={transactions}
+            curAccountIndex={curAccountIndex}
+            goals={goals}
+            theme={theme}
+            curGoalId={curGoalId}
+          />
+          } 
+        />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<SettingPage />} />
       </Routes>
