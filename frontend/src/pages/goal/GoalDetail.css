@@ -82,11 +82,23 @@
 .goal-history-card .top {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.goal-history-card .top .status {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.goal-history-card .top .date {
+  white-space: nowrap;
+  flex-shrink: 0
 }
 .goal-history-card .details {
   color: var(--text-secondary);
   flex: 1;
   padding: 5px 10px;
+  min-width: 0;
 
   p {
     font-weight: bold;

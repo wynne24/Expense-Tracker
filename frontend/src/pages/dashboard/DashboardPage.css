@@ -2,12 +2,10 @@
 .dashboard {
   container: dashboard / inline-size;
   overflow-y: auto;
-  transition: background-color 0.3s ease;
 }
 .db-grid-area {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  grid-template-rows: minmax(100px, 1fr);
+  grid-template-columns: minmax(0, 1fr) 380px;
   grid-template-areas:
     "total total"
     "chart trans";
@@ -16,6 +14,7 @@
   padding: 10px;
   border-radius: 16px;
   min-height: 0;
+  height: 100%;
 }
 
 .db-top-container,
@@ -24,7 +23,7 @@
 .db-goal-container {
   min-height: 0;
   min-width: 0;
-  height: auto;
+  height: 100%;
   display: grid;
   gap: 10px;
 }
@@ -53,7 +52,7 @@
 }
 .account-trans-list {
   height: 100%;
-  max-height: 280px;
+  max-height: 320px;
 }
 
 .db-trans-container .most-trans {
@@ -157,6 +156,7 @@
   gap: 10px;
   grid-template-columns: 1fr 1fr;
   grid-area: most;
+  min-height: 108px;
 }
 
 .list-header .db-date {
@@ -237,6 +237,7 @@
       "chart"
       "trans";
     min-height: auto;
+    height: auto;
   }
   .db-top-container {
     grid-template-columns: 1fr 1fr;

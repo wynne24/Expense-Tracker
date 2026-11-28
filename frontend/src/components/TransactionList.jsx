@@ -1,18 +1,16 @@
 import { NotebookPen } from 'lucide-react'
 import { money, idToName } from '../utils/format'
-import { getIcon, accountIcons, categoryIcons } from '../assets/Icons'
+import { getIcon, categoryIcons } from '../assets/Icons'
 import { getColor } from '../utils/get'
 import './TransactionList.css';
 
-export function TransactionList({ accounts, transactions }) {
-  
-  const getAccountById = (accountId) => {
-    return accounts.find(acc => acc?.id === accountId);
-  }
+export function TransactionList({ acc, transactions }) {
+
+  const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
 
   return (
       <ul className="list">
-        {transactions.length > 0 ? transactions.map((trans) => {
+        {accTrans.length > 0 ? accTrans.map((trans) => {
           return (
             <li key={trans.id}>
               <div className="list-detail">
@@ -29,21 +27,19 @@ export function TransactionList({ accounts, transactions }) {
                 }
               </div>
 
-              <div>
-                <div className="note use-account">
+              <div className="list-amount">
+                {/* <div className="note use-account">
                   {getIcon(getAccountById(trans.accountId).icon, accountIcons)}
                   <p>{getAccountById(trans.accountId).name}</p>
-                </div>
-
+                </div> */}
      
                 <p 
                   style={{color: trans.type === 'income' ? '#77ad77' : '#be8080'}}
                   className="transaction">
                     {trans.type === 'income' ? '+' : '-'}
-                    {getAccountById(trans.accountId).currency}
+                    {acc.currency}
                     {money(trans.amount)}
                 </p>
-           
               </div>
             </li>
           );

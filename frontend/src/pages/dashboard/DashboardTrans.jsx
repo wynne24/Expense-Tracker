@@ -1,10 +1,13 @@
-import { BanknoteCheck, Notebook } from 'lucide-react'
+import { Notebook } from 'lucide-react'
 import { TransactionList } from '../../components/TransactionList'
 import { total, dateDisplay, money, idToName } from "../../utils/format";
-import { getTxSum, getColor } from "../../utils/get";
+import { getTxSum, getColor, filterByTransType } from "../../utils/get";
 import { getIcon, categoryIcons } from '../../assets/Icons'
+import { useState } from 'react';
 
 export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans }) {
+  const [listType, setListType] = useState('all')
+
   const mostSpend = displayTrans.length ?
     displayTrans.reduce((max, cur) => cur.amount > max.amount ? cur : max) : "";
   const mostEarned = displayTrans.length ?
@@ -22,7 +25,8 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
                   <p>Recent Transactions</p>
                   <select 
                     className="filter"
-                    // add Value and Onchange
+                    value={listType}
+                    onChange={e => setListType(e.target.value)}
                   >
                     <option value="all">All</option>
                     <option value="expense">Expense</option>
@@ -40,8 +44,8 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               </div>
 
               <TransactionList
-                accounts={accounts}
-                transactions={displayTrans}
+                acc={acc}
+                transactions={filterByTransType(listType, displayTrans)}
               />
             </div>
           );
@@ -57,7 +61,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               <p className="cate-name">{idToName(mostSpend.category)}</p>
               <div className="category">
                 {getIcon(mostSpend.category, categoryIcons, getColor(mostSpend.type, mostSpend.category))}
-                <p className="total">{acc.currency}{money(mostSpend.amount)}</p>
+                <p className="total">{acc.currency}{money(mostSpend.amount || 0)}</p>
                 
               </div>
               <div className="note">
@@ -76,7 +80,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               <p className="cate-name">{idToName(mostEarned.category)}</p>
               <div className="category">
                 {getIcon(mostEarned.category, categoryIcons, getColor(mostEarned.type, mostEarned.category))}
-                <p className="total">{acc.currency}{money(mostEarned.amount)}</p>
+                <p className="total">{acc.currency}{money(mostEarned.amount || 0)}</p>
                 
               </div>
               <div className="note">

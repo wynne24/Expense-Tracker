@@ -99,7 +99,7 @@ export function GoalDetail({ goals, curGoalId, setCurGoalId, accounts }) {
 
                 <div className='details'>
                   <div className='top'>
-                    <span>{his.status === 'fail' ? 'Failed!' : 'Completed!'}</span>
+                    <span className="status">{his.status === 'fail' ? 'Failed!' : 'Completed!'}</span>
                     <span className="date">{dayjs(his.date).format('MMM DD, YY')}</span>
                   </div>
                   <p>{his.name}</p>

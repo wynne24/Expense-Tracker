@@ -5,10 +5,12 @@ import { TrendingUp, TrendingDown } from 'lucide-react'
 import { useState, memo } from "react";
 import "./TransactionChart.css";
 
-export const TransactionChart = memo(function TransactionChart({ transactions, theme }) {
+export const TransactionChart = memo(function TransactionChart({ transactions, theme, acc }) {
   const [chartType, setChartType] = useState('expense');
 
-  const expenseTrans = transactions
+  const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
+
+  const expenseTrans = accTrans
     .filter((trans) => trans.type === chartType)
     .reduce((acc, trans) => {
       const name = idToName(trans.category);

@@ -35,7 +35,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
             <p>{total(accounts[curAccountIndex]?.currency || '', getTxSum(todayList))}</p>
           </div>
 
-          <TransactionList accounts={accounts} transactions={todayList} />
+          <TransactionList acc={accounts[curAccountIndex]} transactions={todayList} />
         </div>
       </div>
 
@@ -68,7 +68,7 @@ export function AccountHistory({ accounts, transactions, curAccountIndex }) {
               </div>
 
               <TransactionList
-                accounts={accounts}
+                acc={accounts[curAccountIndex]}
                 transactions={accountList}
               />
             </div>

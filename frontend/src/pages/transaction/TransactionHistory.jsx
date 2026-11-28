@@ -6,7 +6,9 @@ import { useState } from "react";
 import "./TransactionHistory.css";
 
 export function TransactionHistory({ transactions, theme, accounts, curAccountIndex }) {
-  const [sortOrder, setSortOrder] = useState("most-recent")
+  const [sortOrder, setSortOrder] = useState("most-recent");
+
+  const acc = accounts[curAccountIndex];
 
   let newTrans = [...transactions];
 
@@ -60,17 +62,18 @@ export function TransactionHistory({ transactions, theme, accounts, curAccountIn
               </select>
             </div>
 
-            <p>{total(accounts[curAccountIndex]?.currency || '', getTxSum(newTrans))}</p>
+            <p>{total(acc?.currency || '', getTxSum(newTrans))}</p>
           </div>
 
-          <TransactionList transactions={newTrans} accounts={accounts} />
+          <TransactionList transactions={newTrans} acc={acc} />
         </div>
       </div>
 
       <div className="list-container">
         <TransactionChart
-          transactions={transactions}
+          transactions={newTrans}
           theme={theme}
+          acc={acc}
         />
       </div>
     </div>

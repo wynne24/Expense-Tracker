@@ -9,7 +9,7 @@ export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
 
   return (
     <div className="db-chart-container">
-      <TransactionChart transactions={displayTrans} theme={theme} />
+      <TransactionChart transactions={displayTrans} theme={theme} acc={acc} />
 
       <div className="db-chart-box">
         <NavLink to="/goals" style={{ textDecoration: "none" }}>
