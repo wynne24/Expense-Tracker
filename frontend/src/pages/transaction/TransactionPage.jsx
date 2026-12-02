@@ -37,7 +37,8 @@ export function TransactionPage({
     save("timeframe", timeframe);
   }, [timeframe]);
 
-  const goal = goals.find(g => g.id === curGoalId);
+  const acc = accounts[curAccountIndex];
+  const goal = goals.find(g => g.affectedBy === acc.id && g.id === curGoalId);
 
   const displayTransactions = filterByTimeframe(timeframe, transactions);
 
@@ -171,15 +172,14 @@ export function TransactionPage({
 
           <div className="list-container trans-input-goal">
             <NavLink to="/goals" style={{textDecoration: 'none'}}>
-              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">Nothing going on yet...🥲</div>}
+              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">No goal yet...🥲</div>}
             </NavLink>
           </div>
         </div>
 
         <TransactionHistory
-          curAccountIndex={curAccountIndex}
           transactions={displayTransactions}
-          accounts={accounts}
+          acc={acc}
           theme={theme}
         />
       </main>

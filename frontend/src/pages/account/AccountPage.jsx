@@ -11,6 +11,7 @@ export function AccountPage({
   accounts,
   accountTrans,
   curAccountIndex,
+  accTotals
 }) {
 
   const dialogRef = useRef(null);
@@ -42,12 +43,14 @@ export function AccountPage({
           accounts={accounts}
           setCurAccountIndex={setCurAccountIndex}
           curAccountIndex={curAccountIndex}
+          accTotals={accTotals}
         />
 
         {accounts.length > 0 ? <AccountHistory
           accounts={accounts}
           transactions={accountTrans}
           curAccountIndex={curAccountIndex}
+          accTotals={accTotals}
         />
         : ''}
       </main>

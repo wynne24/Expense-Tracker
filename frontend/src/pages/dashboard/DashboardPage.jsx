@@ -11,13 +11,14 @@ export function DashboardPage({
   accounts,
   transactions,
   curAccountIndex,
+  accTotals,
   goals,
   curGoalId,
   theme,
 }) {
   const [dbTimeframe, setDbTimeframe] = useState(load("dbTimeframe") || "day");
 
-  const acc = accounts[curAccountIndex];
+  const acc = accTotals[curAccountIndex];
   const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
   const accGoals = [...goals].filter((goal) => goal.affectedBy === acc.id);
   const goal = goals.find((g) => g.id === curGoalId);
@@ -40,24 +41,26 @@ export function DashboardPage({
           </div>
           <Timeframe timeframe={dbTimeframe} setTimeframe={setDbTimeframe} />
         </div>
+        
+        <div className="db-area">
+          <div className="db-grid-area">
+            <DashboardTop acc={acc} accountTrans={accTrans} accGoals={accGoals} />
 
-        <div className="db-grid-area">
-          <DashboardTop acc={acc} accountTrans={accTrans} accGoals={accGoals} />
+            <DashboardMid
+              displayTrans={displayTrans}
+              theme={theme}
+              goal={goal}
+              dbTimeframe={dbTimeframe}
+              acc={acc}
+            />
 
-          <DashboardMid
-            displayTrans={displayTrans}
-            theme={theme}
-            goal={goal}
-            dbTimeframe={dbTimeframe}
-            acc={acc}
-          />
-
-          <DashboardTrans
-            acc={acc}
-            accounts={accounts}
-            displayTrans={displayTrans}
-            curAccountIndex={curAccountIndex}
-          />
+            <DashboardTrans
+              acc={acc}
+              accounts={accounts}
+              displayTrans={displayTrans}
+              curAccountIndex={curAccountIndex}
+            />
+          </div>
         </div>
       </main>
     </>

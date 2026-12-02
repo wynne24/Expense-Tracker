@@ -8,10 +8,11 @@ import { GoalPage } from "./pages/goal/GoalPage";
 import { AccountPage } from "./pages/account/AccountPage";
 import { ProfilePage } from "./pages/profile/ProfilePage";
 import { SettingPage } from "./pages/setting/SettingPage";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
 import { updateGoalbyTrans } from "./utils/update";
+import { getAccTotals } from "./utils/get";
 import dayjs from "dayjs";
 import "./assets/root.css";
 
@@ -31,7 +32,7 @@ function App() {
     save("currentAccount", curAccountIndex);
     save("goals", goals);
     save("curGoalId", curGoalId);
-    // console.log( transactions, accounts, goals, );
+    console.log(theme);
   }, [theme, accounts, transactions, curAccountIndex, goals]);
 
   // Theme
@@ -52,6 +53,15 @@ function App() {
   const accountTrans = transactions.filter(
     (trans) => trans.accountId === accounts[curAccountIndex].id,
   );
+  const accTotals = useMemo(() => {
+    return accounts.map((acc) => {
+      const accTrans = transactions.filter(
+        (trans) => trans.accountId === acc.id,
+      );
+      const { income, expense } = getAccTotals(accTrans);
+      return {...acc, income, expense, curBalance: acc.balance + income - expense};
+    })
+  }, [accounts, transactions, curAccountIndex]);
 
   // Transactions
   const addTransaction = (transaction) => {
@@ -92,20 +102,31 @@ function App() {
         toggleTheme={toggleTheme}
         accounts={accounts}
         curAccountIndex={curAccountIndex}
+        accTotals={accTotals}
         setCurAccountIndex={setCurAccountIndex}
       />
 
       <Routes>
-        <Route index element={<HomePage />} />
+        <Route index 
+          element={
+            <HomePage 
+              accounts={accounts}
+              accTotals={accTotals}
+              curAccountIndex={curAccountIndex}
+              transactions={transactions}
+            />
+          } 
+        />
         <Route
           path="accounts"
           element={
             <AccountPage
               accounts={accounts}
-              accountTrans={accountTrans}
               curAccountIndex={curAccountIndex}
+              accountTrans={accountTrans}
               addAccount={addAccount}
               setCurAccountIndex={setCurAccountIndex}
+              accTotals={accTotals}
             />
           }
         />
@@ -140,6 +161,7 @@ function App() {
             accounts={accounts}
             transactions={transactions}
             curAccountIndex={curAccountIndex}
+            accTotals={accTotals}
             goals={goals}
             theme={theme}
             curGoalId={curGoalId}

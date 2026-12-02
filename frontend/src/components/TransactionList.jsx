@@ -37,7 +37,7 @@ export function TransactionList({ acc, transactions }) {
                   style={{color: trans.type === 'income' ? '#77ad77' : '#be8080'}}
                   className="transaction">
                     {trans.type === 'income' ? '+' : '-'}
-                    {acc.currency}
+                    <span className="acc-currency">{acc.currency}</span>
                     {money(trans.amount)}
                 </p>
               </div>

@@ -16,9 +16,10 @@ export function Header({
   toggleTheme,
   accounts,
   setCurAccountIndex,
+  accTotals,
   curAccountIndex,
 }) {
-  const acc = accounts[curAccountIndex];
+  const acc = accTotals[curAccountIndex];
 
   const nextAcc = () => {
     setCurAccountIndex((i) => (i === accounts.length - 1 ? 0 : i + 1));
@@ -47,7 +48,7 @@ export function Header({
         <p className="acc-type">{idToName(acc?.type)}</p>
 
         <div className="acc-balance">
-          {acc?.currency}
+          <span className="acc-currency">{acc?.currency}</span>
           {money(
             acc?.balance -
               acc?.expense +

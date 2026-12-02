@@ -2,8 +2,8 @@ import { money, idToName } from "../utils/format";
 import { getIcon, accountIcons } from "../assets/Icons";
 import "./CurrentAccount.css";
 
-export function CurrentAccount({ accounts, curAccountIndex }) {
-  const acc = accounts[curAccountIndex];
+export function CurrentAccount({ accTotals, curAccountIndex }) {
+  const acc = accTotals[curAccountIndex];
 
   return (
     <div className="current-account">
@@ -25,15 +25,15 @@ export function CurrentAccount({ accounts, curAccountIndex }) {
           </div>
 
           <p className="account-balance">
-            {acc.currency}
-            {money(acc.balance + acc.income - acc.expense || 0)}
+            <span className="acc-currency">{acc.currency}</span>
+            {money(acc.curBalance || 0)}
           </p>
 
           <div className="account-total">
             <div className="account-total-income">
               <p className="text-main">INCOME</p>
               <p>
-                +{acc.currency}
+                +<span className="acc-currency">{acc.currency}</span>
                 {money(acc.income)}
               </p>
             </div>
@@ -41,7 +41,7 @@ export function CurrentAccount({ accounts, curAccountIndex }) {
             <div className="account-total-expense">
               <p className="text-main">EXPENSE</p>
               <p>
-                -{acc.currency}
+                -<span className="acc-currency">{acc.currency}</span>
                 {money(acc.expense)}
               </p>
             </div>

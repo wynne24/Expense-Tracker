@@ -12,13 +12,16 @@ export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
       <TransactionChart transactions={displayTrans} theme={theme} acc={acc} />
 
       <div className="db-chart-box">
-        <NavLink to="/goals" style={{ textDecoration: "none" }}>
-          {goal ? (
-            <GoalCard goal={goal} style={{ margin: "0" }} />
-          ) : (
-            <div className="no-account">Nothing going on yet...🥲</div>
-          )}
-        </NavLink>
+        {goal.affectedBy === acc.id ?
+          <NavLink to="/goals" style={{ textDecoration: "none" }}>
+            {goal ? (
+              <GoalCard goal={goal} style={{ margin: "0" }} />
+            ) : (
+              <div className="no-account">Nothing going on yet...🥲</div>
+            )}
+          </NavLink>
+          : null
+        }
 
         <div className="db-line-chart">
           <div className="db-chart-header">

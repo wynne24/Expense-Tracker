@@ -3,18 +3,17 @@ import { getTxSum } from "../../utils/get.js";
 import { TransactionList } from "../../components/TransactionList";
 import { TransactionChart } from "./TransactionChart.jsx";
 import { useState } from "react";
+import dayjs from 'dayjs'
 import "./TransactionHistory.css";
 
-export function TransactionHistory({ transactions, theme, accounts, curAccountIndex }) {
+export function TransactionHistory({ transactions, theme, acc }) {
   const [sortOrder, setSortOrder] = useState("most-recent");
-
-  const acc = accounts[curAccountIndex];
 
   let newTrans = [...transactions];
 
   switch (sortOrder) {
     case "oldest":
-      newTrans.sort((a, b) => new Date(a.date) - new Date(b.date));
+      newTrans.sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf);
       break;
     case "most-spent":
       newTrans = newTrans
@@ -37,7 +36,7 @@ export function TransactionHistory({ transactions, theme, accounts, curAccountIn
         .sort((a, b) => a.amount - b.amount);
       break;
     default:
-      newTrans.sort((a, b) => new Date(b.date) - new Date(a.date));
+      newTrans.sort((a, b) => dayjs(b.date).valueOf() - dayjs(a.date).valueOf);
   }
 
   return (

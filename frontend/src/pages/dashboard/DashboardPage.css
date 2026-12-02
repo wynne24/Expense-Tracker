@@ -1,20 +1,28 @@
 /* Dashboard Container */
 .dashboard {
   container: dashboard / inline-size;
+}
+.db-area {
+  background-color: var(--bg-color);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
   overflow-y: auto;
 }
 .db-grid-area {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) minmax(1fr, 480px);
+  grid-template-rows: 100px minmax(0, 1fr);
   grid-template-areas:
     "total total"
     "chart trans";
   gap: 10px;
-  background-color: var(--bg-color);
-  padding: 10px;
-  border-radius: 16px;
+  border-radius: 8px;
   min-height: 0;
   height: 100%;
+  overflow-y: auto;
 }
 
 .db-top-container,
@@ -36,10 +44,12 @@
 .db-chart-container {
   grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
   grid-area: chart;
+  min-height: 320px;
 }
 
 .db-trans-container {
   grid-area: trans;
+  min-height: 320px;
 }
 
 .db-trans-box, .db-chart-box {
@@ -51,7 +61,7 @@
   gap: 10px;
 }
 .account-trans-list {
-  height: 100%;
+  height: auto;
   max-height: 320px;
 }
 
@@ -66,19 +76,19 @@
 }
 
 /* Header Colors */
-.small-card .first {
+.first {
   background-color: var(--header-purple);
 }
-.small-card .second {
+.second {
   background-color: var(--header-purpink);
 }
-.small-card .third {
+.third {
   background-color: var(--header-pink);
 }
-.small-card .fourth {
+.fourth {
   background-color: var(--header-lightpink);
 }
-.small-card .header {
+.header {
   font-size: clamp(14px, 10px + 0.5vw, 16px);
   display: flex;
   align-items: center;
@@ -92,19 +102,17 @@
 /* Cards */
 .small-card {
   flex: 1;
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
-}
-.small-card .header svg, .header svg {
-  color: var(--btn-color);
-}
-
-.small-card {
   min-height: 100px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+.small-card .header svg, .header svg,
+.small-card .list-header svg {
+  color: var(--btn-color);
 }
 
 .card-info .total,
@@ -149,6 +157,11 @@
 .small-card .red {
   color: var(--down);
 }
+.card-info .total-box {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
 
 /* Trans Card */
 .most-trans {
@@ -158,10 +171,15 @@
   grid-area: most;
   min-height: 108px;
 }
-
 .list-header .db-date {
+  margin-top: 3px;
   color: var(--btn-secondary);
-  font-size: 12px;
+  font-size: 10px;
+}
+.list-header .title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .small-card .category {
   display: flex;
@@ -232,6 +250,7 @@
 @container dashboard (max-width: 768px) {
   .db-grid-area {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
     grid-template-areas:
       "total"
       "chart"

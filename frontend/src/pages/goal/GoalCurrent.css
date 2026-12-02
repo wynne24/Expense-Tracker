@@ -127,6 +127,7 @@
   width: 100%;
 }
 .progress-track {
+  display: grid;
   position: relative;
   background-color: var(--bg-color);
   overflow: hidden;
@@ -135,13 +136,16 @@
   width: 100%;
 }
 .progress {
+  grid-area: 1 / 1;
   border-radius: 4px;
   background: var(--gradient-normal);
   height: 100%;
   transition: width 0.4s ease;
+  z-index: 2;
 }
 .progress-red {
   background: var(--gradient-red);
+  z-index: 1;
 }
 .tick {
   position: absolute;
@@ -150,9 +154,16 @@
   width: 1px;
   background-color: var(--text-disabled);
   transform: translateX(-50%);
+  z-index: 3;
+}
+
+.progress-race {
+  display: grid;
+  position: relative;
 }
 
 .piggy-track {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: row-reverse;
   min-width: 24px;
@@ -166,7 +177,7 @@
   }
 }
 
-.end-point .skull svg {
+.skull svg {
   filter: drop-shadow(0 0 4px red);
   color: var(--text-primary);
   fill: none;

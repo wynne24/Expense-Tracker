@@ -27,7 +27,7 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId }) 
           </button>
         </div>
 
-        <GoalForm dialogRef={dialogRef} accounts={accounts} addGoal={addGoal} />
+        <GoalForm dialogRef={dialogRef} accounts={accounts} addGoal={addGoal} setCurGoalId={setCurGoalId} goals={goals}/>
 
         <GoalCurrent goals={goals} curGoalId={curGoalId} accounts={accounts}/>
 

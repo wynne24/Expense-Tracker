@@ -1,0 +1,102 @@
+import { WalletCards, BanknoteArrowUp, BanknoteArrowDown, CalendarCheck } from "lucide-react";
+import { money } from "../../utils/format";
+import { getPercent, get1stTxDate } from "../../utils/get";
+import dayjs from 'dayjs'
+import "./HomeTotal.css";
+
+export function HomeTotal({
+  acc,
+  transactions,
+  totalIncome,
+  totalOutcome,
+  totalInitialBalance,
+  totalNetworth,
+}) {
+  const growthPercent =
+    ((totalNetworth - totalInitialBalance) / totalInitialBalance) * 100;
+  const totalDaySpent = useMemo(() => {
+    if (!transactions) return 0;
+
+    const firstDate = get1stTxDate(transactions);
+    const days = dayjs().startOf("day").diff(firstDate.startOf("day"), "day");
+    return Math.max(0, days);
+  }, [transactions]);
+
+  return (
+    <div className="home-top-container">
+      <div className="home-total-card">
+        <div className="list-header total-header first">
+          <div className="header">
+            <WalletCards />
+            Total Net Worth
+          </div>
+        </div>
+        <div className="card-info home-card-info">
+          <div className="total-box">
+            <p className="home-total">
+              <span className="acc-currency">{acc.currency}</span>
+              {money(totalNetworth)}
+            </p>
+            <p className={growthPercent < 0 ? "note red" : "note green"}>
+              {growthPercent >= 0 ? "+" : ""}
+              {growthPercent.toFixed(2)}%
+            </p>
+          </div>
+          <p className="note">
+            Total Initial: <span className="acc-currency">{acc.currency}</span>
+            {money(totalInitialBalance)}
+          </p>
+        </div>
+      </div>
+
+      <div className="home-total-card">
+        <div className="list-header total-header second">
+          <div className="header">
+            <BanknoteArrowUp />
+            Total Income
+          </div>
+        </div>
+        <div className="card-info home-card-info">
+          <p className="home-total">
+            <span className="acc-currency">{acc.currency}</span>
+            {money(totalIncome)}
+          </p>
+          <p className="note green">
+            {getPercent(totalIncome, totalIncome + totalOutcome).toFixed(2)}%
+          </p>
+        </div>
+      </div>
+
+      <div className="home-total-card">
+        <div className="list-header total-header third">
+          <div className="header">
+            <BanknoteArrowDown />
+            Total Outcome
+          </div>
+        </div>
+        <div className="card-info home-card-info">
+          <p className="home-total">
+            <span className="acc-currency">{acc.currency}</span>
+            {money(totalOutcome)}
+          </p>
+          <p className="note red">
+            {getPercent(totalOutcome, totalIncome + totalOutcome).toFixed(2)}%
+          </p>
+        </div>
+      </div>
+
+      <div className="home-total-card">
+        <div className="list-header total-header fourth">
+          <div className="header">
+            <CalendarCheck />
+            Days Spent
+          </div>
+        </div>
+        <div className="card-info home-card-info">
+          <p className="home-total">{totalDaySpent}</p>
+          <p className="note">Start date: {get1stTxDate(transactions).format("MMM DD, YY")}</p>
+        </div>
+      </div>
+    </div>
+  );
+}

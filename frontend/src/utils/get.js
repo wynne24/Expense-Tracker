@@ -8,13 +8,38 @@ export function getColor(transType, id) {
   return category?.color;
 }
 
+export function sum(nums) {
+  return nums.reduce((acc, n) => acc + n, 0);
+}
+
 export function getTxSum(trans) {
   let sum = 0;
 
   for (const tran of trans) {
-    tran.type === 'income' ? sum += tran.amount : sum -= tran.amount;
+    tran.type ==='income' ? sum += tran.amount : sum -= tran.amount;
   }
   return sum;
+}
+
+export function get1stTxDate(trans) {
+  if (!trans) return dayjs().format('YYYY-MM-DD HH:mm:ss');
+  return trans.reduce((earliest, tran) => {
+    const cur = dayjs(tran.date);
+    return cur.isBefore(earliest) ? cur : earliest;
+  }, dayjs(trans[0].date))
+}
+
+export function getAccTotals(trans) {
+  return trans.reduce((acc, tran) => {
+    const val = Math.abs(Number(tran.amount) || 0);
+
+    if (tran.type === "income") {
+      acc.income += val;
+    } else if (tran.type === 'expense') {
+      acc.expense += val;
+    }
+    return acc;
+  }, {income: 0, expense: 0});
 }
 
 export function filterByTransType(val, transactions) {

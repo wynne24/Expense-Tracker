@@ -8,6 +8,7 @@
   padding: 10px;
   background-color: var(--container-color);
   height: calc(100% - 20px);
+  min-height: 0;
 }
 
 .chart-header {

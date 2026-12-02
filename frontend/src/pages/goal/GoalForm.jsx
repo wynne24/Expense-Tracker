@@ -21,13 +21,15 @@ const newGoal = {
   // isArchived: 'Finish date'
 };
 
-export function GoalForm({ dialogRef, accounts, addGoal }) {
+export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) {
   const [goal, setGoal] = useState(newGoal);
   const [classes, setClasses] = useState('saver');
   const [dateInput, setDateInput] = useState(false);
   const [period, setPeriod] = useState('week');
 
   const inputRef = useRef(null);
+
+  const activeGoals = goals.filter((g) => g.status === 'active');
 
   const closeGoalForm = () => {
     dialogRef.current.close();
@@ -90,6 +92,7 @@ export function GoalForm({ dialogRef, accounts, addGoal }) {
     }
     
     addGoal(goal);
+    if (!activeGoals) setCurGoalId(goal.id)
     closeGoalForm();
     setGoal({...newGoal, dueDate: getPeriodEndDate(7)});
     setClasses('saver');

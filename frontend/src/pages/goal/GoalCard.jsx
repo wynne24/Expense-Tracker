@@ -1,5 +1,5 @@
 import { idToName } from '../../utils/format';
-import { getDaysLeft } from '../../utils/get';
+import { getDaysLeft, getPercent } from '../../utils/get';
 import { getIcon, classIcons } from '../../assets/Icons';
 import './GoalCard.css'
 
@@ -61,6 +61,12 @@ export function GoalCard({ goal, curGoalId, setCurGoalId, style, accounts }) {
       <div className="bottom-row">
         <div className="progress-track">
           <div className={goal.class === 'saver' ? "progress progress-red" : "progress"} style={{width: `${goal.progress}%`}}></div>
+          
+          {goal.class === 'planner' && 
+            <div 
+            className="progress progress-red" 
+            style={{width: `${getPercent(goal.saved, Number(goal.saveTarget))}%`}}>
+          </div>}
         </div>
         <p>{goal.progress}%</p>
       </div>

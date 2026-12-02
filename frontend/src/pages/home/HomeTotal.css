@@ -1,0 +1,40 @@
+
+.home-top-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+.home-total-card {
+  flex: 1;
+  border-radius: 8px;
+  box-shadow: var(--container-shadow);
+  background-color: var(--container-color);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.home-total-card .total-header {
+  padding: 5px 10px;
+}
+.home-total-card .total-header .header {
+  font-size: 14px;
+}
+.home-total-card .home-total {
+  font-size: 18px;
+  font-weight: 500;
+}
+.home-total-card .home-card-info {
+  padding: 5px 10px;
+  height: auto;
+}
+.home-total-card .header svg {
+  height: 19px;
+  width: 19px;
+}
+.home-card-info .note {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.home-card-info .green {color: var(--up)}
+.home-card-info .red {color: var(--down)}

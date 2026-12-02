@@ -1,7 +1,7 @@
 :root {
   /* Navbar */
   --bg-color: rgb(220, 220, 235);
-  --bg-color-main: rgb(240, 240, 250);
+  --bg-color-main: rgb(235, 235, 245);
   --container-color: rgb(255, 255, 255);
   --container-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
   --text-primary: rgb(0, 0, 0 ,0.87);

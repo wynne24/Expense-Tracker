@@ -24,7 +24,7 @@ export function GoalChart({ goalCompleted, goalFailed }) {
             >
             {chartType ? <Trophy /> : <Ghost />}
           </button>
-          <p>{chartType ? 'Completed Goals' : 'Failed Goals'} Chart</p>
+          <p>{chartType ? 'Completed Goals' : 'Failed Goals'}</p>
         </div>
 
         <div className="bar-container">

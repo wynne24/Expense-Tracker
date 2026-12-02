@@ -125,3 +125,7 @@ main .page-title {
     color: var(--btn-text);
   }
 }
+
+.acc-currency {
+  line-height: 0;
+}

@@ -30,7 +30,7 @@ ChartJS.register(
 );
 
 export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
-  const textSecondary = theme === "light" ? "#00000099" : "#ffffff99";
+  const textSecondary = theme === 'light' ? '#00000099' : '#ffffff99';
 
   const getTimeScale = (timeframe, timestamp) => {
     switch (timeframe) {
@@ -114,6 +114,7 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
           fill: true,
           pointRadius: 3,
           tension: 0.2,
+          // cubicInterpolationMode: 'monotone',
         },
       },
       plugins: {
@@ -165,7 +166,7 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
     };
     
     return { lineChartData: data, lineChartOptions: options}
-  }, [displayTrans, dbTimeframe]);
+  }, [displayTrans, dbTimeframe, theme]);
 
   return <Line data={lineChartData} options={lineChartOptions} />;
 }

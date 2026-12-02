@@ -1,17 +1,33 @@
-import { Notebook } from 'lucide-react'
+import { BanknoteArrowDown, BanknoteArrowUp, Notebook } from 'lucide-react'
 import { TransactionList } from '../../components/TransactionList'
 import { total, dateDisplay, money, idToName } from "../../utils/format";
-import { getTxSum, getColor, filterByTransType } from "../../utils/get";
+import { getColor, filterByTransType } from "../../utils/get";
 import { getIcon, categoryIcons } from '../../assets/Icons'
 import { useState } from 'react';
 
 export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans }) {
   const [listType, setListType] = useState('all')
 
-  const mostSpend = displayTrans.length ?
-    displayTrans.reduce((max, cur) => cur.amount > max.amount ? cur : max) : "";
-  const mostEarned = displayTrans.length ?
-    displayTrans.reduce((max, cur) => cur.amount < max.amount ? cur : max) : "";
+  const mostEarned = filterByTransType('income', displayTrans)
+    .reduce((max, tran) => {
+      return !max || tran.amount > max.amount ? tran : max;
+    }, null);
+
+  const mostSpend = filterByTransType('expense', displayTrans)
+    .reduce((max, tran) => {
+      return !max || tran.amount > max.amount ? tran : max;
+    }, null);
+  
+  const transTotal = (type) => {
+    switch (type) {
+      case 'income':
+        return acc.income;
+      case 'expense':
+        return acc.expense;
+      case 'all':
+        return acc.income - acc.expense;
+    }
+  }
 
   return (
     <div className="db-trans-container">
@@ -37,7 +53,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
                 <div className="income-expense">
                   <div>
                     <p className="total">
-                      {total(account.currency, getTxSum(displayTrans))}
+                      {total(account.currency, transTotal(listType))}
                     </p>
                   </div>
                 </div>
@@ -54,38 +70,44 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
         <div className="most-trans">
           <div className="small-card">
             <div className="list-header most-spend first">
-              <p>Most Spend</p>
-              <p className="db-date">{dateDisplay(mostSpend.date)}</p>
+              <div className="title">
+                <BanknoteArrowDown />
+                <p>Most Spend</p>
+              </div>
+              <p className="db-date">{mostSpend ? dateDisplay(mostSpend?.date) : null}</p>
             </div>
             <div className="card-info">
-              <p className="cate-name">{idToName(mostSpend.category)}</p>
+              <p className="cate-name" style={{color: "var(--down)"}}>{idToName(mostSpend?.category)}</p>
               <div className="category">
-                {getIcon(mostSpend.category, categoryIcons, getColor(mostSpend.type, mostSpend.category))}
-                <p className="total">{acc.currency}{money(mostSpend.amount || 0)}</p>
+                {getIcon(mostSpend?.category, categoryIcons, getColor(mostSpend?.type, mostSpend?.category))}
+                <p className="total"><span className="acc-currency">{acc.currency}</span>{money(mostSpend?.amount || 0)}</p>
                 
               </div>
               <div className="note">
                 <Notebook />
-                <p>{mostSpend.note || "None"}</p>
+                <p>{mostSpend?.note || "None"}</p>
               </div>
             </div>
           </div>
 
           <div className="small-card">
             <div className="list-header most-income second">
-              <p>Most Earned</p>
-              <p className="db-date">{dateDisplay(mostEarned.date)}</p>
+              <div className="title">
+                <BanknoteArrowUp />
+                <p>Most Earned</p>
+              </div>
+              <p className="db-date">{mostEarned ? dateDisplay(mostEarned?.date) : null}</p>
             </div>
             <div className="card-info">
-              <p className="cate-name">{idToName(mostEarned.category)}</p>
+              <p className="cate-name" style={{color: "var(--up)"}}>{idToName(mostEarned?.category)}</p>
               <div className="category">
-                {getIcon(mostEarned.category, categoryIcons, getColor(mostEarned.type, mostEarned.category))}
-                <p className="total">{acc.currency}{money(mostEarned.amount || 0)}</p>
+                {mostEarned ? getIcon(mostEarned?.category, categoryIcons, getColor(mostEarned?.type, mostEarned?.category)) : null}
+                <p className="total"><span className="acc-currency">{acc.currency}</span>{money(mostEarned?.amount || 0)}</p>
                 
               </div>
               <div className="note">
                 <Notebook />
-                <p>{mostEarned.note || "None"}</p>
+                <p>{mostEarned?.note || "None"}</p>
               </div>
             </div>
           </div>

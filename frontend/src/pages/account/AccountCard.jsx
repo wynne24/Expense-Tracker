@@ -4,14 +4,14 @@ import { CurrentAccount } from '../../components/CurrentAccount'
 import { getIcon, accountIcons } from '../../assets/Icons'
 import './AccountCard.css'
 
-export function AccountCard({ accounts, setCurAccountIndex, curAccountIndex }) {
+export function AccountCard({ setCurAccountIndex, curAccountIndex, accTotals }) {
 
   return (
     <div className="account-container"> 
-      <CurrentAccount accounts={accounts} curAccountIndex={curAccountIndex} />
+      <CurrentAccount curAccountIndex={curAccountIndex} accTotals={accTotals} />
             
       <div className="account-box">
-        {accounts.length > 1 ? accounts.map((account, i) => {
+        {accTotals.length > 1 ? accTotals.map((account, i) => {
           if (i === curAccountIndex) return null;
           
           return (
@@ -32,17 +32,20 @@ export function AccountCard({ accounts, setCurAccountIndex, curAccountIndex }) {
                 </div>
               </div>
 
-              <p className="account-balance">{account.currency}{money(account.balance + account.income - account.expense || 0)}</p>
+              <p className="account-balance">
+                <span className="acc-currency">{account.currency}</span>
+                {money(account.curBalance || 0)}
+              </p>
               
               <div className="account-total">
                 <div className="account-total-income">
                   <p className="text-main">INCOME</p>
-                  <p>+{account.currency}{money(account.income)}</p>
+                  <p>+<span className="acc-currency">{account.currency}</span>{money(account.income)}</p>
                 </div>
 
                 <div className="account-total-expense">
                   <p className="text-main">EXPENSE</p>
-                  <p>-{account.currency}{money(account.expense)}</p>
+                  <p>-<span className="acc-currency">{account.currency}</span>{money(account.expense)}</p>
                 </div>
               </div>
 
