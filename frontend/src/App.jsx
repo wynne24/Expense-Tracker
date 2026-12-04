@@ -32,7 +32,6 @@ function App() {
     save("currentAccount", curAccountIndex);
     save("goals", goals);
     save("curGoalId", curGoalId);
-    console.log(theme);
   }, [theme, accounts, transactions, curAccountIndex, goals]);
 
   // Theme
@@ -50,9 +49,9 @@ function App() {
       },
     ]);
   };
-  const accountTrans = transactions.filter(
-    (trans) => trans.accountId === accounts[curAccountIndex].id,
-  );
+  const accountTrans = accounts[curAccountIndex] ? transactions.filter(
+    (trans) => trans.accountId === accounts[curAccountIndex].id
+  ) : [];
   const accTotals = useMemo(() => {
     return accounts.map((acc) => {
       const accTrans = transactions.filter(
@@ -114,6 +113,11 @@ function App() {
               accTotals={accTotals}
               curAccountIndex={curAccountIndex}
               transactions={transactions}
+              theme={theme}
+              goals={goals}
+              addAccount={addAccount}
+              addTransaction={addTransaction}
+              addGoal={addGoal}
             />
           } 
         />

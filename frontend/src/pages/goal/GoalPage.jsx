@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus, Lock } from "lucide-react";
 import { GoalForm } from "./GoalForm";
 import { GoalDetail } from "./GoalDetail";
 import { GoalCurrent } from "./GoalCurrent";
@@ -16,6 +16,13 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId }) 
       <title>Goals</title>
 
       <main>
+        {accounts.length > 0 || (
+          <div className="page-lock">
+            <Lock />
+            Get an account to unlock!
+          </div>
+        )}
+
         <div className="page-header">
           <div className="page-title">
             <h1>Goals</h1>

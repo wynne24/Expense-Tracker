@@ -29,7 +29,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
 
   const inputRef = useRef(null);
 
-  const activeGoals = goals.filter((g) => g.status === 'active');
+  const activeGoals = goals ? goals.filter((g) => g.status === 'active') : [];
 
   const closeGoalForm = () => {
     dialogRef.current.close();
@@ -185,9 +185,9 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 setGoal(cur => ({...cur, affectedBy: e.target.value}));
               }}>
                 <option value="all">All accounts</option>
-                {accounts.map((acc) => {
+                {accounts ? accounts.map((acc) => {
                   return <option key={acc.id} value={acc.id}>{acc.name}</option>
-                })}
+                }) : ""}
               </select>
             </div>
           </div>

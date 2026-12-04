@@ -11,6 +11,7 @@
   --btn: rgb(232, 232, 243);
   --btn-hover: rgb(235, 235, 245);
 
+  --percent: rgb(237, 202, 1);
 
   --btn-text: rgb(225, 225, 225);
   --btn-secondary: rgb(185, 185, 185);
@@ -79,5 +80,7 @@
   --sword-glow: rgba(255, 217, 0, 0.5);
   --wand-glow: rgb(255, 110, 243);
 
-  --pig: rgb(233, 150, 162);
+  --percent: rgb(220, 194, 45);
+
+  --pig: rgb(224, 151, 162);
 }

@@ -1,0 +1,64 @@
+
+/* Header */
+.home-chart-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: bold;
+  overflow: hidden;
+
+  svg {
+    height: 20px;
+    width: 20px;
+  }
+}
+.home-chart-header div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.home-chart-header .num {
+  font-size: 12px;
+  font-weight: 300;
+}
+
+
+/* Horizontal Bar Chart */
+.home-bar-chart, .home-line-chart {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: var(--container-color);
+  grid-area: homeBar;
+  min-width: 400px;
+}
+
+/* Line Chart */
+.home-line-chart {
+  grid-area: homeLine;
+  min-width: 0;
+}
+.home-bar, .line-chart {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+
+/* Compare Chart */
+.home-compare-chart {
+  grid-area: homeCompare;
+  min-width: 0;
+}
+.home-compare-container {
+  overflow: hidden;
+  overflow-x: auto;
+  height: 100%;
+  min-width: 500px;
+}
+.home-compare {
+  width: 100%;
+}

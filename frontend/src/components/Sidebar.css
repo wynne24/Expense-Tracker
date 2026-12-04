@@ -89,7 +89,7 @@ aside .sidebar-header a {
   svg {
     height: 30px;
     width: 30px;
-    fill: rgba(255, 174, 189, 0.5);
+    fill: var(--pig);
   }
 }
 

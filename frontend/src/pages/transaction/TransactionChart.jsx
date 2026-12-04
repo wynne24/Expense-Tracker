@@ -10,22 +10,11 @@ export const TransactionChart = memo(function TransactionChart({ transactions, t
 
   const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
 
-  const expenseTrans = accTrans
-    .filter((trans) => trans.type === chartType)
-    .reduce((acc, trans) => {
-      const name = idToName(trans.category);
+  const displayTrans = accTrans.filter((trans) => trans.type === chartType);
 
-      if (!acc[name]) {
-        acc[name] = { total: 0, color: getColor(trans.type, trans.category) };
-      }
-
-      acc[name].total += trans.amount;
-      return acc;
-    }, {});
-
-    const handleChartTypeChange = () => {
-      chartType === 'expense' ? setChartType('income') : setChartType('expense');
-    }
+  const handleChartTypeChange = () => {
+    chartType === 'expense' ? setChartType('income') : setChartType('expense');
+  }
 
   return (
     <div className="donut-chart">
@@ -44,7 +33,7 @@ export const TransactionChart = memo(function TransactionChart({ transactions, t
       <div className="donut-container">
         <div className="donut">
           <DonutChart
-            expenseTrans={expenseTrans}
+            transactions={displayTrans}
             theme={theme}
             chartType={chartType}
           />

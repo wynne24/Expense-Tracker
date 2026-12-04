@@ -8,8 +8,6 @@ export const fakeAccounts = [{
   currency: "$",
   description: "My Main Account",
   balance: 5000,
-  income: 0,
-  expense: 0,
 },{
   id: "6314aa34-78dd-46b7-9e64-38a3cf6f6c04",
   icon: "wallet",
@@ -18,8 +16,6 @@ export const fakeAccounts = [{
   currency: "฿",
   description: "Physical Wallet",
   balance: 3000,
-  income: 0,
-  expense: 0,
 },
 {
   id: "88224a1e-25fc-4f00-b9a6-3b21b7ceccd4",
@@ -28,9 +24,7 @@ export const fakeAccounts = [{
   type: "investment-port",
   currency: "$",
   description: "My Bitcoin Account",
-  balance: 80000,
-  income: 0,
-  expense: 0,
+  balance: 50000,
 },
 {
   id: "e55c949f-b0f4-4fd7-a025-f58e7d5eb1cd",
@@ -40,8 +34,6 @@ export const fakeAccounts = [{
   currency: "$",
   description: "My USD account",
   balance: 10000,
-  income: 0,
-  expense: 0,
 },
 {
   id: "70cd5d2a-9aaa-4b6c-ba9a-312e0e504350",
@@ -51,8 +43,6 @@ export const fakeAccounts = [{
   currency: "฿",
   description: "My Credit Card",
   balance: 30000,
-  income: 0,
-  expense: 0,
 }];
 
 const fakeTransactions = [

@@ -6,7 +6,7 @@ export function DashboardTop({ acc, accGoals }) {
   const totalTrans = acc.income + acc.expense;
   const goalSuccess = accGoals.filter((goal) => goal.status === "complete").length;
   const goalFailed = accGoals.filter((goal) => goal.status === "fail").length;
-  const growthPercent = ((acc.curBalance - acc.balance) / acc.balance) * 100;
+  const growthPercent = ((acc.curBalance - acc.balance) / acc.balance) * 100 || 0;
 
   return (
     <div className="db-top-container">
@@ -19,12 +19,12 @@ export function DashboardTop({ acc, accGoals }) {
         </div>
         <div className="card-info">
           <div className="total-box">
-            <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.curBalance)}</p>
+            <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.curBalance || 0)}</p>
             <p className="percent" style={{color: acc.curBalance < acc.balance ? "var(--down)" : "var(--up)"}}>
-              {growthPercent >= 0 ? "+" : ""}{growthPercent.toFixed(2)}%
+              {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}{growthPercent.toFixed(2)}%
             </p>
           </div>
-          <p className="percent">Initial Balance: <span className="acc-currency">{acc.currency}</span>{money(acc.balance)}</p>
+          <p className="percent">Initial Balance: <span className="acc-currency">{acc.currency}</span>{money(acc.balance || 0)}</p>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ export function DashboardTop({ acc, accGoals }) {
           </div>
         </div>
         <div className="card-info">
-          <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.income)}</p>
+          <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.income || 0)}</p>
           <p className="percent green">{getPercent(acc.income, totalTrans).toFixed(2)}%</p>
         </div>
       </div>
@@ -49,7 +49,7 @@ export function DashboardTop({ acc, accGoals }) {
           </div>
         </div>
         <div className="card-info">
-          <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.expense)}</p>
+          <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.expense || 0)}</p>
           <p className="percent red">{getPercent(acc.expense, totalTrans).toFixed(2)}%</p>
         </div>
       </div>

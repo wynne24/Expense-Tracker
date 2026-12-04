@@ -2,6 +2,7 @@ import { save, load } from '../../utils/localStorage'
 import { fakeAccounts } from '../../data/FakeData'
 
 export function SettingPage() {
+
   return (
     <>
       <title>Settings</title>
@@ -13,7 +14,7 @@ export function SettingPage() {
         </div>
 
         <div className="card">
-          <button onClick={localStorage.clear()}>
+          <button onClick={() => localStorage.clear()}>
             Clear
           </button>
           <button onClick={save('accounts', fakeAccounts)}>

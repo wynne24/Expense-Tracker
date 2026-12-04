@@ -1,0 +1,147 @@
+.home-detail {
+  display: flex;
+  gap: 10px;
+  height: 202.8px;
+  align-items: stretch;
+  grid-area: homeDetail;
+  min-width: 0;
+}
+/* Accounts Net Worth */
+.acc-networth {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--container-shadow);
+  background-color: var(--container-color);
+  min-width: 0;
+  width: 350px;
+  height: 100%;
+}
+.networth-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 10px;
+  color: var(--btn-text);
+}
+.networth-header svg {
+  height: 20px;
+  width: 20px;
+  color: var(--btn-text);
+}
+.acc-balance-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--list-line);
+}
+.acc-balance-list .acc-name {
+  font-weight: 500;
+  min-width: 110px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.acc-balance-list .title,
+.acc-balance-list .info {
+  display: flex;
+  gap: 5px;
+}
+.acc-balance-list .title svg {
+  height: 18px;
+  width: 18px;
+}
+.acc-balance-list .info {
+  font-size: 12px;
+}
+.acc-balance-list .info .percent {
+  color: var(--percent);
+}
+
+/* Most Transactions Made */
+.home-most-trans {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  gap: 10px;
+  min-width: 0px;
+  width: 160px;
+}
+.home-most {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--container-shadow);
+  background-color: var(--container-color);
+}
+.home-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+.home-info .cate-name {
+  font-size: 12px;
+  font-weight: 500;
+}
+.home-info .note {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 300;
+  gap: 5px;
+
+  svg {
+    color: var(--text-secondary);
+    height: 12px;
+    width: 12px;
+  }
+}
+
+/* Activity Records */
+.total-records {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  width: 160px;
+  border-radius: 12px;
+  min-height: 0;
+  box-shadow: var(--container-shadow);
+}
+.records-info {
+  flex: 1;
+  background-color: var(--container-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 5px 10px;
+}
+.records-info span {
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    color: var(--text-secondary);
+    height: 18px;
+    width: 18px;
+  }
+}
+.records-info p {
+  align-self: center;
+  font-size: 18px;
+  font-weight: bold;
+}

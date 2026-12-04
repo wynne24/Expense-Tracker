@@ -13,7 +13,7 @@ export function HomeTotal({
   totalNetworth,
 }) {
   const growthPercent =
-    ((totalNetworth - totalInitialBalance) / totalInitialBalance) * 100;
+    ((totalNetworth - totalInitialBalance) / totalInitialBalance) * 100 || 0;
   const totalDaySpent = useMemo(() => {
     if (!transactions) return 0;
 
@@ -38,8 +38,8 @@ export function HomeTotal({
               {money(totalNetworth)}
             </p>
             <p className={growthPercent < 0 ? "note red" : "note green"}>
-              {growthPercent >= 0 ? "+" : ""}
-              {growthPercent.toFixed(2)}%
+              {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}
+              {Math.abs(growthPercent).toFixed(2)}%
             </p>
           </div>
           <p className="note">

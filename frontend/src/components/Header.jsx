@@ -35,7 +35,7 @@ export function Header({
           <ChevronLeft />
         </button>
         <NavLink to="/accounts" className="acc-title">
-          <p>{acc?.name}</p>
+          {acc && <p>{acc?.name}</p>}
           {getIcon(acc?.icon, accountIcons)}
         </NavLink>
 

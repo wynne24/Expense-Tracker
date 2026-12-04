@@ -18,7 +18,7 @@ export function DashboardPage({
 }) {
   const [dbTimeframe, setDbTimeframe] = useState(load("dbTimeframe") || "day");
 
-  const acc = accTotals[curAccountIndex];
+  const acc = accTotals[curAccountIndex] || "";
   const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);
   const accGoals = [...goals].filter((goal) => goal.affectedBy === acc.id);
   const goal = goals.find((g) => g.id === curGoalId);

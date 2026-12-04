@@ -22,7 +22,7 @@ export function getTxSum(trans) {
 }
 
 export function get1stTxDate(trans) {
-  if (!trans) return dayjs().format('YYYY-MM-DD HH:mm:ss');
+  if (trans.length === 0) return dayjs();
   return trans.reduce((earliest, tran) => {
     const cur = dayjs(tran.date);
     return cur.isBefore(earliest) ? cur : earliest;

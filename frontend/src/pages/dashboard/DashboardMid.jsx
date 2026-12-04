@@ -3,7 +3,6 @@ import { TransactionChart } from "../transaction/TransactionChart";
 import { LineChart } from "../../components/charts/LineChart";
 import { GoalCard } from "../goal/GoalCard";
 import { NavLink } from "react-router";
-import { accountIcons } from "../../assets/Icons";
 
 export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
 
@@ -12,14 +11,11 @@ export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
       <TransactionChart transactions={displayTrans} theme={theme} acc={acc} />
 
       <div className="db-chart-box">
-        {goal.affectedBy === acc.id ?
+        {goal ? goal?.affectedBy === acc.id ? (
           <NavLink to="/goals" style={{ textDecoration: "none" }}>
-            {goal ? (
-              <GoalCard goal={goal} style={{ margin: "0" }} />
-            ) : (
-              <div className="no-account">Nothing going on yet...🥲</div>
-            )}
+            <GoalCard goal={goal} style={{ margin: "0" }} />
           </NavLink>
+          ) : <div className="no-account">Nothing going on yet...🥲</div>
           : null
         }
 

@@ -8,11 +8,52 @@ main .card {
   background-color: var(--container-color);
 }
 
-.home-container {
-  max-height: auto;
+.overview {
+  container: overview / inline-size;
+}
+
+.overview .home-container {
+  background-color: var(--bg-color);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  height: 100%;
 }
 .home-grid-area {
   display: grid;
+  grid-auto-columns: auto;
+  grid-auto-rows: auto;
+  grid-template-areas: 
+    "homeTotal homeTotal homeTotal"
+    "homeLine homeLine homeBar"
+    "homeCompare homeDetail homeDetail";
   gap: 10px;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
 }
 
+@container overview (max-width: 768px) {
+  .home-grid-area {
+    grid-template-areas: 
+      "homeTotal"
+      "homeLine"
+      "homeBar"
+      "homeCompare"
+      "homeDetail";
+  }
+  .home-top-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-compare-chart {
+    max-width: auto;
+  }
+  .home-detail {
+    flex-wrap: wrap;
+  }
+  .acc-networth {
+    width: 100%;
+  }
+}

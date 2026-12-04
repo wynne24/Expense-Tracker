@@ -13,7 +13,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
       return !max || tran.amount > max.amount ? tran : max;
     }, null);
 
-  const mostSpend = filterByTransType('expense', displayTrans)
+  const mostSpent = filterByTransType('expense', displayTrans)
     .reduce((max, tran) => {
       return !max || tran.amount > max.amount ? tran : max;
     }, null);
@@ -32,60 +32,56 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
   return (
     <div className="db-trans-container">
       <div className="db-trans-box">
-        {accounts.map((account, i) => {
-          if (i !== curAccountIndex) return null;
-          return (
-            <div key={account.id} className="account-list account-trans-list">
-              <div className="list-header">
-                <div>
-                  <p>Recent Transactions</p>
-                  <select 
-                    className="filter"
-                    value={listType}
-                    onChange={e => setListType(e.target.value)}
-                  >
-                    <option value="all">All</option>
-                    <option value="expense">Expense</option>
-                    <option value="income">Income</option>
-                  </select>
-                </div>
-
-                <div className="income-expense">
-                  <div>
-                    <p className="total">
-                      {total(account.currency, transTotal(listType))}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <TransactionList
-                acc={acc}
-                transactions={filterByTransType(listType, displayTrans)}
-              />
+        <div className="account-list account-trans-list">
+          <div className="list-header">
+            <div>
+              <p>Recent Transactions</p>
+              <select 
+                className="filter"
+                value={listType}
+                onChange={e => setListType(e.target.value)}
+              >
+                <option value="all">All</option>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
             </div>
-          );
-        })}
+
+            <div className="income-expense">
+              <div>
+                <p className="total">
+                  {total(acc.currency || "", transTotal(listType) || 0)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <TransactionList
+            acc={acc}
+            transactions={filterByTransType(listType, displayTrans)}
+          />
+        </div>
+          
 
         <div className="most-trans">
           <div className="small-card">
             <div className="list-header most-spend first">
               <div className="title">
                 <BanknoteArrowDown />
-                <p>Most Spend</p>
+                <p>Most Spent</p>
               </div>
-              <p className="db-date">{mostSpend ? dateDisplay(mostSpend?.date) : null}</p>
+              <p className="db-date">{mostSpent ? dateDisplay(mostSpent?.date) : null}</p>
             </div>
             <div className="card-info">
-              <p className="cate-name" style={{color: "var(--down)"}}>{idToName(mostSpend?.category)}</p>
+              <p className="cate-name" style={{color: "var(--down)"}}>{idToName(mostSpent?.category)}</p>
               <div className="category">
-                {getIcon(mostSpend?.category, categoryIcons, getColor(mostSpend?.type, mostSpend?.category))}
-                <p className="total"><span className="acc-currency">{acc.currency}</span>{money(mostSpend?.amount || 0)}</p>
+                {mostSpent ? getIcon(mostSpent?.category, categoryIcons, getColor(mostSpent?.type, mostSpent?.category)) : null}
+                <p className="total"><span className="acc-currency">{acc.currency}</span>{money(mostSpent?.amount || 0)}</p>
                 
               </div>
               <div className="note">
                 <Notebook />
-                <p>{mostSpend?.note || "None"}</p>
+                <p>{mostSpent?.note || "None"}</p>
               </div>
             </div>
           </div>

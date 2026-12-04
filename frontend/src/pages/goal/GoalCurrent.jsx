@@ -35,9 +35,9 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
   }
 
   return (
-    goal && (
+
       <div className="cur-goal-container">
-        {goal.status === 'active' ?
+        {goal && goal?.status === 'active' ?
           <div className="cur-goal">
             <div className="cur-goal-top">
               <div className="top-sec">
@@ -118,7 +118,7 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
         : <div className="no-account">Nothing to achieve now...😎</div>
         }
 
-        {goal.status === 'active' &&
+        {goal?.status === 'active' &&
           <div className="cur-goal-right">
             <div className="class">
               <div className={goal.class}>
@@ -167,7 +167,6 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
             </div>
           </div>
         }
-      </div>
+      </div> 
     )
-  );
 }

@@ -1,15 +1,28 @@
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { idToName } from '../../utils/format';
+import { getColor } from '../../utils/get';
 import '../../assets/root.css'
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-export function DonutChart({ expenseTrans, theme, chartType }) {
+export function DonutChart({ transactions, theme }) {
+  const displayTrans = transactions
+    .reduce((acc, trans) => {
+      const name = idToName(trans.category);
+
+      if (!acc[name]) {
+        acc[name] = { total: 0, color: getColor(trans.type, trans.category) };
+      }
+
+      acc[name].total += trans.amount;
+      return acc;
+    }, {});
 
   const
-  labels = Object.keys(expenseTrans),
-  data = Object.values(expenseTrans).map(tran => tran.total),
-  backgroundColor = Object.values(expenseTrans).map(tran => tran.color);
+  labels = Object.keys(displayTrans),
+  data = Object.values(displayTrans).map(tran => tran.total),
+  backgroundColor = Object.values(displayTrans).map(tran => tran.color);
 
   const textSecondary = theme === 'light' ? '#00000099' : '#ffffff99';
 

@@ -65,21 +65,36 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
   const { lineChartData, lineChartOptions } = useMemo(() => {
     const incomeData = [];
     const expenseData = [];
-    const dateData = [];
   
     const sortedDate = [...displayTrans].sort(
       (a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf(),
     );
-  
+    const dateData = sortedDate.map((trans) => trans.date);
+    const { unit, displayFormat, maxTicksLimit } = getTimeScale(dbTimeframe, dateData);
+
+    if (sortedDate.length > 0) {
+      const start = {
+        x: dayjs(sortedDate[0].date).subtract(1, unit).toISOString(),
+        y: 0,
+        title: "Start",
+      };
+      incomeData.push({ ...start });
+      expenseData.push({ ...start });
+    }
+
+    let runningIncome = 0;
+    let runningExpense = 0;
     sortedDate.forEach((trans) => {
+      const amount = Number(trans.amount);
+      if (trans.type === 'income') runningIncome += amount;
+      if (trans.type === 'expense') runningExpense += amount;
+
       const point = {
         x: trans.date,
-        y: Number(trans.amount),
         title: trans.note ?? trans.category,
       };
-      if (trans.type === 'income') incomeData.push(point);
-      if (trans.type === 'expense') expenseData.push(point);
-      dateData.push(trans.date);
+      incomeData.push({ ...point, y: runningIncome });
+      expenseData.push({ ...point, y: runningExpense });
     });
     
     const data = {
@@ -98,8 +113,6 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
         },
       ],
     };
-  
-    const { unit, displayFormat, maxTicksLimit } = getTimeScale(dbTimeframe, dateData)
 
     const options = {
       responsive: true,
@@ -113,8 +126,7 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
         line: {
           fill: true,
           pointRadius: 3,
-          tension: 0.2,
-          // cubicInterpolationMode: 'monotone',
+          tension: 0.3,
         },
       },
       plugins: {
@@ -130,14 +142,18 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
           },
         },
         tooltip: {
+          mode: "index",
+          intersect: false,
           callbacks: {
-            title: (items) => {
-              const raw = items[0]?.raw;
-              return `${raw.title}: ${acc.currency}${money(raw.y)}`
-            },
-            label: (ctx) => {
-              const timeLabel = dayjs(ctx.raw.x).format('HH:mm');
-              return ` ${ctx.dataset.label}: ${timeLabel}`;
+            title: (items) =>
+              items.length
+                ? dayjs(items[0].parsed.x).format("MMM D, YYYY h:mm A")
+                : "",
+            label: (ctx) =>
+              `${ctx.dataset.label}: ${acc.currency}${money(ctx.parsed.y)}`,
+            afterBody: (items) => {
+              const note = items[0]?.raw.title;
+              return note && note !== "Start" ? `Note: ${note}` : "";
             },
           },
         },
@@ -158,6 +174,7 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
         },
         y: {
           beginAtZero: true,
+          min: 0,
           ticks: {
             callback: (val) => Number(val).toLocaleString('en-US'),
           },
