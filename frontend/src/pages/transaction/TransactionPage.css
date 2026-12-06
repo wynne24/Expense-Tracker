@@ -12,12 +12,16 @@
   background-color: var(--bg-color);
   border-radius: 12px;
   padding: 10px;
+  min-width: 0;
+}
+.input-box {
+  display: flex;
+  gap: 10px;
 }
 
 /* --------------------------------------------------- Input */
 .add-trans,
 .streak {
-  position: relative;
   color: var(--text-primary);
   background-color: var(--container-color);
   border-radius: 8px;
@@ -31,9 +35,10 @@
 
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   height: 100%;
   gap: 10px;
+  overflow: hidden;
+  overflow-x: auto;
 }
 
 .trans-type {
@@ -89,15 +94,6 @@
   background-color: var(--up);
 }
 
-.add-trans .input-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  #note {
-    margin-right: 45px;
-  }
-}
 .add-trans input {
   color: var(--text-primary);
   background-color: var(--bg-color-main);
@@ -106,16 +102,18 @@
   border-radius: 8px;
   box-shadow: inset var(--container-shadow);
   transition: all 0.3s ease;
+  min-width: 0;
+  width: 100%;
 }
 .add-trans input:focus {
   outline: 2px solid var(--purpink);
 }
 .add-trans .add-plus {
-  position: absolute;
   padding: 8px;
   border-radius: 12px;
-  right: 0;
-  bottom: 10px;
+}
+.add-trans .trans-add-plus {
+  margin-right: 0;
 }
 
 
@@ -128,4 +126,9 @@
   .add-trans .add-plus {
     bottom: 18px;
   }
+}
+
+/* Transaction Form */
+dialog .tran-type-selector {
+  justify-content: space-evenly;
 }

@@ -8,7 +8,8 @@ import { Dropdown } from "../../components/Dropdown";
 import { AccountForm } from "../account/AccountForm";
 import { TransactionForm } from "../transaction/TransactionForm";
 import { GoalForm } from "../goal/GoalForm";
-import { useRef } from 'react'
+import { useRef } from "react";
+import { Lock } from 'lucide-react'
 import "./HomePage.css";
 
 export function HomePage({
@@ -20,7 +21,7 @@ export function HomePage({
   goals,
   addAccount,
   addTransaction,
-  addGoal
+  addGoal,
 }) {
   const acc = accounts[curAccountIndex] || "";
 
@@ -28,12 +29,12 @@ export function HomePage({
   const totalInitialBalance = sum(accounts.map((acc) => acc.balance));
   const totalTrans = getTxSum(transactions);
   const totalIncome = getTxSum(
-    transactions.filter((tran) => tran.type === "income"),
+    [...transactions].filter((tran) => tran.type === "income"),
   );
   const totalOutcome = Math.abs(
-    getTxSum(transactions.filter((tran) => tran.type === "expense")),
+    getTxSum([...transactions].filter((tran) => tran.type === "expense")),
   );
-  
+
   const accRef = useRef(null);
   const tranRef = useRef(null);
   const goalRef = useRef(null);
@@ -53,18 +54,29 @@ export function HomePage({
       <title>Overview</title>
 
       <main className="overview">
+        {accounts.length > 0 || (
+          <div className="page-lock">
+            <Lock />
+            You need an account to make some progress. 😉
+          </div>
+        )}
+
         <div className="page-header">
           <div className="page-title">
             <h1>Overview</h1>
             <p>You're getting richer, great job! 😉</p>
           </div>
 
-          <Dropdown addAccForm={addAccForm} addTranForm={addTranForm} addGoalForm={addGoalForm}/>
+          <Dropdown
+            addAccForm={addAccForm}
+            addTranForm={addTranForm}
+            addGoalForm={addGoalForm}
+          />
         </div>
 
-        <AccountForm dialogRef={accRef} addAccount={addAccount}/>
-        <TransactionForm dialogRef={tranRef} addTransaction={addTransaction}/>
-        <GoalForm dialogRef={goalRef} addGoal={addGoal}/>
+        <AccountForm dialogRef={accRef} addAccount={addAccount} />
+        <TransactionForm dialogRef={tranRef} addTransaction={addTransaction} acc={acc} />
+        <GoalForm dialogRef={goalRef} addGoal={addGoal} />
 
         <div className="home-container">
           <div className="home-grid-area">

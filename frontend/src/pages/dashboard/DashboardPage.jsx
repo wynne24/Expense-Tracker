@@ -6,6 +6,7 @@ import { filterByTimeframe } from "../../utils/get";
 import { DashboardTop } from "./DashboardTop";
 import { DashboardMid } from "./DashboardMid";
 import { DashboardTrans } from "./DashboardTrans";
+import { Lock } from 'lucide-react'
 
 export function DashboardPage({
   accounts,
@@ -34,6 +35,12 @@ export function DashboardPage({
       <title>Dashboard</title>
 
       <main className="dashboard">
+        {accounts.length > 0 || (
+          <div className="page-lock">
+            <Lock />
+            You need an account to make some progress. 😉
+          </div>
+        )}
         <div className="page-header">
           <div className="page-title">
             <h1>Dashboard</h1>

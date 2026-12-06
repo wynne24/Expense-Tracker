@@ -15,6 +15,11 @@ export function HomeDetail({ acc, accTotals, totalNetworth, transactions, goals 
     .reduce((max, tran) => {
       return !max || tran.amount > max.amount ? tran : max;
     }, null);
+  
+  const incomeTrans = [...transactions].filter((tran) => tran.type === "income");
+  const expenseTrans = [...transactions].filter((tran) => tran.type === "expense");
+  const completedGoals = [...goals].filter((g) => g.status === "complete");
+  const failedGoals = [...goals].filter((g) => g.status === "fail");
 
   return (
     <div className="home-detail">
@@ -90,9 +95,21 @@ export function HomeDetail({ acc, accTotals, totalNetworth, transactions, goals 
           <span><Wallet />Accounts</span>
           <p>{accTotals.length}</p>
           <span><ArrowLeftRight />Transactions</span>
-          <p>{transactions.length}</p>
+          <div className="flex-box" style={{justifyContent: "space-evenly"}}>
+            <p style={{color: "var(--up)"}}>{incomeTrans.length}</p>
+            <p style={{color: "var(--text-disabled"}}>|</p>
+            <p style={{color: "var(--down)"}}>{expenseTrans.length}</p>
+            <p style={{color: "var(--text-disabled"}}>|</p>
+            <p>{transactions.length}</p>
+          </div>
           <span><Goal />Goals</span>
-          <p>{goals.length}</p>
+          <div className="flex-box" style={{justifyContent: "space-evenly"}}>
+            <p style={{color: "var(--up)"}}>{completedGoals.length}</p>
+            <p style={{color: "var(--text-disabled"}}>|</p>
+            <p style={{color: "var(--down)"}}>{failedGoals.length}</p>
+            <p style={{color: "var(--text-disabled"}}>|</p>
+            <p>{goals.length}</p>
+          </div>
       </div>
       </div>
     </div>

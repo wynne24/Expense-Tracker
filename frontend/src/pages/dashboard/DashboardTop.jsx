@@ -21,7 +21,7 @@ export function DashboardTop({ acc, accGoals }) {
           <div className="total-box">
             <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.curBalance || 0)}</p>
             <p className="percent" style={{color: acc.curBalance < acc.balance ? "var(--down)" : "var(--up)"}}>
-              {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}{growthPercent.toFixed(2)}%
+              {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}{Math.abs(growthPercent).toFixed(2)}%
             </p>
           </div>
           <p className="percent">Initial Balance: <span className="acc-currency">{acc.currency}</span>{money(acc.balance || 0)}</p>

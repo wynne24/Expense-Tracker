@@ -1,8 +1,8 @@
 import './AccountForm.css'
 import { X, PiggyBank } from 'lucide-react'
+import { NumericFormat } from 'react-number-format'
 import { useState, useRef } from 'react'
 import { accountIcons } from '../../assets/Icons'
-import { numberInput } from '../../utils/strict';
 import { currencies} from '../../data/currency'
 
 const newAccount = {
@@ -124,13 +124,14 @@ export function AccountForm({ dialogRef, addAccount }) {
               <div className="text-input">
                 <p>Initial balance</p>
 
-                <input 
+                <NumericFormat
                   ref={inputRef}
-                  type="number" 
+                  thousandSeparator=","
+                  decimalScale={2}
+                  allowNegative={false}
                   placeholder={`${account.currency}0.00`}
-                  onKeyDown={numberInput}
-                  onChange={(e) => {
-                    setAccount(cur => ({...cur, balance: parseFloat(e.target.value)}))
+                  onValueChange={(e) => {
+                    setAccount(cur => ({...cur, balance: e.floatValue ?? 0}))
                   }}
                 />
               </div>

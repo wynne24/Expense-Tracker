@@ -1,4 +1,5 @@
 import { useState, useRef, Fragment } from "react";
+import { NumericFormat } from 'react-number-format'
 import { X } from 'lucide-react'
 import { getIcon, classIcons } from '../../assets/Icons'
 import { idToName } from "../../utils/format";
@@ -196,18 +197,21 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
             <div className="text-input">
               <p>{classes === 'planner' ? 'Save Target' : 'Target'}</p>
 
-              <input
+              <NumericFormat
                 ref={inputRef}
-                type="number"
+                thousandSeparator=","
+                decimalScale={2}
+                allowNegative={false}
                 placeholder="0.00"
                 value={classes === 'saver' || classes === 'planner' ? 
                   goal.saveTarget : 
                   goal.earnTarget
                 }
-                onChange={(e) => {
+                onValueChange={(e) => {
                   classes === 'saver' || classes === 'planner' ?
-                    setGoal(cur => ({...cur, saveTarget: e.target.value})) : 
-                    setGoal(cur => ({...cur, earnTarget: e.target.value}));
+                    setGoal(cur => ({...cur, saveTarget: e.floatValue ?? 0})) 
+                    : 
+                    setGoal(cur => ({...cur, earnTarget: e.floatValue ?? 0}));
                 }}
               />
             </div>
@@ -216,13 +220,15 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
               <div className="text-input">
                 <p>Earn Target</p>
 
-                <input
+                <NumericFormat
                   ref={inputRef}
-                  type="number"
+                  thousandSeparator=","
+                  decimalScale={2}
+                  allowNegative={false}
                   placeholder="0.00"
                   value={goal.earnTarget}
-                  onChange={(e) => {
-                    setGoal(cur => ({...cur, earnTarget: e.target.value}));
+                  onValueChange={(e) => {
+                    setGoal(cur => ({...cur, earnTarget: e.floatValue ?? 0}));
                   }}
                 />
               </div>

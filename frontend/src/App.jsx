@@ -20,9 +20,11 @@ function App() {
   const [theme, setTheme] = useState(load("theme") || "light");
   const [accounts, setAccounts] = useState(load("accounts") || []);
   const [transactions, setTransactions] = useState(load("transactions") || []);
-  const [curAccountIndex, setCurAccountIndex] = useState(load("currentAccount") || 0);
+  const [curAccountIndex, setCurAccountIndex] = useState(
+    load("currentAccount") || 0,
+  );
   const [goals, setGoals] = useState(load("goals") || []);
-  const [curGoalId, setCurGoalId] = useState(load("curGoalId") || '');
+  const [curGoalId, setCurGoalId] = useState(load("curGoalId") || "");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -32,6 +34,7 @@ function App() {
     save("currentAccount", curAccountIndex);
     save("goals", goals);
     save("curGoalId", curGoalId);
+    console.log(accTotals);
   }, [theme, accounts, transactions, curAccountIndex, goals]);
 
   // Theme
@@ -49,17 +52,24 @@ function App() {
       },
     ]);
   };
-  const accountTrans = accounts[curAccountIndex] ? transactions.filter(
-    (trans) => trans.accountId === accounts[curAccountIndex].id
-  ) : [];
+  const accountTrans = accounts[curAccountIndex]
+    ? transactions.filter(
+        (trans) => trans.accountId === accounts[curAccountIndex].id,
+      )
+    : [];
   const accTotals = useMemo(() => {
     return accounts.map((acc) => {
       const accTrans = transactions.filter(
         (trans) => trans.accountId === acc.id,
       );
       const { income, expense } = getAccTotals(accTrans);
-      return {...acc, income, expense, curBalance: acc.balance + income - expense};
-    })
+      return {
+        ...acc,
+        income,
+        expense,
+        curBalance: acc.balance + income - expense,
+      };
+    });
   }, [accounts, transactions, curAccountIndex]);
 
   // Transactions
@@ -70,14 +80,15 @@ function App() {
       accountId,
       id: crypto.randomUUID(),
       date: date(dayjs()),
-    }
-   
-    setGoals((curGoals) => curGoals.map((goal) => goal.id === curGoalId ?
-      updateGoalbyTrans(goal, transToAdd) :
-      goal
-    ));
-    
-    setTransactions(cur => [...cur, transToAdd]);
+    };
+
+    setGoals((curGoals) =>
+      curGoals.map((goal) =>
+        goal.id === curGoalId ? updateGoalbyTrans(goal, transToAdd) : goal,
+      ),
+    );
+
+    setTransactions((cur) => [...cur, transToAdd]);
   };
 
   // Goals
@@ -106,9 +117,10 @@ function App() {
       />
 
       <Routes>
-        <Route index 
+        <Route
+          index
           element={
-            <HomePage 
+            <HomePage
               accounts={accounts}
               accTotals={accTotals}
               curAccountIndex={curAccountIndex}
@@ -119,7 +131,7 @@ function App() {
               addTransaction={addTransaction}
               addGoal={addGoal}
             />
-          } 
+          }
         />
         <Route
           path="accounts"
@@ -149,31 +161,44 @@ function App() {
             />
           }
         />
-        <Route path="goals" 
+        <Route
+          path="goals"
           element={
-            <GoalPage 
+            <GoalPage
               accounts={accounts}
               addGoal={addGoal}
               goals={goals}
               curGoalId={curGoalId}
               setCurGoalId={setCurGoalId}
             />
-          } 
+          }
         />
-        <Route path="dashboard" element={
-          <DashboardPage 
-            accounts={accounts}
-            transactions={transactions}
-            curAccountIndex={curAccountIndex}
-            accTotals={accTotals}
-            goals={goals}
-            theme={theme}
-            curGoalId={curGoalId}
-          />
-          } 
+        <Route
+          path="dashboard"
+          element={
+            <DashboardPage
+              accounts={accounts}
+              transactions={transactions}
+              curAccountIndex={curAccountIndex}
+              accTotals={accTotals}
+              goals={goals}
+              theme={theme}
+              curGoalId={curGoalId}
+            />
+          }
         />
-        <Route path="profile" element={<ProfilePage />} />
-        <Route path="settings" element={<SettingPage />} />
+        <Route
+          path="profile"
+          element={
+            <ProfilePage
+              acc={accounts[curAccountIndex]}
+              accTotals={accTotals}
+              transactions={transactions}
+              goals={goals}
+            />
+          }
+        />
+        <Route path="settings" element={<SettingPage theme={theme} toggleTheme={toggleTheme}/>} />
       </Routes>
     </>
   );

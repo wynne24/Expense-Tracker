@@ -70,7 +70,6 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
                 <BanknoteArrowDown />
                 <p>Most Spent</p>
               </div>
-              <p className="db-date">{mostSpent ? dateDisplay(mostSpent?.date) : null}</p>
             </div>
             <div className="card-info">
               <p className="cate-name" style={{color: "var(--down)"}}>{idToName(mostSpent?.category)}</p>
@@ -82,6 +81,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               <div className="note">
                 <Notebook />
                 <p>{mostSpent?.note || "None"}</p>
+                <p className="db-date"> {mostSpent ? `| ${dateDisplay(mostSpent?.date)}` : null}</p>
               </div>
             </div>
           </div>
@@ -92,7 +92,6 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
                 <BanknoteArrowUp />
                 <p>Most Earned</p>
               </div>
-              <p className="db-date">{mostEarned ? dateDisplay(mostEarned?.date) : null}</p>
             </div>
             <div className="card-info">
               <p className="cate-name" style={{color: "var(--up)"}}>{idToName(mostEarned?.category)}</p>
@@ -104,6 +103,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               <div className="note">
                 <Notebook />
                 <p>{mostEarned?.note || "None"}</p>
+                <p className="db-date">{mostEarned ? `| ${dateDisplay(mostEarned?.date)}` : null}</p>
               </div>
             </div>
           </div>

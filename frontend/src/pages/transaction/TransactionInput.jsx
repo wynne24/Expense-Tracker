@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { numberInput } from "../../utils/strict.js";
+import { NumericFormat } from "react-number-format";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import {
   Plus,
@@ -7,7 +7,7 @@ import {
   BanknoteArrowUp,
 } from "lucide-react";
 
-export function TransactionInput({ addTransaction, dialogRef }) {
+export function TransactionInput({ addTransaction }) {
   const [typeToggle, setTypeToggle] = useState(true);
   const [transaction, setTransaction] = useState({
     type: "expense",
@@ -44,7 +44,7 @@ export function TransactionInput({ addTransaction, dialogRef }) {
   return (
     <div className="trans-input-container">
       <form className="add-trans" onSubmit={handleSubmit}>
-        <div className="input-container">
+        <div className="input-box">
           <button
             style={{
               backgroundColor: typeToggle ? "#f75555" : "#72c060",
@@ -84,21 +84,21 @@ export function TransactionInput({ addTransaction, dialogRef }) {
           </select>
         </div>
 
-        <div className="input-container">
-          <input
+        <div className="input-box">
+          <NumericFormat
             ref={inputRef}
             id="amount"
-            type="number"
+            thousandSeparator=","
+            decimalScale={2}
+            allowNegative={false}
             placeholder="Amount"
             value={transaction.amount}
-            onKeyDown={numberInput}
-            onChange={(e) => {
+            onValueChange={(e) => {
               setTransaction((cur) => ({
                 ...cur,
-                amount: Math.abs(parseFloat(e.target.value)),
+                amount: e.floatValue ?? 0,
               }));
             }}
-            autoComplete="off"
           />
 
           <input
@@ -115,7 +115,7 @@ export function TransactionInput({ addTransaction, dialogRef }) {
             autoComplete="off"
           />
 
-          <button className="add-plus" type="submit">
+          <button className="add-plus trans-add-plus" type="submit">
             <Plus />
           </button>
         </div>

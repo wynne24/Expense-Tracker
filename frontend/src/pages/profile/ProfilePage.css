@@ -1,0 +1,95 @@
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.display-profile {
+  gap: 10px;
+}
+.pic-frame {
+  width: 200px;
+  height: 200px;
+  background-color: var(--bg-color);
+  border-radius: 50%;
+}
+.user-info {
+  padding: 10px;
+}
+.user-info .name {
+  align-items: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+.user-info .sub-name {
+  font-size: 14px;
+  color: var(--text-disabled);
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    height: 14px;
+    width: 14px;
+    color: var(--text-disabled);
+  }
+}
+.user-info .name svg {
+  height: 18px;
+  width: 18px;
+}
+.user-info .title {
+  font-weight: 500;
+  color: var(--text-secondary);
+  gap: 5px;
+
+  svg {
+    height: 18px;
+    width: 18px;
+    color: var(--text-secondary);
+  }
+}
+.user-info .amount {
+  font-size: 40px;
+  font-weight: 600;
+}
+.challs {
+  padding: 5px 0;
+  width: 230px;
+  justify-content: space-between;
+}
+.chall {
+  font-size: 14px;
+  font-weight: 550;
+  background-color: var(--btn-yellow);
+  padding: 2px 5px;
+  border-radius: 4px;
+  box-shadow: var(--container-shadow);
+}
+
+/* Records */
+.records {
+  width: 250px;
+}
+.records .title {
+  font-size: 20px;
+  font-weight: 600;
+}
+.records .info {
+  font-weight: 500;
+  padding: 0 10px;
+  gap: 5px;
+}
+.records .sub-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-left: 10px;
+}
+.records .num {
+  width: 40px;
+  justify-content: space-between;
+}
+.records .list {
+  display: grid;
+  grid-template-columns: 1fr 5px 40px;
+}

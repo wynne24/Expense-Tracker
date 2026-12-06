@@ -1,15 +1,13 @@
 import { useState, useRef } from "react";
-import { numberInput } from "../../utils/strict.js";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import {
   X,
-  Plus,
   BanknoteArrowDown,
   BanknoteArrowUp,
 } from "lucide-react";
-import './TransactionPage.jsx'
+import './TransactionPage.css'
  
-export function TransactionForm({ dialogRef, addTransaction }) {
+export function TransactionForm({ dialogRef, addTransaction, acc }) {
   const [typeToggle, setTypeToggle] = useState(true);
   const [transaction, setTransaction] = useState({
     type: "expense",
@@ -23,8 +21,8 @@ export function TransactionForm({ dialogRef, addTransaction }) {
     dialogRef.current.close();
   }
 
-  const handleTypeChange = () => {
-    const changed = !typeToggle;
+  const handleTypeChange = (boolean) => {
+    const changed = !boolean;
 
     setTypeToggle(changed);
     setTransaction((cur) => ({
@@ -57,81 +55,112 @@ export function TransactionForm({ dialogRef, addTransaction }) {
           </button>
         </div>
 
-        <div className="input-container">
-          <button
-            style={{
-              backgroundColor: typeToggle ? "#f75555" : "#72c060",
-            }}
-            className="trans-type"
-            onClick={handleTypeChange}
-            type="button"
-          >
-            {typeToggle ? <BanknoteArrowDown /> : <BanknoteArrowUp />}
-          </button>
-
-          <select
-            id="category"
-            value={transaction.category}
-            onChange={(e) => {
-              setTransaction((cur) => ({
-                ...cur,
-                category: e.target.value,
-              }));
-            }}
-          >
-            {typeToggle
-              ? expenseCategories.map((category) => {
-                  return (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  );
-                })
-              : incomeCategories.map((category) => {
-                  return (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  );
-                })}
-          </select>
+        <div>
+          <div className="icon-selector tran-type-selector">
+              <div className="class">
+                <label htmlFor="expense">
+                  <BanknoteArrowDown />
+                  <input
+                    id="expense"
+                    type="radio"
+                    name="tran-type-pick"
+                    defaultChecked
+                    onChange={() => handleTypeChange(false)}
+                  />
+                </label>
+                <label htmlFor="expense">Expense</label>
+              </div>
+              <div className="class">
+                <label htmlFor="income">
+                  <BanknoteArrowUp />
+                  <input
+                    id="income"
+                    type="radio"
+                    name="tran-type-pick"
+                    onChange={() => handleTypeChange(true)}
+                  />
+                </label>
+                <label htmlFor="income">Income</label>
+              </div>
+          </div>
         </div>
 
         <div className="input-container">
-          <input
-            ref={inputRef}
-            id="amount"
-            type="number"
-            placeholder="Amount"
-            value={transaction.amount}
-            onKeyDown={numberInput}
-            onChange={(e) => {
-              setTransaction((cur) => ({
-                ...cur,
-                amount: Math.abs(parseFloat(e.target.value)),
-              }));
-            }}
-            autoComplete="off"
-          />
+          <div className="name-input">
+            <div className="select-input">
+              <p>Category</p>
+              <select
+                id="category"
+                value={transaction.category}
+                onChange={(e) => {
+                  setTransaction((cur) => ({
+                    ...cur,
+                    category: e.target.value,
+                  }));
+                }}
+              >
+                {typeToggle
+                  ? expenseCategories.map((category) => {
+                      return (
+                        <option key={category.id} value={category.id}>
+                          {category.name}
+                        </option>
+                      );
+                    })
+                  : incomeCategories.map((category) => {
+                      return (
+                        <option key={category.id} value={category.id}>
+                          {category.name}
+                        </option>
+                      );
+                    })}
+              </select>
+            </div>
 
-          <input
-            id="note"
-            type="text"
-            placeholder="Note"
-            value={transaction.note}
-            onChange={(e) => {
-              setTransaction((cur) => ({
-                ...cur,
-                note: e.target.value,
-              }));
-            }}
-            autoComplete="off"
-          />
-
-          <button className="add-plus" type="submit">
-            <Plus />
-          </button>
+            <div className="text-input">
+              <p>Amount</p>
+              <NumericFormat
+                ref={inputRef}
+                id="amount"
+                thousandSeparator=","
+                decimalScale={2}
+                allowNegative={false}
+                placeholder={`${acc.currency || ""}0.00`}
+                value={transaction.amount}
+                onValueChange={(e) => {
+                  setTransaction((cur) => ({
+                    ...cur,
+                    amount: e.floatValue ?? 0,
+                  }));
+                }}
+              />
+              
+            </div>
+          </div>
         </div>
+
+        <div className="input-container">
+          <div className="text-input">
+            <p>Note</p>
+            <input
+              id="note"
+              type="text"
+              placeholder="Note something?"
+              value={transaction.note}
+              onChange={(e) => {
+                setTransaction((cur) => ({
+                  ...cur,
+                  note: e.target.value,
+                }));
+              }}
+              autoComplete="off"
+            />
+          </div>
+        </div>
+
+        <button className="submit-form-btn" type="submit">
+          Add
+        </button>
       </form>
     </dialog>
   );

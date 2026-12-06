@@ -22,24 +22,32 @@ export function Dropdown({ addAccForm, addTranForm, addGoalForm }) {
 
         <ul className="dropdown-menu">
           <li>
-            <button onClick={addAccForm}>
+            <button onClick={() => {
+              addAccForm();
+              setIsOpen(false);
+            }}>
               <Wallet />
               Add Account
             </button>
           </li>
           <li>
-            <button onClick={addTranForm}
+            <button onClick={() => {
+              addTranForm();
+              setIsOpen(false);
+            }}
               style={{
               borderTop: "1px solid var(--list-line)",
               borderBottom: "1px solid var(--list-line)"
-            }}
-              >
+            }}>
               <ArrowLeftRight />
               Add Transaction
             </button>
           </li>
           <li>
-            <button onClick={addGoalForm}>
+            <button onClick={() => {
+              addGoalForm();
+              setIsOpen(false);
+            }}>
               <Goal />
               Add Goal
             </button>

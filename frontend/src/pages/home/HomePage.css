@@ -1,13 +1,4 @@
 
-main .card {
-  height: 200px;
-  width: 300px;
-  padding: 10px;
-  border-radius: 12px;
-  box-shadow: var(--container-shadow);
-  background-color: var(--container-color);
-}
-
 .overview {
   container: overview / inline-size;
 }
