@@ -177,7 +177,7 @@
   }
 }
 
-.skull svg {
+.skull svg, .end-point .skull svg  {
   filter: drop-shadow(0 0 4px red);
   color: var(--text-primary);
   fill: none;

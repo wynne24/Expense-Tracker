@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { money, idToName } from "../utils/format";
 import { accountIcons, getIcon } from "../assets/Icons";
+import avatars from '../data/avatars.js';
 
 export function Header({
   theme,
@@ -18,8 +19,13 @@ export function Header({
   setCurAccountIndex,
   accTotals,
   curAccountIndex,
+  profile
 }) {
   const acc = accTotals[curAccountIndex];
+
+  const accBalance = acc?.balance - acc?.expense + acc?.income;
+
+  const selectedAvatar = avatars.find((avatar) => avatar.id === profile.avatar) ?? avatars[0];
 
   const nextAcc = () => {
     setCurAccountIndex((i) => (i === accounts.length - 1 ? 0 : i + 1));
@@ -48,25 +54,24 @@ export function Header({
         <p className="acc-type">{idToName(acc?.type)}</p>
 
         <div className="acc-balance">
-          <span className="acc-currency">{acc?.currency}</span>
-          {money(
-            acc?.balance -
-              acc?.expense +
-              acc?.income
-          || 0)}
+          <span className="acc-currency">
+            {accBalance > 0 ? "" : "-"}
+            {acc?.currency}
+          </span>
+          {money(Math.abs(accBalance)) || 0}
         </div>
 
         <button className="header-btn theme-switcher-btn" onClick={toggleTheme}>
           {theme === "dark" ? <Sun /> : <Moon />}
         </button>
 
-        <button className="header-btn">
+        {/* <button className="header-btn">
           <Bell />
-        </button>
+        </button> */}
 
-        <a className="user-icon">
-          <CircleUserRound />
-        </a>
+        <NavLink to="/profile" className="user-icon">
+          <img src={selectedAvatar.src} />
+        </NavLink>
       </section>
     </nav>
   );

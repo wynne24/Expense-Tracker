@@ -1,4 +1,8 @@
 
+.account-page {
+  container: accountPage / inline-size;
+}
+
 .page-header {
   display: flex;
   justify-content: space-between;

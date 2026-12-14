@@ -45,7 +45,7 @@ export const fakeAccounts = [{
   balance: 30000,
 }];
 
-const fakeTransactions = [
+export const fakeTransactions = [
   {
     type: "expense",
     amount: 26449,
@@ -57,7 +57,7 @@ const fakeTransactions = [
   },
 ];
 
-const fakeGoals = [
+export const fakeGoals = [
   {
     affectedBy: "70cd5d2a-9aaa-4b6c-ba9a-312e0e504350",
     challenge: "medium",
@@ -66,7 +66,7 @@ const fakeGoals = [
     earnTarget: "100000",
     earned: 0,
     id: "5f56af87-fe6c-494a-8948-fab62df7bbcb",
-    name: "Nice",
+    name: "Beat Elon Musk",
     progress: 0,
     saveTarget: "",
     saved: 0,
@@ -74,7 +74,7 @@ const fakeGoals = [
   }
 ];
 
-const fakeGoalHistoey = [
+const fakeGoalHistory = [
   {
     status: 'fail',
     goalDetails: {

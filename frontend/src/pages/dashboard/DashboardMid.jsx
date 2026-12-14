@@ -11,7 +11,7 @@ export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
       <TransactionChart transactions={displayTrans} theme={theme} acc={acc} />
 
       <div className="db-chart-box">
-        {goal ? goal?.affectedBy === acc.id ? (
+        {goal ? goal?.affectedBy === acc.id || goal?.affectedBy === 'all' ? (
           <NavLink to="/goals" style={{ textDecoration: "none" }}>
             <GoalCard goal={goal} style={{ margin: "0" }} />
           </NavLink>

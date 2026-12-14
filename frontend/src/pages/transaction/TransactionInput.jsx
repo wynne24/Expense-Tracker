@@ -86,7 +86,7 @@ export function TransactionInput({ addTransaction }) {
 
         <div className="input-box">
           <NumericFormat
-            ref={inputRef}
+            getInputRef={inputRef}
             id="amount"
             thousandSeparator=","
             decimalScale={2}
@@ -96,7 +96,7 @@ export function TransactionInput({ addTransaction }) {
             onValueChange={(e) => {
               setTransaction((cur) => ({
                 ...cur,
-                amount: e.floatValue ?? 0,
+                amount: e.floatValue ?? "",
               }));
             }}
           />

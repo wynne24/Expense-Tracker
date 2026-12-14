@@ -25,12 +25,12 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
   }
 
   const getAccName = (id) => {
-    if (id === 'all') return
+    if (id === 'all') return;
     return accounts.find(acc => acc.id === id).name;
   }
 
   const getAccCurrency = (id) => {
-    if (id === 'all') return
+    if (id === 'all') return;
     return accounts.find(acc => acc.id === id).currency;
   }
 
@@ -60,7 +60,7 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
                 <span className="challenge sub-text">
                   Challenge: {getGoalChall(goal.class, goal.challenge)}
                 </span>
-                <span className="sub-text">{getAccName(goal.affectedBy)}</span>
+                <span className="sub-text">{getAccName(goal.affectedBy) || "All"}</span>
               </div>
             </div>
 
@@ -108,8 +108,7 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
 
               <div className="end-point">
                 {goal.class === 'saver' ? 
-                  <div className="skull"><Skull /></div> : 
-                  <Flag />
+                  <div className="skull"><Skull /></div> : <Flag />
                 }
                 <p>{goal.progress}%</p>
               </div>

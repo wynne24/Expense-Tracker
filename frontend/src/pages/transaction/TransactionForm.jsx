@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
+import { NumericFormat } from "react-number-format";
 import {
   X,
   BanknoteArrowDown,
@@ -120,7 +121,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
             <div className="text-input">
               <p>Amount</p>
               <NumericFormat
-                ref={inputRef}
+                getInputRef={inputRef}
                 id="amount"
                 thousandSeparator=","
                 decimalScale={2}
@@ -130,7 +131,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
                 onValueChange={(e) => {
                   setTransaction((cur) => ({
                     ...cur,
-                    amount: e.floatValue ?? 0,
+                    amount: e.floatValue ?? "",
                   }));
                 }}
               />

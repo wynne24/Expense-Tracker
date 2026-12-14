@@ -12,8 +12,6 @@ const newAccount = {
   currency: "฿",
   description: "",
   balance: 0,
-  income: 0,
-  expense: 0,
 };
 
 export function AccountForm({ dialogRef, addAccount }) {
@@ -125,7 +123,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                 <p>Initial balance</p>
 
                 <NumericFormat
-                  ref={inputRef}
+                  getInputRef={inputRef}
                   thousandSeparator=","
                   decimalScale={2}
                   allowNegative={false}

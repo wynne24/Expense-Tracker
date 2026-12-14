@@ -13,6 +13,7 @@ import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
 import { updateGoalbyTrans } from "./utils/update";
 import { getAccTotals } from "./utils/get";
+import { fakeAccounts, fakeTransactions, fakeGoals } from "./data/FakeData";
 import dayjs from "dayjs";
 import "./assets/root.css";
 
@@ -20,11 +21,16 @@ function App() {
   const [theme, setTheme] = useState(load("theme") || "light");
   const [accounts, setAccounts] = useState(load("accounts") || []);
   const [transactions, setTransactions] = useState(load("transactions") || []);
-  const [curAccountIndex, setCurAccountIndex] = useState(
-    load("currentAccount") || 0,
-  );
+  const [curAccountIndex, setCurAccountIndex] = useState( load("currentAccount") || 0, );
   const [goals, setGoals] = useState(load("goals") || []);
   const [curGoalId, setCurGoalId] = useState(load("curGoalId") || "");
+  const [profile, setProfile] = useState(() => {
+    const curProfile = load("profile");
+    return {
+      name: curProfile?.name ?? "Poor Guest",
+      avatar: curProfile?.avatar ?? "cat",
+    };
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -34,12 +40,36 @@ function App() {
     save("currentAccount", curAccountIndex);
     save("goals", goals);
     save("curGoalId", curGoalId);
-    console.log(accTotals);
-  }, [theme, accounts, transactions, curAccountIndex, goals]);
+    save("profile", profile);
+    console.log(accTotals, transactions)
+  }, [theme, accounts, transactions, curAccountIndex, goals, curGoalId, profile]);
 
   // Theme
   const toggleTheme = () => {
     setTheme((cur) => (cur === "light" ? "dark" : "light"));
+  };
+
+  // Data Manager
+  const clearAppData = () => {
+    setAccounts([]);
+    setTransactions([]);
+    setGoals([]);
+    setCurAccountIndex(0);
+    setCurGoalId("");
+  };
+
+  const loadDemoData = () => {
+    const demoGoals = structuredClone(fakeGoals);
+    setAccounts(structuredClone(fakeAccounts));
+    setTransactions(
+      structuredClone(fakeTransactions).map((transaction) => ({
+        ...transaction,
+        date: date(dayjs()),
+      })),
+    );
+    setGoals(demoGoals);
+    setCurAccountIndex(0);
+    setCurGoalId(demoGoals[0]?.id ?? "");
   };
 
   // Accounts
@@ -114,6 +144,7 @@ function App() {
         curAccountIndex={curAccountIndex}
         accTotals={accTotals}
         setCurAccountIndex={setCurAccountIndex}
+        profile={profile}
       />
 
       <Routes>
@@ -195,10 +226,22 @@ function App() {
               accTotals={accTotals}
               transactions={transactions}
               goals={goals}
+              profile={profile}
+              setProfile={setProfile}
             />
           }
         />
-        <Route path="settings" element={<SettingPage theme={theme} toggleTheme={toggleTheme}/>} />
+        <Route
+          path="settings"
+          element={
+            <SettingPage
+              theme={theme}
+              toggleTheme={toggleTheme}
+              clearAppData={clearAppData}
+              loadDemoData={loadDemoData}
+            />
+          }
+        />
       </Routes>
     </>
   );

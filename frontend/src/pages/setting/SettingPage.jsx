@@ -1,9 +1,7 @@
-import { save, load } from '../../utils/localStorage'
-import { fakeAccounts } from '../../data/FakeData'
 import { SunMoon, Sun, Moon, Bolt, Bell, Database } from 'lucide-react'
 import './SettingPage.css'
 
-export function SettingPage({ theme, toggleTheme }) {
+export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) {
 
   return (
     <>
@@ -37,7 +35,7 @@ export function SettingPage({ theme, toggleTheme }) {
         </div>
 
 
-        <div className="container">
+        {/* <div className="container">
           <div className='flex-box-col'>
             <div className='flex-box title'>
               <Bolt />
@@ -49,9 +47,9 @@ export function SettingPage({ theme, toggleTheme }) {
               <button>Goals</button>
             </div>
           </div>
-        </div>
+        </div> */}
 
-        <div className="container">
+        {/* <div className="container">
           <div className='flex-box-col'>
             <div className='flex-box title'>
               <Bell />
@@ -97,14 +95,14 @@ export function SettingPage({ theme, toggleTheme }) {
 
               <div className='flex-box-col'>
                 <p>Growth Ratio:</p>
-                {/* if the account or total net worth is greater than --% then alert */}
+                if the account or total net worth is greater than --% then alert
                 <p>every <input type='number'/>%</p>
               </div>
             </div>
 
 
           </div>
-        </div>
+        </div> */}
 
         <div className="container">
           <div className='flex-box-col'>
@@ -114,11 +112,11 @@ export function SettingPage({ theme, toggleTheme }) {
             </div>
 
             <div className='flex-box'>
-              <button onClick={() => localStorage.clear()}>
+              <button onClick={clearAppData}>
                 Clear Data
               </button>
 
-              <button onClick={save('accounts', fakeAccounts)}>
+              <button onClick={loadDemoData}>
                 Demo Data
               </button>
             </div>

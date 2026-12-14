@@ -55,7 +55,7 @@ export function GoalCard({ goal, curGoalId, setCurGoalId, style, accounts }) {
             </div>
           </div>
         </div>
-        <p className="goal-card-acc-name">{getAccName(goal.affectedBy)}</p>
+        <p className="goal-card-acc-name">{getAccName(goal.affectedBy) || "All"}</p>
       </div>
 
       <div className="bottom-row">

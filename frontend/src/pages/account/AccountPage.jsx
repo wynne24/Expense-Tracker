@@ -24,7 +24,7 @@ export function AccountPage({
     <>
       <title>Accounts</title>
 
-      <main>
+      <main className="account-page">
         <div className="page-header">
           <div className="page-title">
             <h1>Accounts</h1>

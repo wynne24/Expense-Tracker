@@ -198,7 +198,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
               <p>{classes === 'planner' ? 'Save Target' : 'Target'}</p>
 
               <NumericFormat
-                ref={inputRef}
+                getInputRef={inputRef}
                 thousandSeparator=","
                 decimalScale={2}
                 allowNegative={false}
@@ -221,7 +221,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 <p>Earn Target</p>
 
                 <NumericFormat
-                  ref={inputRef}
+                  getInputRef={inputRef}
                   thousandSeparator=","
                   decimalScale={2}
                   allowNegative={false}

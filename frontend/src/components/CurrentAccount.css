@@ -133,7 +133,7 @@
 }
 
 /* Responsive design for smaller screens */
-@media (max-width: 700px) {
+@meida (max-width: 768px) {
   .current-account {
     max-width: calc(100% - 20px);
   }

@@ -19,7 +19,11 @@ export function DashboardTop({ acc, accGoals }) {
         </div>
         <div className="card-info">
           <div className="total-box">
-            <p className="total"><span className="acc-currency">{acc.currency}</span>{money(acc.curBalance || 0)}</p>
+            <p className="total">
+              {acc.curBalance > 0 || "-"}
+              <span className="acc-currency">{acc.currency}</span>
+              {money(Math.abs(acc.curBalance) || 0)}
+            </p>
             <p className="percent" style={{color: acc.curBalance < acc.balance ? "var(--down)" : "var(--up)"}}>
               {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}{Math.abs(growthPercent).toFixed(2)}%
             </p>
