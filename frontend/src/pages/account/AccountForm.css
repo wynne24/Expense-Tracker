@@ -90,6 +90,7 @@ dialog .icon-selector {
   label:hover {
     background-color: var(--btn-hover);
   }
+  
   label:has(input:checked) {
     background: var(--gradient-normal);
     box-shadow: var(--btn-shadow);
@@ -193,8 +194,9 @@ dialog select:focus {
   transform: translateY(2px);
 }
 
-/* Remove the spinner controls buttons */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  appearance: none;
+/* EDIT Account */
+.edit-account-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

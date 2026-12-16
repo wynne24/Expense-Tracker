@@ -102,6 +102,18 @@ function App() {
     });
   }, [accounts, transactions, curAccountIndex]);
 
+  const updateAcc = (updated) => {
+    setAccounts(cur => cur.map(acc => acc.id === updated.id ? updated : acc));
+  };
+
+  const deleteAcc = (accountId) => {
+    setAccounts(cur => cur.filter(acc => acc.id !== accountId));
+    setTransactions(cur => cur.filter(trans => trans.accountId !== accountId));
+    setGoals(cur => cur.filter(goal => goal.affectedBy !== accountId));
+    setCurAccountIndex(0);
+    setCurGoalId("");
+  }
+
   // Transactions
   const addTransaction = (transaction) => {
     const accountId = accounts[curAccountIndex]?.id;
@@ -174,6 +186,8 @@ function App() {
               addAccount={addAccount}
               setCurAccountIndex={setCurAccountIndex}
               accTotals={accTotals}
+              updateAcc={updateAcc}
+              deleteAcc={deleteAcc}
             />
           }
         />

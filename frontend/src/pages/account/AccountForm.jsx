@@ -36,7 +36,7 @@ export function AccountForm({ dialogRef, addAccount }) {
   }
 
   const handleIconChange = (e) => {
-    setAccount(cur => ({...cur, icon: e.target.id}));
+    setAccount(cur => ({...cur, icon: e.target.value}));
   }
 
   const handleSubmit = (e) => {
@@ -68,9 +68,9 @@ export function AccountForm({ dialogRef, addAccount }) {
           </div>
 
           <div className="icon-selector">
-            <label htmlFor="piggy-bank">
+            <label htmlFor="create-piggy-bank">
               <PiggyBank />
-              <input id="piggy-bank" type="radio" name="icon-pick" 
+              <input id="create-piggy-bank" type="radio" name="create-icon-pick" 
                 onChange={handleIconChange}
                 defaultChecked
               />
@@ -78,9 +78,9 @@ export function AccountForm({ dialogRef, addAccount }) {
 
             {accountIcons.map((icon) => {
               return (
-                <label key={icon.id} htmlFor={icon.id}>
+                <label key={icon.id} htmlFor={`create-${icon.id}`}>
                   <icon.svg />
-                  <input id={icon.id} type="radio" name="icon-pick" 
+                  <input id={`create-${icon.id}`} type="radio" name="create-icon-pick" 
                     onChange={handleIconChange}
                   />
                 </label>
@@ -123,6 +123,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                 <p>Initial balance</p>
 
                 <NumericFormat
+                  value={account.balance === 0 ? "" : account.balance}
                   getInputRef={inputRef}
                   thousandSeparator=","
                   decimalScale={2}

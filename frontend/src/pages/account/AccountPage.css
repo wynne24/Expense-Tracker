@@ -38,3 +38,6 @@
 .add-plus:active {
   transform: translateY(2px);
 }
+.btns-container {
+  display: flex;
+}

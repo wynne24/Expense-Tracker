@@ -33,8 +33,9 @@ export function AccountCard({ setCurAccountIndex, curAccountIndex, accTotals }) 
               </div>
 
               <p className="account-balance">
+                {account.curBalance < 0 && "-"}
                 <span className="acc-currency">{account.currency}</span>
-                {money(account.curBalance || 0)}
+                {money(Math.abs(account.curBalance) || 0)}
               </p>
               
               <div className="account-total">

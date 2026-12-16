@@ -1,0 +1,50 @@
+
+.edit-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--list-line);
+  padding-bottom: 10px;
+}
+
+.edit-btn, .cf-btn {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+}
+.edit-btn:hover {
+  background-color: var(--btn-hover);
+}
+.edit-btn:hover svg {
+  color: var(--text-primary);
+}
+.edit-btn-box {
+  display: flex;
+  gap: 5px;
+  justify-content: end;
+}
+.edit-btn svg {
+  color: var(--text-secondary);
+  height: 20px;
+  width: 20px;
+}
+.trash svg {
+  color: var(--down);
+}
+.trash:hover svg {
+  color: var(--btn-red);
+}
+
+.cf-btn {
+  background-color: var(--btn);
+  color: var(--text-secondary);
+}
+.cf-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--btn-hover);
+}
