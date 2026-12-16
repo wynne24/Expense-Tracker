@@ -52,7 +52,7 @@ export function AccountEdit({ listRef, accounts, listAccountForm, updateAcc, del
             </button>
           </div>
 
-          {accounts.map((acc) => {
+          {accounts.length > 0 ? accounts.map((acc) => {
             return (
               <div className="edit-list" key={acc.id}>
                 <div className="flex-box">
@@ -78,7 +78,7 @@ export function AccountEdit({ listRef, accounts, listAccountForm, updateAcc, del
                 </div>
               </div>
             );
-          })}
+          }) : <p>No account yet...</p>}
         </form>
       </dialog>
 

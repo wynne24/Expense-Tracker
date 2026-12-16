@@ -126,6 +126,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
                 thousandSeparator=","
                 decimalScale={2}
                 allowNegative={false}
+                autoComplete="off"
                 placeholder={`${acc.currency || ""}0.00`}
                 value={transaction.amount}
                 onValueChange={(e) => {

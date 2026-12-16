@@ -1,15 +1,21 @@
-import { Plus, Lock } from "lucide-react";
+import { Plus, Lock, SquarePen } from "lucide-react";
 import { GoalForm } from "./GoalForm";
 import { GoalDetail } from "./GoalDetail";
 import { GoalCurrent } from "./GoalCurrent";
+import { GoalEdit } from './GoalEdit'
 import { useRef } from "react";
 
-export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId }) {
+export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId, deleteGoal }) {
   const dialogRef = useRef(null);
+  const listRef = useRef(null);
 
   const addGoalForm = () => {
     dialogRef.current.showModal();
   };
+
+  const editGoalForm = () => {
+    listRef.current.showModal();
+  }
 
   return (
     <>
@@ -29,10 +35,17 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId }) 
             <p>Bull eyes! 🎯</p>
           </div>
 
-          <button className="add-plus" onClick={addGoalForm}>
-            <Plus />
-          </button>
+          <div className="btns-container">
+            <button className="add-plus" onClick={editGoalForm}>
+              <SquarePen />
+            </button>
+            <button className="add-plus" onClick={addGoalForm}>
+              <Plus />
+            </button>
+          </div>
         </div>
+
+        <GoalEdit listRef={listRef} goals={goals} deleteGoal={deleteGoal} editGoalForm={editGoalForm}/>
 
         <GoalForm dialogRef={dialogRef} accounts={accounts} addGoal={addGoal} setCurGoalId={setCurGoalId} goals={goals}/>
 

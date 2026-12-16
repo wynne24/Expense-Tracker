@@ -91,6 +91,7 @@ export function TransactionInput({ addTransaction }) {
             thousandSeparator=","
             decimalScale={2}
             allowNegative={false}
+            autoComplete="off"
             placeholder="Amount"
             value={transaction.amount}
             onValueChange={(e) => {

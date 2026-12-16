@@ -145,6 +145,11 @@ function App() {
     ]);
   };
 
+  const deleteGoal = (goalId) => {
+    setGoals(cur => cur.filter(goal => goal.id !== goalId));
+    setCurGoalId(curId => curId === goalId ? "" : curId);
+  }
+
   return (
     <>
       <Sidebar />
@@ -215,6 +220,7 @@ function App() {
               goals={goals}
               curGoalId={curGoalId}
               setCurGoalId={setCurGoalId}
+              deleteGoal={deleteGoal}
             />
           }
         />
