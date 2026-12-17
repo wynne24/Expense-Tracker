@@ -20,6 +20,9 @@
 .edit-btn:hover {
   background-color: var(--btn-hover);
 }
+.edit-btn:active {
+  background-color: var(--btn-active);
+}
 .edit-btn:hover svg {
   color: var(--text-primary);
 }

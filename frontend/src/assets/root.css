@@ -10,6 +10,7 @@
   --list-line: rgb(0, 0, 0 ,0.1);
   --btn: rgb(232, 232, 243);
   --btn-hover: rgb(235, 235, 245);
+  --btn-active: rgb(193, 193, 201);
 
   --percent: rgb(237, 202, 1);
 
@@ -73,6 +74,7 @@
 
   --btn: rgb(50, 50, 60);
   --btn-hover: rgb(60, 60, 70);
+  --btn-active: rgb(41, 41, 48);
   --btn-shadow: 0px 0px 5px rgba(255, 255, 255, 0.4);
   --des-bg: rgba(255, 255, 255, 0.1);
 

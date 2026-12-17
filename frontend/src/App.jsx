@@ -11,8 +11,8 @@ import { SettingPage } from "./pages/setting/SettingPage";
 import { useEffect, useMemo, useState } from "react";
 import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
-import { updateGoalbyTrans } from "./utils/update";
 import { getAccTotals } from "./utils/get";
+import { calculateGoal } from "./utils/goalProgress"
 import { fakeAccounts, fakeTransactions, fakeGoals } from "./data/FakeData";
 import dayjs from "dayjs";
 import "./assets/root.css";
@@ -124,14 +124,16 @@ function App() {
       date: date(dayjs()),
     };
 
-    setGoals((curGoals) =>
-      curGoals.map((goal) =>
-        goal.id === curGoalId ? updateGoalbyTrans(goal, transToAdd) : goal,
-      ),
-    );
-
     setTransactions((cur) => [...cur, transToAdd]);
   };
+
+  const updateTran = (updated) => {
+    setTransactions(cur => cur.map(tran => tran.id === updated.id ? updated : tran))
+  }
+
+  const deleteTran = (tranId) => {
+    setTransactions(cur => cur.filter(tran => tran.id !== tranId));
+  }
 
   // Goals
   const addGoal = (goal) => {
@@ -149,6 +151,9 @@ function App() {
     setGoals(cur => cur.filter(goal => goal.id !== goalId));
     setCurGoalId(curId => curId === goalId ? "" : curId);
   }
+
+  const goalsForUI = useMemo(() => goals.map(g => calculateGoal(g, transactions)), [goals, transactions]
+  );
 
   return (
     <>
@@ -174,7 +179,7 @@ function App() {
               curAccountIndex={curAccountIndex}
               transactions={transactions}
               theme={theme}
-              goals={goals}
+              goals={goalsForUI}
               addAccount={addAccount}
               addTransaction={addTransaction}
               addGoal={addGoal}
@@ -206,8 +211,10 @@ function App() {
               addTransaction={addTransaction}
               theme={theme}
               setGoals={setGoals}
-              goals={goals}
+              goals={goalsForUI}
               curGoalId={curGoalId}
+              updateTran={updateTran}
+              deleteTran={deleteTran}
             />
           }
         />
@@ -217,7 +224,7 @@ function App() {
             <GoalPage
               accounts={accounts}
               addGoal={addGoal}
-              goals={goals}
+              goals={goalsForUI}
               curGoalId={curGoalId}
               setCurGoalId={setCurGoalId}
               deleteGoal={deleteGoal}
@@ -232,7 +239,7 @@ function App() {
               transactions={transactions}
               curAccountIndex={curAccountIndex}
               accTotals={accTotals}
-              goals={goals}
+              goals={goalsForUI}
               theme={theme}
               curGoalId={curGoalId}
             />
@@ -245,7 +252,7 @@ function App() {
               acc={accounts[curAccountIndex]}
               accTotals={accTotals}
               transactions={transactions}
-              goals={goals}
+              goals={goalsForUI}
               profile={profile}
               setProfile={setProfile}
             />

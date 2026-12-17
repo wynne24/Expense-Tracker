@@ -215,6 +215,14 @@
   width: 14px;
   color: var(--text-secondary);
 }
+.small-card .note p {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.small-card .note .text-note {
+  max-width: 60px;
+}
 
 /* Line Chart */
 .db-line-chart {

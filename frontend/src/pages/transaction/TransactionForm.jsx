@@ -58,31 +58,31 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
 
         <div>
           <div className="icon-selector tran-type-selector">
-              <div className="class">
-                <label htmlFor="expense">
-                  <BanknoteArrowDown />
-                  <input
-                    id="expense"
-                    type="radio"
-                    name="tran-type-pick"
-                    defaultChecked
-                    onChange={() => handleTypeChange(false)}
-                  />
-                </label>
-                <label htmlFor="expense">Expense</label>
-              </div>
-              <div className="class">
-                <label htmlFor="income">
-                  <BanknoteArrowUp />
-                  <input
-                    id="income"
-                    type="radio"
-                    name="tran-type-pick"
-                    onChange={() => handleTypeChange(true)}
-                  />
-                </label>
-                <label htmlFor="income">Income</label>
-              </div>
+            <div className="class">
+              <label htmlFor="expense">
+                <BanknoteArrowDown />
+                <input
+                  id="expense"
+                  type="radio"
+                  name="tran-type-pick"
+                  defaultChecked
+                  onChange={() => handleTypeChange(false)}
+                />
+              </label>
+              <label htmlFor="expense">Expense</label>
+            </div>
+            <div className="class">
+              <label htmlFor="income">
+                <BanknoteArrowUp />
+                <input
+                  id="income"
+                  type="radio"
+                  name="tran-type-pick"
+                  onChange={() => handleTypeChange(true)}
+                />
+              </label>
+              <label htmlFor="income">Income</label>
+            </div>
           </div>
         </div>
 
@@ -127,7 +127,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
                 decimalScale={2}
                 allowNegative={false}
                 autoComplete="off"
-                placeholder={`${acc.currency || ""}0.00`}
+                placeholder={`${acc?.currency || ""}0.00`}
                 value={transaction.amount}
                 onValueChange={(e) => {
                   setTransaction((cur) => ({

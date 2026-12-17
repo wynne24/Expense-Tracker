@@ -132,3 +132,8 @@
 dialog .tran-type-selector {
   justify-content: space-evenly;
 }
+
+dialog .tran-input-container {
+  display: block;
+  align-items: normal;
+}

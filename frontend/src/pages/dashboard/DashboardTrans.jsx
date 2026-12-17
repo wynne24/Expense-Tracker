@@ -80,7 +80,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               </div>
               <div className="note">
                 <Notebook />
-                <p>{mostSpent?.note || "None"}</p>
+                <p className='text-note'>{mostSpent?.note || "None"}</p>
                 <p className="db-date"> {mostSpent ? `| ${dateDisplay(mostSpent?.date)}` : null}</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function DashboardTrans({ acc, accounts, curAccountIndex, displayTrans })
               </div>
               <div className="note">
                 <Notebook />
-                <p>{mostEarned?.note || "None"}</p>
+                <p className='text-note'>{mostEarned?.note || "None"}</p>
                 <p className="db-date">{mostEarned ? `| ${dateDisplay(mostEarned?.date)}` : null}</p>
               </div>
             </div>

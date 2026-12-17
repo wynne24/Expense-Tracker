@@ -1,5 +1,5 @@
 
-import { Lock } from "lucide-react";
+import { Lock, SquarePen } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { NavLink } from 'react-router'
 import { TransactionInput } from "./TransactionInput.jsx";
@@ -17,9 +17,12 @@ export function TransactionPage({
   accounts,
   theme,
   goals,
-  curGoalId
+  curGoalId,
+  updateTran,
+  deleteTran
 }) {
   const [timeframe, setTimeframe] = useState(load("timeframe") || "day");
+  const [isEditing, setIsEditing] = useState(false);
     
   useEffect(() => {
     save("timeframe", timeframe);
@@ -49,7 +52,15 @@ export function TransactionPage({
             <p>Let's sprikle some richeness. ✨</p>
           </div>
 
-          <Timeframe timeframe={timeframe} setTimeframe={setTimeframe}/>
+          <div className="btns-container">
+            <button 
+              className="add-plus" 
+              style={{background: isEditing ? "none" : "var(--gradient-normal)"}}
+              onClick={() => setIsEditing(isEditing ? false : true)}>
+              <SquarePen />
+            </button>
+            <Timeframe timeframe={timeframe} setTimeframe={setTimeframe}/>
+          </div>
         </div>
 
         <div className="trans-container">
@@ -63,9 +74,13 @@ export function TransactionPage({
         </div>
 
         <TransactionHistory
+          isEditing={isEditing}
+          addTransaction={addTransaction}
           transactions={displayTransactions}
           acc={acc}
           theme={theme}
+          updateTran={updateTran}
+          deleteTran={deleteTran}
         />
       </main>
     </>

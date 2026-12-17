@@ -3,10 +3,17 @@ import { getTxSum } from "../../utils/get.js";
 import { TransactionList } from "../../components/TransactionList";
 import { TransactionChart } from "./TransactionChart.jsx";
 import { useState } from "react";
-import dayjs from 'dayjs'
+import dayjs from "dayjs";
 import "./TransactionHistory.css";
 
-export function TransactionHistory({ transactions, theme, acc }) {
+export function TransactionHistory({
+  transactions,
+  theme,
+  acc,
+  isEditing,
+  updateTran,
+  deleteTran,
+}) {
   const [sortOrder, setSortOrder] = useState("most-recent");
 
   let newTrans = [...transactions];
@@ -44,7 +51,7 @@ export function TransactionHistory({ transactions, theme, acc }) {
       <div className="list-container">
         <div className="trans-history">
           <div className="list-header">
-            <div>
+            <div className="trans-his-box">
               <p className="name">Transactions History</p>
               <select
                 className="filter"
@@ -61,19 +68,21 @@ export function TransactionHistory({ transactions, theme, acc }) {
               </select>
             </div>
 
-            <p>{total(acc?.currency || '', getTxSum(newTrans))}</p>
+            <p>{total(acc?.currency || "", getTxSum(newTrans))}</p>
           </div>
 
-          <TransactionList transactions={newTrans} acc={acc} />
+          <TransactionList
+            transactions={newTrans}
+            acc={acc}
+            isEditing={isEditing}
+            updateTran={updateTran}
+            deleteTran={deleteTran}
+          />
         </div>
       </div>
 
       <div className="list-container">
-        <TransactionChart
-          transactions={newTrans}
-          theme={theme}
-          acc={acc}
-        />
+        <TransactionChart transactions={newTrans} theme={theme} acc={acc} />
       </div>
     </div>
   );
