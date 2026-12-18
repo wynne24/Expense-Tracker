@@ -1,7 +1,7 @@
 
 .goal-details-container {
   display: grid;
-  grid-template-columns: minmax(0, 40fr) minmax(0, 22fr) minmax(0, 38fr);
+  grid-template-columns: minmax(0, 40fr) minmax(180px, 25fr) minmax(0, 35fr);
   gap: 10px;
   min-width: 0;
   min-height: 0;
@@ -28,7 +28,6 @@
   padding-left: 10px;
   border-radius: 8px;
 }
-
 .goal-history {
   display: flex;
   flex-direction: column;

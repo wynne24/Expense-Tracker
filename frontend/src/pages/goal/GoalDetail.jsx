@@ -12,20 +12,16 @@ export function GoalDetail({ goals, curGoalId, setCurGoalId, accounts }) {
   const goalCompleted = goaled.filter(goal => goal.status === 'complete');
   const goalFailed = goaled.filter(goal => goal.status === 'fail');
 
-  const [goalHistory, setGoalHistory] = useState(goaled);
-  const [goalHisTypeSum, setGoalHisTypeSum] = useState('all')
+  const [goalHisTypeSum, setGoalHisTypeSum] = useState('all');
+
+  const goalHistory = goals.filter((goal) => {
+    if (goal.status === "active") return false;
+    if (goalHisTypeSum === "complete") return goal.status === "compelete";
+    if (goalHisTypeSum === "failed") return goal.status === "fail";
+    return true;
+  });
 
   const handleGoalHistory = (val) => {
-    switch (val) {
-      case 'completed':
-        setGoalHistory(goalCompleted);
-        break;
-      case 'failed':
-        setGoalHistory(goalFailed);
-        break;
-      default:
-        setGoalHistory(goaled);
-    }
     setGoalHisTypeSum(val);
   }
 

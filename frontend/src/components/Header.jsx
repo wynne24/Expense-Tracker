@@ -55,10 +55,10 @@ export function Header({
 
         <div className="acc-balance">
           <span className="acc-currency">
-            {accBalance > 0 ? "" : "-"}
+            {accBalance < 0 && "-"}
             {acc?.currency}
           </span>
-          {money(Math.abs(accBalance)) || 0}
+          {money(Math.abs(accBalance || 0))}
         </div>
 
         <button className="header-btn theme-switcher-btn" onClick={toggleTheme}>

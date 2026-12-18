@@ -3,7 +3,8 @@ import { NumericFormat } from 'react-number-format'
 import { X } from 'lucide-react'
 import { getIcon, classIcons } from '../../assets/Icons'
 import { idToName } from "../../utils/format";
-import { getPeriodEndDate } from "../../utils/get";
+import { getDateDiff, getPeriodEndDate } from "../../utils/get";
+import dayjs from "dayjs";
 import './GoalForm.css'
  
 const newGoal = {
@@ -12,10 +13,6 @@ const newGoal = {
   dueDate: getPeriodEndDate(7),
   class: 'saver',
   challenge: 'none',
-  // id: "",
-  // saveTarget: '',
-  // earnTarget: '',
-  // isArchived: 'Finish date'
 };
 
 export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) {
@@ -274,11 +271,14 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
         </div>
 
         <div className="text-input">
-          <p>Challenge</p>
+          <div className="texts-container">
+            <p>Challenge</p>
+            {/* <p className="sub">does not affect anything.</p> */}
+          </div>
           <select onChange={(e) => {
             setGoal(cur => ({...cur, challenge: e.target.value}));
           }}>
-            <option value="none">None</option>
+            <option value="none">{classes === 'earner' && period === "none" ? "Set a period first" : "None"}</option>
 
             {classes === 'saver' && (
               <Fragment>
@@ -287,17 +287,23 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 <option value="hard">Hard - Spend less than 50% of the target!</option>
               </Fragment>
             )}
-            {classes === 'earner' && (
+            {classes === 'earner' && period !== "none" && (
               <Fragment>
-                <option value="easy">Easy - Reach the target before time is up!</option>
-                <option value="medium">Medium - Beat your target by 10% before the period ends!</option>
-                <option value="hard">Hard - Reach your target with only half of the period</option>
+                {(period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 7) && (
+                  <option value="easy">Easy - Reach the target 1 day before time is up!</option>
+                )}
+                {(period !== "week" && period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 30) && (
+                  <option value="medium">Medium - Reach the target 1 week before time is up!</option>
+                )}
+                {(period !== "week" && period !== "month" && period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 60) && (
+                  <option value="hard">Hard - Reach your target 1 month before time is up!</option>
+                )}
               </Fragment>
             )}
             {classes === 'planner' && (
               <Fragment>
-                <option value="easy">Easy - Save more than spend!</option>
-                <option value="medium">Medium - Earn as much as you spend!</option>
+                <option value="easy">Easy - Earn 10% more than spend!</option>
+                <option value="medium">Medium - Earn 30% more than spend!</option>
                 <option value="hard">Hard - Earn 50% more than spend!</option>
               </Fragment>
             )}

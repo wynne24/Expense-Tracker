@@ -9,7 +9,7 @@ export function HomeBarChart({ transactions }) {
       <div className="home-chart-header">
         <ChartBarBig />
         <div>
-          <p>Spent by Categories</p>
+          <p>Sorted by Categories</p>
         </div>
       </div>
 

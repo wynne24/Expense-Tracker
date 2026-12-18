@@ -7,7 +7,7 @@ import '../../assets/root.css'
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement);
 
 export function HorizontalBarChart({ transactions }) {
-  const displayTrans = [...transactions].sort((a, b) => b.amount - a.amount)
+  const displayTrans = [...transactions].sort((a, b) => a.amount - b.amount)
     .reduce((acc, trans) => {
       const name = idToName(trans.category);
 

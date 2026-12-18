@@ -29,3 +29,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0.6;
   cursor: pointer;
 }
+
+.texts-container {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.texts-container .sub {
+  color: var(--text-disabled);
+  font-size: 12px;
+}

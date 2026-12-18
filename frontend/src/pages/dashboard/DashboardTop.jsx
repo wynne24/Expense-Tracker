@@ -20,7 +20,7 @@ export function DashboardTop({ acc, accGoals }) {
         <div className="card-info">
           <div className="total-box">
             <p className="total">
-              {acc.curBalance > 0 || "-"}
+              {acc.curBalance < 0 && "-"}
               <span className="acc-currency">{acc.currency}</span>
               {money(Math.abs(acc.curBalance) || 0)}
             </p>

@@ -1,7 +1,7 @@
 
-.container {
+.setting-page .setting-container {
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
 }

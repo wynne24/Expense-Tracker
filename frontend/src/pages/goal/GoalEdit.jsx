@@ -48,7 +48,13 @@ export function  GoalEdit({ listRef, goals, deleteGoal, editGoalForm }) {
               <div className="edit-list" key={g.id}>
                 <div className="flex-box">
                   {getIcon(g.class, classIcons)}
-                  <p style={{ fontWeight: "600" }}>{g.name}</p>
+                  <div className="texts-container">
+                    <p style={{ fontWeight: "600" }}>{g.name}</p>
+                    <p className="sub" 
+                      style={{color: g.status === "active" ? "var(--percent)" : g.status === "fail" ? "var(--down)" : "var(--up)", marginLeft: "5px"}}>
+                      {g.status === "active" ? "Active" : g.status === "fail" ? "Failed" : "Completed"}
+                    </p>
+                  </div>
                 </div>
 
                 <button 

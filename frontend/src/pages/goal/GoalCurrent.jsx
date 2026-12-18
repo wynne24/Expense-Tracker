@@ -162,7 +162,7 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
 
             <div className="due">
               <CalendarDays />
-              <p>{dayjs(goal.dueDate).format('MMM DD, YY')}</p>
+              <p>{dayjs(goal.dueDate).format('MMM DD, YY') && "No due date"}</p>
             </div>
           </div>
         }

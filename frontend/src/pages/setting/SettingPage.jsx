@@ -7,29 +7,31 @@ export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) 
     <>
       <title>Settings</title>
 
-      <main>
+      <main className='setting-page'>
         <div className="page-title">
           <h1>Settings</h1>
           <p>Need to adjust something? you're in the right place!😉</p>
         </div>
 
-        <div className="container">
-          <div className='flex-box-col'>
-            <div className='flex-box title'>
-              <SunMoon />
-              <p>Theme</p>
-            </div>
-            <div className='flex-box'>
-              <button style={{backgroundColor: theme === 'light' && 'var(--btn-hover)'}}
-                onClick={toggleTheme}>
-                <Sun />
-                Light
-              </button>
-              <button style={{backgroundColor: theme === 'dark' && 'var(--btn-hover)'}}
-                onClick={toggleTheme}>
-                <Moon />
-                Dark
-              </button>
+        <div className='list-container'>
+          <div className="container setting-container">
+            <div className='flex-box-col'>
+              <div className='flex-box title'>
+                <SunMoon />
+                <p>Theme</p>
+              </div>
+              <div className='flex-box'>
+                <button style={{backgroundColor: theme === 'light' && 'var(--btn-hover)'}}
+                  onClick={toggleTheme}>
+                  <Sun />
+                  Light
+                </button>
+                <button style={{backgroundColor: theme === 'dark' && 'var(--btn-hover)'}}
+                  onClick={toggleTheme}>
+                  <Moon />
+                  Dark
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -104,23 +106,25 @@ export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) 
           </div>
         </div> */}
 
-        <div className="container">
-          <div className='flex-box-col'>
-            <div className='flex-box title'>
-              <Database />
-              <p>Data</p>
+        <div className='list-container'>
+          <div className="container setting-container">
+            <div className='flex-box-col'>
+              <div className='flex-box title'>
+                <Database />
+                <p>Data</p>
+              </div>
+
+              <div className='flex-box'>
+                <button onClick={clearAppData}>
+                  Clear Data
+                </button>
+
+                <button onClick={loadDemoData}>
+                  Demo Data
+                </button>
+              </div>
+
             </div>
-
-            <div className='flex-box'>
-              <button onClick={clearAppData}>
-                Clear Data
-              </button>
-
-              <button onClick={loadDemoData}>
-                Demo Data
-              </button>
-            </div>
-
           </div>
         </div>
       </main>

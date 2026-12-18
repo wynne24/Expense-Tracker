@@ -104,3 +104,9 @@ export function getGoalProgress(goal) {
   }
   return 0;
 }
+
+export function getDateDiff(startDate, endDate) {
+  const start = dayjs(startDate).startOf('day');
+  const end = dayjs(endDate).startOf('day');
+  return end.diff(start, 'day');
+}

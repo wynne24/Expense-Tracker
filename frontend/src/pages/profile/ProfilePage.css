@@ -1,9 +1,12 @@
 
-.profile-container {
+.profile-page .container {
   display: flex;
   flex-direction: column;
   gap: 10px;
   overflow-x: auto;
+  border-radius: 6px;
+  background-color: var(--bg-color-main);
+  padding: 10px;
 }
 
 .display-profile {
@@ -50,6 +53,7 @@
   font-weight: 600;
 }
 .challs {
+  white-space: nowrap;
   padding: 5px 0;
   width: 230px;
   justify-content: space-between;
@@ -58,7 +62,7 @@
   font-size: 14px;
   font-weight: 550;
   background-color: var(--btn-yellow);
-  padding: 2px 5px;
+  padding: 2px 7px;
   border-radius: 4px;
   box-shadow: var(--container-shadow);
 }

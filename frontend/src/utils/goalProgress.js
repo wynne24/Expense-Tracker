@@ -1,9 +1,11 @@
 import dayjs from "dayjs";
 import { getGoalProgress } from "./get";
+import { getChallRule } from '../data/challenge.js'
 
 export function calculateGoal(goal, transactions) {
   let saved = 0;
   let earned = 0;
+  const earningTransactions = [];
 
   for (const transaction of transactions) {
     const matchesAccount =
@@ -34,6 +36,13 @@ export function calculateGoal(goal, transactions) {
       transaction.type === "income"
     ) {
       earned += amount;
+
+      if (goal.class === "earner") {
+        earningTransactions.push({
+          date: transaction.date,
+          amount,
+        });
+      }
     }
   }
 
@@ -45,7 +54,56 @@ export function calculateGoal(goal, transactions) {
 
   if (goal.class === "saver") {
     status = progress < 100 ? (isPastDue ? "complete" : "active") : "fail";
+  } 
+
+  // Challenges
+  const rule = getChallRule(goal.class, goal.challenge);
+  let challengeCompleted = false;
+
+  // count as success if goal completed only
+  if (status === "complete" && rule) {
+
+    // Saver
+    if (goal.class === "saver") {
+      const target = Number(goal.saveTarget);
+      challengeCompleted = target > 0 && saved < target * rule.maxSpendRatio;
+    }
+
+    // Earner
+    if (goal.class === "earner" && goal.dueDate) {
+      const target = Number(goal.earnTarget);
+      let totalEarned = 0;
+      let reachedAt = null;
+
+      earningTransactions
+        .sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf())
+        .some((transaction) => {
+          totalEarned += transaction.amount;
+
+          if (totalEarned >= target) {
+            reachedAt = dayjs(transaction.date);
+            return true;
+          }
+
+          return false;
+        });
+
+      if (target > 0 && reachedAt) {
+        const latestChallengeDate = dayjs(goal.dueDate)
+          .startOf("day")
+          .subtract(rule.daysEarly, "day")
+          .endOf("day");
+
+        challengeCompleted = !reachedAt.isAfter(latestChallengeDate);
+      }
+    }
+
+    // Planner
+    if (goal.class === "planner") {
+      challengeCompleted =
+        earned >= saved * (1 + rule.extraEarnRatio);
+    }
   }
 
-  return { ...goalWithTotals, progress, status };
+  return { ...goalWithTotals, progress, status, challengeCompleted };
 }
