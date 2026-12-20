@@ -34,8 +34,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: flex;
   gap: 5px;
   align-items: baseline;
+  flex-wrap: nowrap;
 }
 .texts-container .sub {
   color: var(--text-disabled);
   font-size: 12px;
+  text-overflow: ellipsis;
 }

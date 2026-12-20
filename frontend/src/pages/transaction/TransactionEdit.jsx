@@ -134,6 +134,7 @@ export function TransactionEdit({
                   allowNegative={false}
                   autoComplete="off"
                   placeholder={`${acc?.currency || ""}0.00`}
+                  isAllowed={(v) => v.value.length <= 13}
                   value={transaction.amount}
                   onValueChange={(e) => {
                     setTransaction((cur) => ({
@@ -151,6 +152,7 @@ export function TransactionEdit({
               <p>Note</p>
               <input
                 type="text"
+                maxlength="24"
                 placeholder="Note something?"
                 value={transaction.note ?? ""}
                 onChange={(e) => {

@@ -114,7 +114,7 @@ export function GoalCurrent({ goals, curGoalId, accounts }) {
               </div>
             </div>
           </div>
-        : <div className="no-account">Nothing to achieve now...😎</div>
+        : <div className="no-account">Select a goal to work on it...😎</div>
         }
 
         {goal?.status === 'active' &&

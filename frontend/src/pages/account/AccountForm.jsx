@@ -7,20 +7,25 @@ import { currencies} from '../../data/currency'
 
 const newAccount = {
   icon: "piggy-bank",
-  name: "New Account",
+  name: "",
   type: "cash",
   currency: "฿",
   description: "",
   balance: 0,
 };
 
-export function AccountForm({ dialogRef, addAccount }) {
+export function AccountForm({ dialogRef, addAccount, accounts }) {
   const [account, setAccount] = useState(newAccount);
+  const [isExist, setIsExist] = useState(false);
 
   const inputRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const formRef = useRef(null);
 
   const closeAccountForm = () => {
     dialogRef.current.close();
+    formRef.current.reset();
+    setIsExist(false);
   }
 
   const handleCurrency = (e) => {
@@ -33,6 +38,7 @@ export function AccountForm({ dialogRef, addAccount }) {
     const v = e.target.value;
     v ? setAccount(cur => ({...cur, name: v})) : 
     setAccount(cur => ({...cur, name: 'New Account'}));
+    setIsExist(accounts.some(acc => acc.name === v));
   }
 
   const handleIconChange = (e) => {
@@ -41,6 +47,11 @@ export function AccountForm({ dialogRef, addAccount }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (isExist || !account.name) {
+      nameInputRef.current.focus();
+      return;
+    }
 
     if (!account.balance) {
       inputRef.current.focus();
@@ -57,11 +68,12 @@ export function AccountForm({ dialogRef, addAccount }) {
     <>
       <dialog ref={dialogRef}>
         <form 
+          ref={formRef}
           method="dialog"
           onSubmit={handleSubmit}
         >
           <div className="form-header">
-            <p>{account.name}</p>
+            <p>{account.name || "New Account"}</p>
             <button type="button" onClick={closeAccountForm}>
               <X />
             </button>
@@ -91,15 +103,20 @@ export function AccountForm({ dialogRef, addAccount }) {
           <div className="input-container">
             <div className="name-input">
               <div className="text-input">
-                <p>Account name</p>
+                <div className='texts-container'>
+                  <p>Account name</p>
+                  {isExist && <p className='sub' style={{color: "var(--down)"}}>This name existed!</p>}
+                </div>
 
-                <input 
+                <input
+                  ref={nameInputRef}
                   name="account-name"
                   id="account-name" 
                   type="text" 
                   placeholder="Name" 
                   autoComplete="off"
                   autoFocus
+                  maxlength="24"
                   onChange={handleNameChange}
                 />
               </div>
@@ -128,6 +145,7 @@ export function AccountForm({ dialogRef, addAccount }) {
                   thousandSeparator=","
                   decimalScale={2}
                   allowNegative={false}
+                  isAllowed={(v) => v.value.length <= 13}
                   placeholder={`${account.currency}0.00`}
                   onValueChange={(e) => {
                     setAccount(cur => ({...cur, balance: e.floatValue ?? 0}))
@@ -153,6 +171,7 @@ export function AccountForm({ dialogRef, addAccount }) {
             <p>Description</p>
             <input 
               type="text"
+              maxlength="110"
               onChange={(e) => {
                 setAccount(cur => ({...cur, description: e.target.value}))
               }}

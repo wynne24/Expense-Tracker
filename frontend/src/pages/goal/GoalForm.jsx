@@ -8,11 +8,13 @@ import dayjs from "dayjs";
 import './GoalForm.css'
  
 const newGoal = {
-  name: 'New Goal',
+  name: '',
   affectedBy: 'all',
   dueDate: getPeriodEndDate(7),
   class: 'saver',
   challenge: 'none',
+  earnTarget: "",
+  saveTarget: "",
 };
 
 export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) {
@@ -20,12 +22,27 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
   const [classes, setClasses] = useState('saver');
   const [dateInput, setDateInput] = useState(false);
   const [period, setPeriod] = useState('week');
+  const [isExist, setIsExist] = useState(false);
+  const [isValidDate, setIsValidDate] = useState(true);
 
   const inputRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const formRef = useRef(null);
+  const dateRef = useRef(null);
 
   const activeGoals = goals ? goals.filter((g) => g.status === 'active') : [];
 
+  const resetGoalForm = () => {
+    setGoal({ ...newGoal });
+    setClasses("saver");
+    setPeriod("week");
+    setDateInput(false);
+    setIsExist(false);
+    formRef.current?.reset();
+  };
+
   const closeGoalForm = () => {
+    resetGoalForm();
     dialogRef.current.close();
   }
 
@@ -57,6 +74,24 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
     setGoal(cur => ({...cur, dueDate}));
   }
 
+  const handleNameChange = (e) => {
+    const v = e.target.value;
+    setGoal(cur => ({...cur, name: v}));
+    setIsExist(goals.some(g => g.name === v));
+  }
+
+  const handleValidDate = (e) => {
+    let val = dayjs(e.target.value);
+
+    if (val.isBefore(dayjs(), 'day')) {
+      setIsValidDate(false);
+      return;
+    }
+    
+    setIsValidDate(true);
+    setGoal(cur => ({...cur, dueDate: val.endOf('day')}))
+  }
+
   const handleClassChange = (e) => {
     const val = e.target.id;
 
@@ -71,6 +106,16 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (isExist || !goal.name) {
+      nameInputRef.current.focus();
+      return;
+    }
+    
+    if (!isValidDate) {
+      dateRef.current.focus(); 
+      return;
+    }
     
     if (classes === 'saver' && !goal.saveTarget) {
       inputRef.current.focus();
@@ -87,16 +132,14 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
     
     addGoal(goal);
     if (!activeGoals) setCurGoalId(goal.id)
+ 
     closeGoalForm();
-    setGoal({...newGoal, dueDate: getPeriodEndDate(7)});
-    setClasses('saver');
-    setDateInput(false);
     e.currentTarget.reset();
   }
 
   return (
     <dialog ref={dialogRef}>
-      <form method="dialog" onSubmit={handleSubmit}>
+      <form method="dialog" onSubmit={handleSubmit} ref={formRef}>
         <div className="form-header">
           <p>{goal.name || 'New Goal'}</p>
           <button type="button" onClick={closeGoalForm}>
@@ -113,6 +156,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   id="saver"
                   type="radio"
                   name="class-pick"
+                  checked={classes === 'saver'}
                   defaultChecked
                   onChange={handleClassChange}
                 />
@@ -127,6 +171,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   id="earner"
                   type="radio"
                   name="class-pick"
+                  checked={classes === 'earner'}
                   onChange={handleClassChange}
                 />
               </label>
@@ -140,7 +185,8 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   id="planner"
                   type="radio"
                   name="class-pick"
-                  onChange={(handleClassChange)}
+                  checked={classes === 'planner'}
+                  onChange={handleClassChange}
                 />
               </label>
               <p>Planner</p>
@@ -157,18 +203,21 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
         <div className="input-container">
           <div className="name-input">
             <div className="text-input">
-              <p>Goal name</p>
+              <div className="texts-container">
+                <p>Goal name</p>
+                {isExist && <p className="sub" style={{color: "var(--down)"}}>already existed!</p>}
+              </div>
 
               <input
+                ref={nameInputRef}
                 name="account-name"
                 id="account-name"
                 type="text"
                 placeholder="Name"
                 autoComplete="off"
+                maxlength="24"
                 autoFocus
-                onChange={(e) => {
-                  setGoal(cur => ({...cur, name: e.target.value}));
-                }}
+                onChange={handleNameChange}
               />
             </div>
 
@@ -195,16 +244,17 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 thousandSeparator=","
                 decimalScale={2}
                 allowNegative={false}
+                isAllowed={(v) => v.value.length <= 13}
                 placeholder="0.00"
                 value={classes === 'saver' || classes === 'planner' ? 
-                  goal.saveTarget : 
-                  goal.earnTarget
+                  goal.saveTarget ?? "" : 
+                  goal.earnTarget ?? ""
                 }
                 onValueChange={(e) => {
                   classes === 'saver' || classes === 'planner' ?
-                    setGoal(cur => ({...cur, saveTarget: e.floatValue ?? 0})) 
+                    setGoal(cur => ({...cur, saveTarget: e.floatValue })) 
                     : 
-                    setGoal(cur => ({...cur, earnTarget: e.floatValue ?? 0}));
+                    setGoal(cur => ({...cur, earnTarget: e.floatValue }));
                 }}
               />
             </div>
@@ -218,10 +268,11 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   thousandSeparator=","
                   decimalScale={2}
                   allowNegative={false}
+                  isAllowed={(v) => v.value.length <= 13}
                   placeholder="0.00"
-                  value={goal.earnTarget}
+                  value={goal.earnTarget ?? ""}
                   onValueChange={(e) => {
-                    setGoal(cur => ({...cur, earnTarget: e.floatValue ?? 0}));
+                    setGoal(cur => ({...cur, earnTarget: e.floatValue }));
                   }}
                 />
               </div>
@@ -241,8 +292,13 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
 
                 {dateInput && (
                   <div className="select-input">
-                    <p>Due date</p>
-                    <input type="date" onChange={e => setGoal(cur => ({...cur, dueDate: e.target.value}))} className="set-date"/>
+                    <div className="texts-container">
+                      <p>Due date</p>
+                      {!isValidDate && <p className="sub" style={{color: "var(--down)"}}>
+                          Not valid date!
+                      </p>}
+                    </div>
+                    <input ref={dateRef} type="date" onChange={handleValidDate} className="set-date"/>
                   </div>
                 )}
               </Fragment>
@@ -263,8 +319,11 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
 
             {dateInput && (
               <div className="select-input">
-                <p>Due date</p>
-                <input type="date" onChange={e => setGoal(cur => ({...cur, dueDate: e.target.value}))} className="set-date"/>
+                <div className="texts-container">
+                  <p>Due date</p>
+                  {!isValidDate && <p className="sub" style={{color: "var(--down)"}}>Not valid date!</p>}
+                </div>
+                <input ref={dateRef} type="date" onChange={handleValidDate} className="set-date"/>
               </div>
             )}
           </div>}
@@ -290,13 +349,13 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
             {classes === 'earner' && period !== "none" && (
               <Fragment>
                 {(period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 7) && (
-                  <option value="easy">Easy - Reach the target 1 day before time is up!</option>
+                  <option value="easy">Easy - Reach the target 1 day before the time is up!</option>
                 )}
                 {(period !== "week" && period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 30) && (
-                  <option value="medium">Medium - Reach the target 1 week before time is up!</option>
+                  <option value="medium">Medium - Reach the target 1 week before the time is up!</option>
                 )}
                 {(period !== "week" && period !== "month" && period !== "set-date" || getDateDiff(dayjs(), goal.dueDate) > 60) && (
-                  <option value="hard">Hard - Reach your target 1 month before time is up!</option>
+                  <option value="hard">Hard - Reach your target 1 month before the time is up!</option>
                 )}
               </Fragment>
             )}

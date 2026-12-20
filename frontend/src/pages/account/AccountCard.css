@@ -9,10 +9,12 @@
 
 .acc-desciption {
   position: absolute;
+  left: 0;
   bottom: 0;
-  align-self: center;
   padding: 12px;
   width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   color: var(--text-primary);
   background-color: var(--des-bg);
   opacity: 0;

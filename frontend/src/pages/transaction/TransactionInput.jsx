@@ -91,6 +91,7 @@ export function TransactionInput({ addTransaction }) {
             thousandSeparator=","
             decimalScale={2}
             allowNegative={false}
+            isAllowed={(v) => v.value.length <= 13}
             autoComplete="off"
             placeholder="Amount"
             value={transaction.amount}
@@ -106,6 +107,7 @@ export function TransactionInput({ addTransaction }) {
             id="note"
             type="text"
             placeholder="Note"
+            maxlength="24"
             value={transaction.note}
             onChange={(e) => {
               setTransaction((cur) => ({

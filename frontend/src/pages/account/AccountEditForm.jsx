@@ -100,6 +100,7 @@ export function AccountEditForm({ editRef, listAccountForm, selectedAcc, updateA
                   autoComplete="off"
                   autoFocus
                   value={account.name}
+                  maxlength="24"
                   onChange={handleNameChange}
                 />
               </div>
@@ -128,6 +129,7 @@ export function AccountEditForm({ editRef, listAccountForm, selectedAcc, updateA
                   decimalScale={2}
                   allowNegative={false}
                   placeholder={`${account.currency}0.00`}
+                  isAllowed={(v) => v.value.length <= 13}
                   value={account.balance}
                   onValueChange={(e) => {
                     setAccount(cur => ({...cur, balance: e.floatValue ?? 0}))
@@ -154,6 +156,7 @@ export function AccountEditForm({ editRef, listAccountForm, selectedAcc, updateA
             <input 
               type="text"
               value={account.description}
+              maxlength="110"
               onChange={(e) => {
                 setAccount(cur => ({...cur, description: e.target.value}))
               }}

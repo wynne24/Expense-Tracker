@@ -77,7 +77,7 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
                       className='edit-input'
                       value={draftName}
                       onChange={(e) => setDraftName(e.target.value)}
-                      maxLength={40}
+                      maxlength="20"
                       required
                       autoFocus
                     />
@@ -112,7 +112,7 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
 
               <div>
                 <p className='title'>Total Net Worth</p>
-                <p className='amount'>{networth > 0 || "-"}{acc?.currency}{money(Math.abs(networth))}</p>
+                <p className='amount'>{networth >= 0 || "-"}{acc?.currency}{money(Math.abs(networth))}</p>
               </div>
 
               <div className='profile-chall'>

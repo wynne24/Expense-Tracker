@@ -41,7 +41,7 @@ function App() {
     save("goals", goals);
     save("curGoalId", curGoalId);
     save("profile", profile);
-    console.log(goalsForUI, goals, curGoalId)
+    console.log(accounts)
   }, [theme, accounts, transactions, curAccountIndex, goals, curGoalId, profile]);
 
   // Theme

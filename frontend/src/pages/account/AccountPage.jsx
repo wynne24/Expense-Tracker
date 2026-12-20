@@ -58,7 +58,7 @@ export function AccountPage({
           deleteAcc={deleteAcc}
         />
 
-        <AccountForm dialogRef={dialogRef} addAccount={addAccount} />
+        <AccountForm dialogRef={dialogRef} addAccount={addAccount} accounts={accounts} />
 
         <AccountCard
           accounts={accounts}

@@ -128,6 +128,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
                 allowNegative={false}
                 autoComplete="off"
                 placeholder={`${acc?.currency || ""}0.00`}
+                isAllowed={(v) => v.value.length <= 13}
                 value={transaction.amount}
                 onValueChange={(e) => {
                   setTransaction((cur) => ({
@@ -147,6 +148,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
             <input
               id="note"
               type="text"
+              maxlength="24"
               placeholder="Note something?"
               value={transaction.note}
               onChange={(e) => {

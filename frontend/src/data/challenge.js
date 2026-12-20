@@ -6,9 +6,9 @@ const saverChall = [
 ];
 
 const earnerChall = [
-  {id: 'easy', text: 'Reach your target 1 day before time is up!'},
-  {id: 'medium', text: 'Reach your target 1 week before time is up!'},
-  {id: 'hard', text: 'Reach your target 1 month before time is up!'}
+  {id: 'easy', text: 'Reach your target 1 day before the time is up!'},
+  {id: 'medium', text: 'Reach your target 1 week before the time is up!'},
+  {id: 'hard', text: 'Reach your target 1 month before the time is up!'}
 ];
 
 const plannerChall = [
