@@ -77,7 +77,7 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
                       className='edit-input'
                       value={draftName}
                       onChange={(e) => setDraftName(e.target.value)}
-                      maxlength="20"
+                      maxLength="20"
                       required
                       autoFocus
                     />

@@ -26,6 +26,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
   const [isValidDate, setIsValidDate] = useState(true);
 
   const inputRef = useRef(null);
+  const input2Ref = useRef(null);
   const nameInputRef = useRef(null);
   const formRef = useRef(null);
   const dateRef = useRef(null);
@@ -125,8 +126,12 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
       inputRef.current.focus();
       return;
     }
-    if (classes === 'planner' && !goal.saveTarget && !goal.earnTarget) {
+    if (classes === 'planner' && !goal.saveTarget) {
       inputRef.current.focus();
+      return;
+    }
+    if (classes === 'planner'  && !goal.earnTarget) {
+      input2Ref.current.focus();
       return;
     }
     
@@ -215,7 +220,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 type="text"
                 placeholder="Name"
                 autoComplete="off"
-                maxlength="24"
+                maxLength="24"
                 autoFocus
                 onChange={handleNameChange}
               />
@@ -264,7 +269,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                 <p>Earn Target</p>
 
                 <NumericFormat
-                  getInputRef={inputRef}
+                  getInputRef={input2Ref}
                   thousandSeparator=","
                   decimalScale={2}
                   allowNegative={false}

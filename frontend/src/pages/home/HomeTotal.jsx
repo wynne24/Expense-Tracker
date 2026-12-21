@@ -34,12 +34,13 @@ export function HomeTotal({
         <div className="card-info home-card-info">
           <div className="total-box">
             <p className="home-total">
+              {totalNetworth >= 0 || "-"}
               <span className="acc-currency">{acc.currency}</span>
-              {money(totalNetworth)}
+              {money(Math.abs(totalNetworth))}
             </p>
             <p className={growthPercent < 0 ? "note red" : "note green"}>
               {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}
-              {Math.abs(growthPercent).toFixed(2)}%
+              {money(Math.abs(growthPercent).toFixed(2))}%
             </p>
           </div>
           <p className="note">
@@ -58,11 +59,12 @@ export function HomeTotal({
         </div>
         <div className="card-info home-card-info">
           <p className="home-total">
+            {totalIncome >= 0 || "-"}
             <span className="acc-currency">{acc.currency}</span>
-            {money(totalIncome)}
+            {money(Math.abs(totalIncome))}
           </p>
           <p className="note green">
-            {getPercent(totalIncome, totalIncome + totalOutcome).toFixed(2)}%
+            {money(getPercent(totalIncome, totalIncome + totalOutcome).toFixed(2))}%
           </p>
         </div>
       </div>
@@ -76,11 +78,12 @@ export function HomeTotal({
         </div>
         <div className="card-info home-card-info">
           <p className="home-total">
+            {totalOutcome >= 0 || "-"}
             <span className="acc-currency">{acc.currency}</span>
-            {money(totalOutcome)}
+            {money(Math.abs(totalOutcome))}
           </p>
           <p className="note red">
-            {getPercent(totalOutcome, totalIncome + totalOutcome).toFixed(2)}%
+            {money(getPercent(totalOutcome, totalIncome + totalOutcome).toFixed(2))}%
           </p>
         </div>
       </div>

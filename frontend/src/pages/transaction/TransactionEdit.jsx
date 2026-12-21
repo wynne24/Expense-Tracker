@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { expenseCategories, incomeCategories } from "../../data/category.js";
 import { NumericFormat } from "react-number-format";
 import { X, BanknoteArrowDown, BanknoteArrowUp } from "lucide-react";
+import { ConfirmForm } from "../../components/ConfirmForm.jsx";
 import "./TransactionPage.css"
 
 export function TransactionEdit({
@@ -15,6 +16,7 @@ export function TransactionEdit({
   const [transaction, setTransaction] = useState(null);
 
   const inputRef = useRef(null);
+  const cfRef = useRef(null);
 
   useEffect(() => {
     if (!selectedTran) {
@@ -40,7 +42,7 @@ export function TransactionEdit({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    
     if (!transaction.amount) {
       inputRef.current.focus();
       return;
@@ -51,15 +53,25 @@ export function TransactionEdit({
   };
 
   const handleDelete = () => {
+    cfRef.current?.showModal();
+  };
+  
+  const cancelDelete = () => {
+    cfRef.current?.close();
+  };
+
+  const confirmDelete = () => {
     if (!transaction) return;
 
     deleteTran(transaction.id);
+    cancelDelete();
     closeForm();
   };
 
   const isExpense = transaction?.type === "expense";
 
   return (
+    <>
     <dialog ref={dialogRef} onClose={onClose}>
       {transaction && (
         <form method="dialog" onSubmit={handleSubmit}>
@@ -152,7 +164,7 @@ export function TransactionEdit({
               <p>Note</p>
               <input
                 type="text"
-                maxlength="24"
+                maxLength="24"
                 placeholder="Note something?"
                 value={transaction.note ?? ""}
                 onChange={(e) => {
@@ -182,5 +194,13 @@ export function TransactionEdit({
         </form>
       )}
     </dialog>
+
+    <ConfirmForm 
+      cfRef={cfRef} 
+      yes={confirmDelete}
+      no={cancelDelete}
+      text={`Delete this transaction?`}
+    />
+    </>
   );
 }

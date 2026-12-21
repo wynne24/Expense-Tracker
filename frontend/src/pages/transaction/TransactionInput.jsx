@@ -107,7 +107,7 @@ export function TransactionInput({ addTransaction }) {
             id="note"
             type="text"
             placeholder="Note"
-            maxlength="24"
+            maxLength="24"
             value={transaction.note}
             onChange={(e) => {
               setTransaction((cur) => ({

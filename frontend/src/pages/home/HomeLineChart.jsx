@@ -22,7 +22,7 @@ export function HomeLineChart({ theme, acc, transactions, totalInitialBalance, t
             className='num'
             style={{ color: growthPercent >= 0 ? "var(--up)" : "var(--down)"}}
           >
-            {growthPercent > 0 ? "+" : growth === 0 ? "" : "-"}{Math.abs(growthPercent).toFixed(2)}%
+            {growthPercent > 0 ? "+" : growth === 0 ? "" : "-"}{money(Math.abs(growthPercent).toFixed(2))}%
           </p>
         </div>
       </div>

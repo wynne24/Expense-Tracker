@@ -36,7 +36,11 @@ export function HomeDetail({ acc, accTotals, totalNetworth, transactions, goals 
                 <p className="acc-name">{acc.name}</p>
               </div>
               <div className="info">
-                <p><span className="acc-currency">{acc.currency}</span>{money(acc.curBalance)}</p> 
+                <p>
+                  {acc.curBalance >= 0 || "-"}
+                  <span className="acc-currency">{acc.currency}</span>
+                  {money(Math.abs(acc.curBalance))}
+                </p> 
                 <p style={{color: "var(--text-disabled)", fontWeight: "500"}}>|</p>
                 <p className="percent">{getPercent(acc.curBalance, totalNetworth).toFixed(2)}%</p>
               </div>

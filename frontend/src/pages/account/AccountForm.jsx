@@ -116,7 +116,7 @@ export function AccountForm({ dialogRef, addAccount, accounts }) {
                   placeholder="Name" 
                   autoComplete="off"
                   autoFocus
-                  maxlength="24"
+                  maxLength="24"
                   onChange={handleNameChange}
                 />
               </div>
@@ -171,7 +171,7 @@ export function AccountForm({ dialogRef, addAccount, accounts }) {
             <p>Description</p>
             <input 
               type="text"
-              maxlength="110"
+              maxLength="110"
               onChange={(e) => {
                 setAccount(cur => ({...cur, description: e.target.value}))
               }}

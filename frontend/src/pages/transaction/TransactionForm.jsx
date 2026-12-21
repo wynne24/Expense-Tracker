@@ -148,7 +148,7 @@ export function TransactionForm({ dialogRef, addTransaction, acc }) {
             <input
               id="note"
               type="text"
-              maxlength="24"
+              maxLength="24"
               placeholder="Note something?"
               value={transaction.note}
               onChange={(e) => {

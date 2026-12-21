@@ -100,7 +100,7 @@ export function AccountEditForm({ editRef, listAccountForm, selectedAcc, updateA
                   autoComplete="off"
                   autoFocus
                   value={account.name}
-                  maxlength="24"
+                  maxLength="24"
                   onChange={handleNameChange}
                 />
               </div>
@@ -156,7 +156,7 @@ export function AccountEditForm({ editRef, listAccountForm, selectedAcc, updateA
             <input 
               type="text"
               value={account.description}
-              maxlength="110"
+              maxLength="110"
               onChange={(e) => {
                 setAccount(cur => ({...cur, description: e.target.value}))
               }}
