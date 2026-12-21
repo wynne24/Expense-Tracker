@@ -2,9 +2,27 @@ import dayjs from "dayjs";
 import { getGoalProgress } from "./get";
 import { getChallRule } from '../data/challenge.js'
 
+function getTargetReachedAt(items, target) {
+  if (target <= 0) return null;
+
+  let total = 0;
+
+  for (const transaction of [...items].sort(
+    (a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf()
+  )) {
+    total += transaction.amount;
+
+    if (total >= target) return transaction.date;
+  }
+
+  return null;
+};
+
 export function calculateGoal(goal, transactions) {
   let saved = 0;
   let earned = 0;
+
+  const savingTransactions = [];
   const earningTransactions = [];
 
   for (const transaction of transactions) {
@@ -29,6 +47,11 @@ export function calculateGoal(goal, transactions) {
       transaction.type === "expense"
     ) {
       saved += amount;
+
+      savingTransactions.push({
+        date: transaction.date,
+        amount,
+      })
     }
 
     if (
@@ -54,7 +77,15 @@ export function calculateGoal(goal, transactions) {
 
   if (goal.class === "saver") {
     status = progress < 100 ? (isPastDue ? "complete" : "active") : "fail";
-  } 
+  }
+
+  if (goal.class === "planner") {
+    const saveTarget = Number(goal.saveTarget);
+
+    if (saveTarget > 0 && saved >= saveTarget) {
+      status = "fail";
+    }
+  }
 
   // Challenges
   const rule = getChallRule(goal.class, goal.challenge);
@@ -105,5 +136,18 @@ export function calculateGoal(goal, transactions) {
     }
   }
 
-  return { ...goalWithTotals, progress, status, challengeCompleted };
+  // Get goal ended date
+  const saveTargetReachedAt = getTargetReachedAt(savingTransactions, Number(goal.saveTarget));
+  const earnTargetReachedAt = getTargetReachedAt(earningTransactions, Number(goal.earnTarget));
+
+  let endedAt = null;
+
+  if (status === "complete") {
+    endedAt = goal.class === "saver" ? goal.dueDate : earnTargetReachedAt ?? goal.dueDate;
+  }
+  if (status === "fail") {
+    endedAt = ["saver", "planner"].includes(goal.class) && saveTargetReachedAt ? saveTargetReachedAt : goal.dueDate;
+  }
+
+  return { ...goalWithTotals, progress, status, challengeCompleted, endedAt };
 }

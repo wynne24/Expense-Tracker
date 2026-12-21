@@ -5,19 +5,18 @@ import { GoalCard } from "../goal/GoalCard";
 import { NavLink } from "react-router";
 
 export function DashboardMid({ displayTrans, theme, goal, dbTimeframe, acc }) {
+  const showGoal = goal?.status === "active" && (goal.affectedBy === acc.id || goal.affectedBy === 'all');
 
   return (
     <div className="db-chart-container">
       <TransactionChart transactions={displayTrans} theme={theme} acc={acc} />
 
       <div className="db-chart-box">
-        {goal ? goal?.affectedBy === acc.id || goal?.affectedBy === 'all' ? (
+        {showGoal && (
           <NavLink to="/goals" style={{ textDecoration: "none" }}>
             <GoalCard goal={goal} style={{ margin: "0" }} />
           </NavLink>
-          ) : <div className="no-account">Nothing going on yet...🥲</div>
-          : null
-        }
+        )}
 
         <div className="db-line-chart">
           <div className="db-chart-header">

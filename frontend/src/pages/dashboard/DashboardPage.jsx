@@ -17,7 +17,7 @@ export function DashboardPage({
   curGoalId,
   theme,
 }) {
-  const [dbTimeframe, setDbTimeframe] = useState(load("dbTimeframe") || "day");
+  const [dbTimeframe, setDbTimeframe] = useState(load("dbTimeframe") || "all");
 
   const acc = accTotals[curAccountIndex] || "";
   const accTrans = [...transactions].filter((trans) => trans.accountId === acc.id);

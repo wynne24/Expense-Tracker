@@ -125,7 +125,7 @@ export function LineChart({ theme, displayTrans, dbTimeframe, acc }) {
       datasets: {
         line: {
           fill: true,
-          pointRadius: 3,
+          pointRadius: 0,
           tension: 0,
         },
       },

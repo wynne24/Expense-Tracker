@@ -29,7 +29,7 @@ export function TransactionPage({
   }, [timeframe]);
 
   const acc = accounts[curAccountIndex];
-  const goal = goals.find(g => g.affectedBy === acc.id || g.affectedBy === "all" && g.id === curGoalId);
+  const goal = goals.find(g => g.affectedBy === acc.id && g.id === curGoalId || g.affectedBy === "all" && g.id === curGoalId);
 
   const displayTransactions = filterByTimeframe(timeframe, transactions);
 

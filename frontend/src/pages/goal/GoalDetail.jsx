@@ -84,25 +84,27 @@ export function GoalDetail({ goals, curGoalId, setCurGoalId, accounts }) {
             </div>
           </div>
 
-          {goalHistory.map((his) => {
-            return (
-              <div
-                key={his.id}
-                className={his.status === 'fail' ? "goal-history-card fail" : "goal-history-card"}>
-                <div className='icon'>
-                  {getIcon(his.class, classIcons)}
-                </div>
-
-                <div className='details'>
-                  <div className='top'>
-                    <span className="status">{his.status === 'fail' ? 'Failed!' : 'Completed!'}</span>
-                    <span className="date">{dayjs(his.date).format('MMM DD, YY')}</span>
+          <div className='goal-history-list'>
+            {goalHistory.map((his) => {
+              return (
+                <div
+                  key={his.id}
+                  className={his.status === 'fail' ? "goal-history-card fail" : "goal-history-card"}>
+                  <div className='icon'>
+                    {getIcon(his.class, classIcons)}
                   </div>
-                  <p>{his.name}</p>
+
+                  <div className='details'>
+                    <div className='top'>
+                      <span className="status">{his.status === 'fail' ? 'Failed!' : 'Completed!'}</span>
+                      <span className="date">{dayjs(his.endedAt).format('MMM DD, YY')}</span>
+                    </div>
+                    <p>{his.name}</p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 

@@ -18,6 +18,9 @@
   width: 350px;
   height: 100%;
 }
+.acc-networth-data {
+  overflow-y: auto;
+}
 .networth-header {
   display: flex;
   align-items: center;

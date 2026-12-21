@@ -162,7 +162,6 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   type="radio"
                   name="class-pick"
                   checked={classes === 'saver'}
-                  defaultChecked
                   onChange={handleClassChange}
                 />
               </label>

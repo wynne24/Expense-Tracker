@@ -13,7 +13,9 @@ import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
 import { getAccTotals } from "./utils/get";
 import { calculateGoal } from "./utils/goalProgress"
-import { fakeAccounts, fakeTransactions, fakeGoals } from "./data/FakeData";
+import { demoAccounts } from "./data/DemoAccount";
+import { demoTransactions } from "./data/DemoTrasaction";
+import { demoGoals } from "./data/DemoGoal";
 import dayjs from "dayjs";
 import "./assets/root.css";
 
@@ -59,15 +61,9 @@ function App() {
   };
 
   const loadDemoData = () => {
-    const demoGoals = structuredClone(fakeGoals);
-    setAccounts(structuredClone(fakeAccounts));
-    setTransactions(
-      structuredClone(fakeTransactions).map((transaction) => ({
-        ...transaction,
-        date: date(dayjs()),
-      })),
-    );
-    setGoals(demoGoals);
+    setAccounts(structuredClone(demoAccounts));
+    setTransactions(structuredClone(demoTransactions));
+    setGoals(structuredClone(demoGoals));
     setCurAccountIndex(0);
     setCurGoalId(demoGoals[0]?.id ?? "");
   };
@@ -152,8 +148,7 @@ function App() {
     setCurGoalId(curId => curId === goalId ? "" : curId);
   }
 
-  const goalsForUI = useMemo(() => goals.map(g => calculateGoal(g, transactions)), [goals, transactions]
-  );
+  const goalsForUI = useMemo(() => goals.map(g => calculateGoal(g, transactions)), [goals, transactions]);
 
   return (
     <>
