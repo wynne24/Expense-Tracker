@@ -89,7 +89,7 @@
   background-color: var(--header-lightpink);
 }
 .header {
-  font-size: clamp(14px, 10px + 0.5vw, 16px);
+  font-size: clamp(0.875rem, 10px + 0.5vw, 1rem);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -117,7 +117,7 @@
 
 .card-info .total,
 .goal-info .total {
-  font-size: clamp(14px, 2vw,24px);
+  font-size: clamp(0.875rem, 2vw,24px);
   font-weight: bold;
 }
 
@@ -146,11 +146,11 @@
 
 /* Total Card */
 .small-card .name {
-  font-size: 16px;
+  font-size: 1rem;
   background-color: var(--header-purple);
 }
 .small-card .percent {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 .small-card .green {
@@ -176,7 +176,7 @@
 .list-header .db-date {
   margin-top: 3px;
   color: var(--btn-secondary);
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .list-header .title {
   display: flex;
@@ -189,7 +189,7 @@
   gap: 10px;
 }
 .cate-name {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: bold;
   color: var(--text-secondary);
   margin-bottom: 3px;
@@ -201,14 +201,14 @@
   padding: 0;
 }
 .small-card .category .date {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
 .small-card .note {
   display: flex;
   align-items: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   gap: 5px;
 }
@@ -236,7 +236,7 @@
   min-height: 0;
   min-width: 0;
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: bold;
   gap: 20px;
   /* height: auto; */

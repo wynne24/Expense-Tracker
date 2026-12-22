@@ -33,7 +33,7 @@
   background-color: var(--header-purpink);
 }
 
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .history-container {
     grid-template-columns: 1fr;
   }

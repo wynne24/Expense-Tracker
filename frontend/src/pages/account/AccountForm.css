@@ -20,7 +20,7 @@ dialog[open] {
   color: var(--text-primary);
   background-color: var(--container-color);
   border: none;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: inset var(--container-shadow);
 
   position: fixed;
@@ -45,7 +45,7 @@ dialog form {
   
   p {
     color: var(--text-disabled);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   button  {
     display: flex;
@@ -139,7 +139,7 @@ dialog .start-amount-input {
   p {
     color: var(--text-disabled);
     margin-top: 2px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
@@ -181,7 +181,7 @@ dialog select:focus {
   margin-top: 10px;
   align-self: end;
   border: none;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   padding: 10px 15px;
   box-shadow: var(--container-shadow);
   cursor: pointer;

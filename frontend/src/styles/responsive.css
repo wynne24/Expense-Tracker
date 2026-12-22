@@ -1,0 +1,12 @@
+
+@media (max-width: 50rem) {
+  /* Header */
+  nav .theme-switcher-btn,
+  nav .user-icon {
+    display: none;
+  }
+
+  aside {
+    display: none;
+  }
+}

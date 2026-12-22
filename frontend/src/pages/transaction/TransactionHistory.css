@@ -32,7 +32,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .trans-history-container {
     grid-template-columns: 1fr;
   }

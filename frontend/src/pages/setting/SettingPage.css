@@ -50,7 +50,7 @@
   }
 }
 .container .title {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-secondary);
   gap: 5px;

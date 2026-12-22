@@ -10,7 +10,7 @@
 }
 
 .class-tips {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-disabled);
 }
 
@@ -38,6 +38,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 .texts-container .sub {
   color: var(--text-disabled);
-  font-size: 12px;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
 }

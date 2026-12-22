@@ -10,7 +10,7 @@
 .acc-networth {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   overflow: hidden;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 5px 10px;
   color: var(--btn-text);
@@ -39,7 +39,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 5px 10px;
   border-top: 1px solid var(--list-line);
 }
@@ -60,7 +60,7 @@
   width: 18px;
 }
 .acc-balance-list .info {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .acc-balance-list .info .percent {
   color: var(--percent);
@@ -80,7 +80,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: var(--container-shadow);
   background-color: var(--container-color);
 }
@@ -92,14 +92,14 @@
   padding: 5px;
 }
 .home-info .cate-name {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .home-info .note {
   color: var(--text-secondary);
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 300;
   gap: 5px;
 
@@ -118,7 +118,7 @@
   overflow: hidden;
   min-width: 0;
   width: 160px;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   min-height: 0;
   box-shadow: var(--container-shadow);
 }
@@ -131,7 +131,7 @@
   padding: 5px 10px;
 }
 .records-info span {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -145,6 +145,6 @@
 }
 .records-info p {
   align-self: center;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: bold;
 }

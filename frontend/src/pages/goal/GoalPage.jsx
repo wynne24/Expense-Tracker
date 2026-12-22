@@ -21,7 +21,7 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId, de
     <>
       <title>Goals</title>
 
-      <main>
+      <main className="goal-page">
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />

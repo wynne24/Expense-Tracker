@@ -19,10 +19,10 @@
   padding: 5px 10px;
 }
 .home-total-card .total-header .header {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .home-total-card .home-total {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
 }
 .home-total-card .home-card-info {
@@ -34,7 +34,7 @@
   width: 19px;
 }
 .home-card-info .note {
-  font-size: 11px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 .home-card-info .green {color: var(--up)}

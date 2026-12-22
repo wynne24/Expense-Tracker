@@ -3,7 +3,7 @@
   display: flex;
   gap: 10px;
   background-color: var(--bg-color);
-  border-radius: 12px;
+  border-radius: 0.75rem;
   padding: 10px;
 }
 
@@ -47,7 +47,7 @@
   
 }
 .cur-goal-top .top-sec div {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -64,14 +64,14 @@
 .cur-goal-top .name { font-weight: bold; }
 .cur-goal-top .sub-text { 
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .cur-goal-top a {
   display: flex;
   align-items: center;
   border-radius: 8px;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: bold;
   color: var(--btn-text);
   background: var(--gradient-normal);
@@ -104,7 +104,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .cur-goal-right .target svg {
   color: var(--flag-color);
@@ -192,7 +192,7 @@
   color: var(--text-disabled);
   position: absolute;
   transform: translateX(-50%);
-  font-size: 12px;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -201,7 +201,7 @@
 }
 .end-point p {
   font-weight: bold;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .end-point svg {
   filter: drop-shadow(0 0 8px var(--sword-glow));

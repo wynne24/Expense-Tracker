@@ -4,6 +4,7 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
   flex: 1;
   height: 55px;
   min-width: 0;
@@ -11,7 +12,7 @@ nav {
   overflow: hidden;
 
   background-color: var(--container-color);
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: var(--container-shadow);
 
   svg {
@@ -28,9 +29,8 @@ nav .left-sec, nav .right-sec {
 /* -------------- Left Section */
 nav .left-sec {
   gap: 5px;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text-primary);
-  transition: color 0.3s ease;
 }
 nav .acc-title {
   display: flex;
@@ -69,7 +69,7 @@ nav .right-sec {
 }
 
 nav .right-sec .acc-balance {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: bold;
   border: none;
   border-radius: 8px;
@@ -81,7 +81,7 @@ nav .right-sec .acc-balance {
 
 nav .acc-type {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* Theme Switcher */
@@ -107,7 +107,7 @@ nav .acc-type {
 /* User Profile Icon */
 .user-icon {
   height: 40px;
-  width: 40px;
+  min-width: 40px;
   cursor: pointer;
   transition: opacity 0.15s;
   overflow: hidden;
@@ -120,13 +120,9 @@ nav .acc-type {
   opacity: 60%;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 780px) {
   nav .acc-type,
   nav .acc-title svg {
-    display: none;
-  }
-
-  nav .right-sec {
     display: none;
   }
 }

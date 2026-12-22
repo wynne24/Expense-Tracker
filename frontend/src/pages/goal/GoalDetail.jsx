@@ -51,7 +51,7 @@ export function GoalDetail({ goals, curGoalId, setCurGoalId, accounts }) {
         </div>
       </div>
 
-      <div className="list-container">
+      <div className="list-container goal-his-container">
         <div className="goal-history">
           <div className="goal-history-header list-header">
             <select className="filter" onChange={e => handleGoalHistory(e.target.value)}>

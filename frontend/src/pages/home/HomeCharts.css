@@ -5,7 +5,7 @@
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: bold;
   overflow: hidden;
 
@@ -20,7 +20,7 @@
   gap: 5px;
 }
 .home-chart-header .num {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 300;
 }
 
@@ -52,10 +52,10 @@
 .home-compare-chart {
   grid-area: homeCompare;
   min-width: 0;
-}
-.home-compare-container {
   overflow: hidden;
   overflow-x: auto;
+}
+.home-compare-container {
   height: 100%;
   min-width: 500px;
 }

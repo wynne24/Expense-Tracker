@@ -11,6 +11,7 @@
 }
 .goal-list-container {
   gap: 10px;
+  min-height: 200px;
 }
 
 .active-goal {
@@ -22,11 +23,14 @@
   overflow: hidden;
 }
 .active-goal-header {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: bold;
   color: var(--btn-text);
   padding-left: 10px;
   border-radius: 8px;
+}
+.goal-his-container {
+  min-height: 200px;
 }
 .goal-history {
   display: flex;
@@ -111,12 +115,12 @@
   }
 
   span {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
 .goal-history-card .details .date {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .goal-history-card .icon {
@@ -131,7 +135,7 @@
 }
 
 
-@media (max-width: 700px) {
+@container (max-width: 768px) {
   .goal-details-container {
     grid-template-columns: 1fr;
   }

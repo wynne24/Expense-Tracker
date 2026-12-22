@@ -5,7 +5,7 @@
 
 .overview .home-container {
   background-color: var(--bg-color);
-  border-radius: 12px;
+  border-radius: 0.75rem;
   padding: 10px;
   min-width: 0;
   min-height: 0;

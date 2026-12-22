@@ -37,6 +37,7 @@ export function Header({
   return (
     <nav>
       <section className="left-sec">
+        
         <button className="chevron-left" onClick={prevAcc}>
           <ChevronLeft />
         </button>

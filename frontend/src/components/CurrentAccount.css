@@ -34,13 +34,13 @@
   .account-name {
     margin-left: 5px;
     color: var(--text-primary);
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
     transition: color 0.3s ease;
   }
   .text-main {
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-right: 3px;
     font-weight: normal;
     transition: color 0.3s ease;
@@ -48,7 +48,7 @@
   p {
     color: var(--text-secondary);
     font-weight: bold;
-    font-size: 14px;
+    font-size: 0.875rem;
     transition: color 0.3s ease;
   }
   span {
@@ -56,7 +56,7 @@
     background: var(--gradient-normal);
     border-radius: 16px;
     padding: 8px 10px;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
     box-shadow: inset var(--btn-inset);
     margin-bottom: 8px;
@@ -72,8 +72,8 @@
 /* Card body */
 .account-balance {
   font-weight: bold;
-  font-size: 40px;
-  padding: 10px 0;
+  font-size: 2.5rem;
+  padding: 0.625rem 0;
 }
 
 .account-total {
@@ -87,12 +87,12 @@
   align-items: start;
   .text-main {
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: normal;
     transition: color 0.3s ease;
   }
   p {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
     transition: color 0.3s ease;
   }
@@ -118,7 +118,7 @@
   transition: all 0.3s ease;
 
   p {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
     transform: rotate(10deg);
     margin-bottom: 14px;
@@ -133,7 +133,7 @@
 }
 
 /* Responsive design for smaller screens */
-@meida (max-width: 768px) {
+@container (max-width: 768px) {
   .current-account {
     max-width: calc(100% - 20px);
   }

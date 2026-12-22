@@ -18,6 +18,7 @@ import { demoTransactions } from "./data/DemoTrasaction";
 import { demoGoals } from "./data/DemoGoal";
 import dayjs from "dayjs";
 import "./assets/root.css";
+import "./styles/responsive.css"
 
 function App() {
   const [theme, setTheme] = useState(load("theme") || "light");

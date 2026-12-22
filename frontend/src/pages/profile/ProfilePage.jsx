@@ -207,7 +207,7 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
         </div>
       </div>
       
-      <p style={{fontSize: '12px', color: 'var(--text-disabled'}}>
+      <p style={{fontSize: '0.75rem', color: 'var(--text-disabled'}}>
         💡Piggy's tips! try to use bank account for transactions to prevent 
         physical money loss also it's easy to track your transactions.🤯
       </p>
