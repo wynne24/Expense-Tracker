@@ -1,19 +1,23 @@
-# React + Vite
+# LILPIGGY Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This multi page web application uses for financial tracking as the users money transactions note to help them be able to manage their money and visualize their spending behavior, Tracking money requires discipline so LILPIGGY make it easy for the users by having least input form to make things happen.
 
-Currently, two official plugins are available:
+Currently, there 5 main pages available and additional 2 for future updates:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Main
+- Overview : Shows all of the accounts net worth and growth.
+- Accounts / Wallet : Creating Edit and Delete an account to seperate specific transactions.
+- Transactions : Add Edit and Delete a transaction from that specific account.
+- Goals / Budget Planning : Create and Delete Goal which includes 3 classes such as "Saver", "Earner" and "Planner" this part challenge the user to complete their goal that have been set.
 
-## React Compiler
+### Additional
+- Profile : User profile for further features.
+- Settings : General settings.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tech Stack
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+This project uses React + Vite on JavaScript, this project store data in the user's browser localStorage for easy developement in the frontend part, to run this project on your local devices use command `npm install` to install all of the project packages then run `npm run dev` at the root folder named "frontend", then use the url provided from the terminal.
 
-## Expanding the ESLint configuration
+## Project future plan
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This project is mostly use to learn how to build a full production web application and for my own daily uses money management, in the future I planned to learn full stack web application by improving this project with a backend including databases with features that works with backend that makes the user be able to interact with other users with fully online data with authentication, friends, notifications and more. the Tech Stack will be NodeJS + Express, Prisma and PostgreSQL for databases.
