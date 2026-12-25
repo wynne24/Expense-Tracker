@@ -12,7 +12,8 @@ Currently, there 5 main pages available and additional 2 for future updates:
 
 ### Additional
 - Profile : User profile for further features.
-- Settings : General settings.
+- Settings : General settings with dark / light theme and data management.
+
 
 ## Tech Stack
 
