@@ -8,7 +8,7 @@ ul {list-style: none;}
   min-width: 0;
   min-height: 0;
 
-  max-height: 470px;
+  height: auto;
 
   overflow: hidden;
 }
@@ -27,6 +27,7 @@ ul {list-style: none;}
 .list-header .name {
   gap: 5px;
   font-weight: 600;
+  font-size: clamp(0.75rem, 3.8vw, 1rem);
 }
 .list-header .sub-text {
   color: var(--btn-secondary);
@@ -45,6 +46,7 @@ ul {list-style: none;}
 }
 .list-header .income-expense {
   justify-content: space-between;
+  flex-shrink: 0;
 
   .total-income {
     color: var(--up);
@@ -113,16 +115,4 @@ ul {list-style: none;}
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-}
-
-@container (max-width: 768px) {
-  .list .trans-note {
-    display: none;
-  }
-}
-
-@container (max-width: 870px) {
-  .list-header .name {
-    display: none;
-  }
 }

@@ -13,7 +13,7 @@ import {
 import { Line } from "react-chartjs-2";
 import 'chartjs-adapter-date-fns';
 import { useMemo } from 'react'
-import "../../assets/root.css";
+import "../../styles/root.css";
 import { money } from '../../utils/format'
 import dayjs from 'dayjs'
 

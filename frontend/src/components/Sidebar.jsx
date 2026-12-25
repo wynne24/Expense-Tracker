@@ -1,17 +1,10 @@
 import './Sidebar.css'
 import { PiggyBank, PanelLeft, House, ArrowLeftRight, ChartPie, Wallet, Goal, CircleUserRound, Settings } from 'lucide-react'
-import { useState } from 'react'
 import { NavLink } from 'react-router'
 
-export function Sidebar() {
-  const [isOpen, setIsOpen] = useState(window.innerWidth > 800);
-
-  const toggleSidebar = () => {
-    setIsOpen((cur) => cur ? false : true);
-  }
-
+export function Sidebar({ toggleSidebar, setToggleSidebar }) {
   return (
-    <aside className={isOpen ? "show" : "hide"}>
+    <aside className={toggleSidebar ? "show" : "hide"}>
       <div className="sidebar-header">
         <NavLink to="/">
           <PiggyBank />
@@ -19,8 +12,8 @@ export function Sidebar() {
           <p>LILPIGGY</p>
         </NavLink>
 
-        <button onClick={toggleSidebar}>
-          {isOpen ? <PanelLeft /> : <PiggyBank className="logo"/>}
+        <button onClick={() => setToggleSidebar(cur => cur ? false : true)}>
+          {toggleSidebar ? <PanelLeft /> : <PiggyBank className="logo"/>}
         </button>
       </div>
 

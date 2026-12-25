@@ -1,5 +1,8 @@
 
 /* BODY */
+.transaction-page {
+  height: calc(100dvh - 105px);
+}
 
 .trans-container {
   display: flex;

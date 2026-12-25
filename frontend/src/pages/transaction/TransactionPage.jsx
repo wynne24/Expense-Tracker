@@ -39,7 +39,7 @@ export function TransactionPage({
     <>
       <title>Transactions</title>
 
-      <main>
+      <main className="transaction-page">
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />

@@ -2,7 +2,7 @@ import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement } 
 import { Bar } from 'react-chartjs-2';
 import { idToName } from '../../utils/format';
 import { getColor } from '../../utils/get';
-import '../../assets/root.css'
+import '../../styles/root.css'
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement);
 

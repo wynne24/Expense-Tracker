@@ -6,7 +6,7 @@ import { sum } from '../../utils/get';
 import { AvatarSelector } from './AvatarSelector.jsx';
 import './ProfilePage.css'
 
-export function ProfilePage({ acc, accTotals, transactions, goals, profile, setProfile }) {
+export function ProfilePage({ acc, accTotals, transactions, goals, profile, setProfile, toggleSidebar, setToggleSidebar }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftName, setDraftName] = useState(profile.name);
 
@@ -62,13 +62,13 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
       
       <div className="list-container">
         <div className="container profile-container">
+          <div className='pic-frame'>
+            <img src={selectedAvatar.src} />
+            <button className='edit-pic' onClick={avatarSelectorForm}>
+              <SquarePen />
+            </button>
+          </div>
           <div className='flex-box display-profile'>
-            <div className='pic-frame'>
-              <img src={selectedAvatar.src} />
-              <button className='edit-pic' onClick={avatarSelectorForm}>
-                <SquarePen />
-              </button>
-            </div>
             <div className='flex-box-col user-info'>
               <div>
                 {isEditing ? (
@@ -103,32 +103,33 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
                   )
                 }
 
-
                 <div className='flex-box sub-name'>
                   <Star />
-                  <p className='sub-name'>{`"${profile.name}"`} {networth > 0 ? "the Money Catcher!💸" : "the Homeless🥲"}</p>
+                  <p className='sub-name'>{networth > 0 ? "the Money Catcher!💸" : "the Homeless🥲"}</p>
                 </div>
               </div>
-
-              <div>
-                <p className='title'>Total Net Worth</p>
-                <p className='amount'>{networth >= 0 || "-"}{acc?.currency}{money(Math.abs(networth))}</p>
-              </div>
-
-              <div className='profile-chall'>
-                <div className='flex-box title'>
-                  <Swords />
-                  <p>Archived Challenge</p>
-                </div>
-                <span className='flex-box challs'>
-                  <p className='chall' style={{backgroundColor: '#f75555'}}>Hard | {hard.length}</p>
-                  <p className='chall' style={{backgroundColor: '#df9a46'}}>Medium | {medium.length}</p>
-                  <p className='chall' style={{backgroundColor: '#72c060'}}>Easy | {easy.length}</p>
-                </span>
-              </div>
+              
             </div>
           </div>
+
+          <div className='info-total-networth'>
+            <p className='title'>Total Net Worth</p>
+            <p className='amount'>{networth >= 0 || "-"}{acc?.currency}{money(Math.abs(networth))}</p>
+          </div>
+
+          <div className='profile-chall'>
+            <div className='flex-box title'>
+              <Swords />
+              <p>Archived Challenge</p>
+            </div>
+            <span className='flex-box challs'>
+              <p className='chall' style={{backgroundColor: '#f75555'}}>Hard | {hard.length}</p>
+              <p className='chall' style={{backgroundColor: '#df9a46'}}>Medium | {medium.length}</p>
+              <p className='chall' style={{backgroundColor: '#72c060'}}>Easy | {easy.length}</p>
+            </span>
+          </div>
         </div>
+
       </div>
       
       <div className='list-container'>
@@ -207,10 +208,10 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
         </div>
       </div>
       
-      <p style={{fontSize: '0.75rem', color: 'var(--text-disabled'}}>
+      {/* <p style={{fontSize: '0.75rem', color: 'var(--text-disabled'}}>
         💡Piggy's tips! try to use bank account for transactions to prevent 
         physical money loss also it's easy to track your transactions.🤯
-      </p>
+      </p> */}
         
     </main>
     </>

@@ -1,6 +1,7 @@
 
 .account-page {
   container: accountPage / inline-size;
+  height: calc(100dvh - 105px);
 }
 
 .page-header {

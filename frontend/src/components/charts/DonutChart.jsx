@@ -2,7 +2,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
 import { idToName } from '../../utils/format';
 import { getColor } from '../../utils/get';
-import '../../assets/root.css'
+import '../../styles/root.css'
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 

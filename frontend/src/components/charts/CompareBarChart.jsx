@@ -1,6 +1,6 @@
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
-import '../../assets/root.css'
+import '../../styles/root.css'
 
 ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement);
 

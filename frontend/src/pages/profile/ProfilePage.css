@@ -1,7 +1,12 @@
 
 .profile-page .container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas: 
+    "pic info"
+    "pic net"
+    "pic chall";
   gap: 10px;
   overflow-x: auto;
   border-radius: 6px;
@@ -9,12 +14,20 @@
   padding: 10px;
 }
 
+
+.profile-chall {
+  grid-area: chall
+}
 .display-profile {
+  grid-area: info;
   gap: 10px;
 }
-
 .user-info {
-  padding: 10px;
+  padding: 10px 10px 0 10px;
+}
+.info-total-networth,
+.profile-chall {
+  padding: 0 10px 10px 10px;
 }
 .user-info .name {
   align-items: center;
@@ -37,7 +50,10 @@
   height: 18px;
   width: 18px;
 }
-.user-info .title {
+.info-total-networth {
+  grid-area: net;
+}
+.info-total-networth .title {
   font-weight: 500;
   color: var(--text-secondary);
   gap: 5px;
@@ -48,7 +64,7 @@
     color: var(--text-secondary);
   }
 }
-.user-info .amount {
+.info-total-networth .amount {
   font-size: 2.5rem;
   font-weight: 600;
 }
@@ -120,6 +136,7 @@
 }
 
 .pic-frame {
+  grid-area: pic;
   position: relative;
   min-width: 200px;
   min-height: 200px;

@@ -17,10 +17,11 @@ import { demoAccounts } from "./data/DemoAccount";
 import { demoTransactions } from "./data/DemoTrasaction";
 import { demoGoals } from "./data/DemoGoal";
 import dayjs from "dayjs";
-import "./assets/root.css";
+import "./styles/root.css";
 import "./styles/responsive.css"
 
 function App() {
+  const [toggleSidebar, setToggleSidebar] = useState(window.innerWidth > 768);
   const [theme, setTheme] = useState(load("theme") || "light");
   const [accounts, setAccounts] = useState(load("accounts") || []);
   const [transactions, setTransactions] = useState(load("transactions") || []);
@@ -44,7 +45,6 @@ function App() {
     save("goals", goals);
     save("curGoalId", curGoalId);
     save("profile", profile);
-    console.log(accounts)
   }, [theme, accounts, transactions, curAccountIndex, goals, curGoalId, profile]);
 
   // Theme
@@ -153,7 +153,16 @@ function App() {
 
   return (
     <>
-      <Sidebar />
+      {toggleSidebar && window.innerWidth <= 480 && (
+        <button 
+          className='black-screen' 
+          onClick={() => setToggleSidebar(false)}>
+        </button>
+      )}
+      <Sidebar
+        toggleSidebar={toggleSidebar}
+        setToggleSidebar={setToggleSidebar}
+      />
 
       <Header
         theme={theme}
@@ -163,6 +172,7 @@ function App() {
         accTotals={accTotals}
         setCurAccountIndex={setCurAccountIndex}
         profile={profile}
+        setToggleSidebar={setToggleSidebar}
       />
 
       <Routes>

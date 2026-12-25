@@ -1,12 +1,217 @@
 
-@media (max-width: 50rem) {
+#root:has(aside.show) .navbar-header {
+  margin-left: 260px;
+  width: calc(100% - 280px);
+}
+#root:has(aside.hide) .navbar-header {
+  margin-left: 80px;
+  width: calc(100% - 100px);
+}
+
+
+/* Landscape Ipad */
+@media (max-width: 1032px) {
+  .no-account {
+    min-height: 100px;
+  }
+  .home-grid-area {
+    grid-template-areas: 
+      "homeTotal homeTotal homeTotal homeTotal"
+      "homeLine homeLine homeBar homeBar"
+      "homeCompare homeCompare homeCompare homeCompare"
+      "homeDetail homeDetail homeDetail homeDetail";
+  }
+  .home-bar-chart,
+  .home-line-chart,
+  .home-compare-container {
+    min-width: 0;
+    max-height: auto;
+  }
+
+  .history-container {
+    grid-template-columns: 1fr;
+  }
+  .trans-history-container,
+  .goal-details-container {
+    grid-template-columns: 1fr;
+  }
+  .goal-his-container {
+    max-height: 300px;
+  }
+  .db-line-chart {
+    min-height: 200px;
+  }
+}
+
+/* Tablet / iPad */
+@media (max-width: 768px) {
+  .list-container {
+    max-height: 310px;
+  }
+
   /* Header */
   nav .theme-switcher-btn,
-  nav .user-icon {
+  nav .acc-type {
     display: none;
   }
 
-  aside {
+  /* Dashboard Page*/
+  .dashboard {
+    height: auto;
+  }
+  .account-trans-list {
+    max-height: 310px;
+  }
+  .donut-chart {
+    min-height: 400px;
+  }
+  .db-line-chart {
+    min-height: 300px;
+  }
+  .db-chart-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  /* Goals Page*/
+  .goal-page {
+    height: auto;
+  }
+  .cur-goal-container {
+    flex-direction: column;
+  }
+  .cur-goal-right {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .cur-goal-right .due {
+    white-space: nowrap;
+  }
+  .edit-list p {
+    font-size: 0.875rem;
+    max-width: 160px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  /* Transaction Page */
+  .transaction-page {
+    height: auto;
+  }
+  .trans-history-container .trans-chart-list-container {
+    max-height: 100%;
+  }
+
+  /* Account Page */
+  .account-page {
+    height: auto;
+  }
+
+  /* Overview Page */
+  .overview {
+    height: auto;
+  }
+  .home-detail {
+    height: auto;
+  }
+  .home-bar-chart,
+  .home-line-chart,
+  .home-compare-container {
+    min-width: 0;
+    max-height: 400px;
+  }
+  .home-compare-chart {
+    max-width: 100%;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  #root {padding: 0;}
+  main {
+    margin-top: 0;
+    border-radius: 0;
+  }
+  #root:has(aside.hide),
+  #root:has(aside.show) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 
+      "header"
+      "main";
+  }
+  .list-container {
+    max-height: 310px;
+  }
+  dialog[open] {
+    width: 80%;
+  }
+  /* Header */
+  #root:has(aside.show) .navbar-header,
+  #root:has(aside.hide) .navbar-header {
+    margin-left: 0;
+    padding: 0;
+    width: 100%
+  }
+  #root .navbar-header nav {
+    border-radius: 0;
+    padding: 0;
+  }
+  nav .menu-btn {
+    display: flex;
+  }
+  nav .header-btn,
+  nav .user-icon,
+  nav .acc-type {
     display: none;
   }
+
+  /* Sidebar */
+  #root:has(aside.hide) aside.hide {
+    width: 0px;
+    padding: 10px 0;
+    box-shadow: none;
+  }
+  aside {
+    border-radius: 0;
+    top: 0;
+    bottom: 0;
+  } 
+
+  /* Transaction Page */
+  .add-trans {
+    flex-direction: column;
+  }
+
+  /* Profile Page */
+  .profile-page .container {
+    grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 
+    "pic info"
+    "net net"
+    "chall chall";
+  }
+  .pic-frame {
+    min-width: 0;
+    min-height: 0;
+    height: 100px;
+    width: 100px;
+  }
+  .user-info .name {
+    font-size: 1.25rem;
+  }
+  .user-info .sub-name {
+    font-size: 0.75rem;
+  }
+  .info-total-networth .title,
+  .profile-chall .title {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .info-total-networth .amount {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+  
 }

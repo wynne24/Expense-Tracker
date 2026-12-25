@@ -6,7 +6,9 @@ import {
   Moon,
   Sun,
   CircleUserRound,
-  Bell
+  Bell,
+  Menu,
+  PiggyBank
 } from "lucide-react";
 import { money, idToName } from "../utils/format";
 import { accountIcons, getIcon } from "../assets/Icons";
@@ -19,7 +21,8 @@ export function Header({
   setCurAccountIndex,
   accTotals,
   curAccountIndex,
-  profile
+  profile,
+  setToggleSidebar
 }) {
   const acc = accTotals[curAccountIndex];
 
@@ -35,45 +38,52 @@ export function Header({
   };
 
   return (
-    <nav>
-      <section className="left-sec">
-        
-        <button className="chevron-left" onClick={prevAcc}>
-          <ChevronLeft />
-        </button>
-        <NavLink to="/accounts" className="acc-title">
-          {acc && <p>{acc?.name}</p>}
-          {getIcon(acc?.icon, accountIcons)}
-        </NavLink>
+    <div className="navbar-header">
+      <nav>
+        <section className="left-sec">
+          <button 
+            className="menu-btn"
+            onClick={() => setToggleSidebar(cur => cur ? false : true)}>
+            <Menu />
+          </button>
 
-        <button className="chevron-right" onClick={nextAcc}>
-          <ChevronRight />
-        </button>
-      </section>
+          <button className="chevron-left" onClick={prevAcc}>
+            <ChevronLeft />
+          </button>
+          <NavLink to="/accounts" className="acc-title">
+            {acc && <p>{acc?.name}</p>}
+            {getIcon(acc?.icon, accountIcons)}
+          </NavLink>
 
-      <section className="right-sec">
-        <p className="acc-type">{idToName(acc?.type)}</p>
+          <button className="chevron-right" onClick={nextAcc}>
+            <ChevronRight />
+          </button>
+        </section>
 
-        <div className="acc-balance">
-          <span className="acc-currency">
-            {accBalance < 0 && "-"}
-            {acc?.currency}
-          </span>
-          {money(Math.abs(accBalance || 0))}
-        </div>
+        <section className="right-sec">
+          <p className="acc-type">{idToName(acc?.type)}</p>
 
-        <button className="header-btn theme-switcher-btn" onClick={toggleTheme}>
-          {theme === "dark" ? <Sun /> : <Moon />}
-        </button>
+          <div className="acc-balance">
+            <span className="acc-currency">
+              {accBalance < 0 && "-"}
+              {acc?.currency}
+            </span>
+            {money(Math.abs(accBalance || 0))}
+          </div>
 
-        {/* <button className="header-btn">
-          <Bell />
-        </button> */}
+          <button className="header-btn theme-switcher-btn" onClick={toggleTheme}>
+            {theme === "dark" ? <Sun /> : <Moon />}
+          </button>
 
-        <NavLink to="/profile" className="user-icon">
-          <img src={selectedAvatar.src} />
-        </NavLink>
-      </section>
-    </nav>
+          {/* <button className="header-btn">
+            <Bell />
+          </button> */}
+
+          <NavLink to="/profile" className="user-icon">
+            <img src={selectedAvatar.src} />
+          </NavLink>
+        </section>
+      </nav>
+    </div>
   );
 }

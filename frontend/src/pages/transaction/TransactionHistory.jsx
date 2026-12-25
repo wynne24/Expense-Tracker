@@ -81,7 +81,7 @@ export function TransactionHistory({
         </div>
       </div>
 
-      <div className="list-container">
+      <div className="list-container trans-chart-list-container">
         <TransactionChart transactions={newTrans} theme={theme} acc={acc} />
       </div>
     </div>
