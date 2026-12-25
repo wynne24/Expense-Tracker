@@ -25,7 +25,7 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId, de
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />
-            Get an account to unlock!
+            <p>Get an account to unlock!</p>
           </div>
         )}
 

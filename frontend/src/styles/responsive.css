@@ -146,6 +146,16 @@
   dialog[open] {
     width: 80%;
   }
+  
+  .page-lock {
+    border-radius: 0;
+    margin: -10px 0;
+  }
+  .page-lock p {
+    max-width: 200px;
+  }
+
+
   /* Header */
   #root:has(aside.show) .navbar-header,
   #root:has(aside.hide) .navbar-header {
@@ -213,5 +223,4 @@
     font-size: 2rem;
     font-weight: 600;
   }
-  
 }

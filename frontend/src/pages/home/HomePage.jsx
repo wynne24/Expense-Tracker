@@ -57,7 +57,7 @@ export function HomePage({
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />
-            You need an account to make some progress. 😉
+            <p> You need an account to make some progress. 😉</p>
           </div>
         )}
 

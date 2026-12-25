@@ -82,7 +82,7 @@ main {
 
   color: var(--text-primary);
   background-color: var(--bg-color-main);
-  border-radius: 12px;
+  border-radius: 0.75rem;
 
   svg {
     transition: color 0.3s ease;
@@ -120,8 +120,8 @@ main .page-title {
   inset: 0;
   position: absolute;
   box-sizing: content-box;
+  border-radius: 0.75rem;
   background-color: rgba(0, 0, 0, 0.6);
-  margin: -10px;
 
   svg {
     color: var(--btn-text);

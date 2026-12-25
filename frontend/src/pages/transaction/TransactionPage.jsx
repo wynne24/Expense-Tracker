@@ -43,7 +43,7 @@ export function TransactionPage({
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />
-            Get an account to unlock!
+            <p>Get an account to unlock!</p>
           </div>
         )}
         <div className="page-header">
