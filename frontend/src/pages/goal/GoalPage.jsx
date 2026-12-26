@@ -4,6 +4,7 @@ import { GoalDetail } from "./GoalDetail";
 import { GoalCurrent } from "./GoalCurrent";
 import { GoalEdit } from './GoalEdit'
 import { useRef } from "react";
+import { NavLink } from "react-router";
 
 export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId, deleteGoal }) {
   const dialogRef = useRef(null);
@@ -25,14 +26,14 @@ export function GoalPage({ accounts, addGoal, goals, curGoalId, setCurGoalId, de
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />
-            <p>Get an account to unlock!</p>
+            <p>Get an <NavLink to="/accounts" className="guide">Account / Wallet</NavLink> to unlock!</p>
           </div>
         )}
 
         <div className="page-header">
           <div className="page-title">
             <h1>Goals</h1>
-            <p>Bull eyes! 🎯</p>
+            <p>Plan, track, and reach your financial milestones. 🎯</p>
           </div>
 
           <div className="btns-container">

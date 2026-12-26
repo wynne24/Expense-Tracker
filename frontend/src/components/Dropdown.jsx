@@ -2,7 +2,7 @@ import { Plus, Wallet, Goal, ArrowLeftRight } from 'lucide-react'
 import { useState } from "react";
 import './Dropdown.css'
 
-export function Dropdown({ addAccForm, addTranForm, addGoalForm }) {
+export function Dropdown({ addAccForm, addTranForm, addGoalForm, accounts }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -30,7 +30,9 @@ export function Dropdown({ addAccForm, addTranForm, addGoalForm }) {
               Add Account
             </button>
           </li>
-          <li>
+
+
+          {accounts.length > 0 && (<li>
             <button onClick={() => {
               addTranForm();
               setIsOpen(false);
@@ -43,7 +45,10 @@ export function Dropdown({ addAccForm, addTranForm, addGoalForm }) {
               Add Transaction
             </button>
           </li>
-          <li>
+          )}
+
+
+          {accounts.length > 0 && (<li>
             <button onClick={() => {
               addGoalForm();
               setIsOpen(false);
@@ -52,6 +57,7 @@ export function Dropdown({ addAccForm, addTranForm, addGoalForm }) {
               Add Goal
             </button>
           </li>
+          )}
         </ul>
         </>
       }

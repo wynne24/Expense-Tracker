@@ -55,7 +55,7 @@ export function ProfilePage({ acc, accTotals, transactions, goals, profile, setP
     <main className='profile-page'>
       <div className="page-title">
         <h1>Profile</h1>
-        <p>Hi! {profile.name}, You're looking pretty good today! 😍</p>
+        <p>{profile.name}'s infomation and progress records. 👤</p>
       </div>
 
       <AvatarSelector dialogRef={dialogRef} profile={profile} setProfile={setProfile} />

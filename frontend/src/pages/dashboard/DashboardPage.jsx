@@ -6,7 +6,7 @@ import { filterByTimeframe } from "../../utils/get";
 import { DashboardTop } from "./DashboardTop";
 import { DashboardMid } from "./DashboardMid";
 import { DashboardTrans } from "./DashboardTrans";
-import { Lock } from 'lucide-react'
+import { idToName } from "../../utils/format";
 
 export function DashboardPage({
   accounts,
@@ -35,16 +35,10 @@ export function DashboardPage({
       <title>Dashboard</title>
 
       <main className="dashboard">
-        {accounts.length > 0 || (
-          <div className="page-lock">
-            <Lock />
-            <p>You need an account to make some progress. 😉</p>
-          </div>
-        )}
         <div className="page-header">
           <div className="page-title">
             <h1>Dashboard</h1>
-            <p>You're have been so far! 🫡</p>
+            <p>{accTotals.length > 0 ? `${idToName(acc.name)}'s` : "Account"} financial health at a glance. 📈</p>
           </div>
           <Timeframe timeframe={dbTimeframe} setTimeframe={setDbTimeframe} />
         </div>

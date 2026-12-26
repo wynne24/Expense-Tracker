@@ -17,7 +17,7 @@ Currently, there 5 main pages available and additional 2 for future updates:
 
 ## Tech Stack
 
-This project uses React + Vite on JavaScript, this project store data in the user's browser localStorage for easy developement in the frontend part, to run this project on your local devices use command `npm install` to install all of the project packages then run `npm run dev` at the root folder named "frontend", then use the url provided from the terminal.
+This project uses React + Vite on JavaScript, this project store data in the user's browser localStorage for easy developement in frontend part, to run this project on your local devices use command `npm install` to install all of the project packages then run `npm run dev` at the root folder named "frontend", then use the url provided from the terminal.
 
 ## Project future plan
 

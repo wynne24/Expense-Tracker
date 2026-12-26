@@ -1,0 +1,76 @@
+
+.intro-page {
+  z-index: 120;
+  margin-left: -10px;
+  background-color: var(--bg-color);
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 700ms ease-in-out;
+}
+.intro-page.is-leaving {
+  transform: translateY(-100%);
+}
+
+.intro-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro-logo {
+  display: flex;
+}
+
+.intro-logo .oink {
+  color: var(--text-disabled);
+  font-size: clamp(1.5rem, 5dvw, 2rem);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+.intro-logo .oink1 {
+  transform: rotate(10deg) translateY(30px) translateX(20px);
+}
+.intro-logo .oink2 {
+  transform: rotate(-10deg) translateY(-30px) translateX(-30px);
+  font-size: clamp(2.5rem, 5dvw, 3rem);
+}
+
+.intro-logo svg {
+  color: var(--text-primary);
+  stroke-width: 2px;
+  fill: var(--pig);
+  height: clamp(150px, 5dvw, 200px);
+  width: clamp(150px, 5dvw, 200px);
+}
+.intro-mid p {
+  color: var(--text-primary);
+  align-self: center;
+  font-size: clamp(1.5rem, 5dvw, 2rem);
+  font-weight: bold;
+}
+
+.intro-mid button {
+  align-self: center;
+  width: 80%;
+  padding: 10px;
+  border-radius: 0.75rem;
+  border: none;
+  background: var(--gradient-normal);
+  color: var(--btn-text);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.intro-mid button:hover {
+  box-shadow: var(--btn-shadow);
+  opacity: 0.7;
+  color: white;
+}
+.intro-mid button:active {
+  transform: translateY(2px);
+}

@@ -8,24 +8,30 @@ import { GoalPage } from "./pages/goal/GoalPage";
 import { AccountPage } from "./pages/account/AccountPage";
 import { ProfilePage } from "./pages/profile/ProfilePage";
 import { SettingPage } from "./pages/setting/SettingPage";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { save, load } from "./utils/localStorage";
 import { date } from "./utils/format";
 import { getAccTotals } from "./utils/get";
-import { calculateGoal } from "./utils/goalProgress"
+import { calculateGoal } from "./utils/goalProgress";
 import { demoAccounts } from "./data/DemoAccount";
 import { demoTransactions } from "./data/DemoTrasaction";
 import { demoGoals } from "./data/DemoGoal";
+import { IntroPage } from "./components/IntroPage";
+import { AccountForm } from "./pages/account/AccountForm";
 import dayjs from "dayjs";
 import "./styles/root.css";
-import "./styles/responsive.css"
+import "./styles/responsive.css";
 
 function App() {
-  const [toggleSidebar, setToggleSidebar] = useState(window.innerWidth > 768);
+  const [showIntro, setShowIntro] = useState(() => load("seenIntro") !== true);
+  const [leaving, setLeaving] = useState(false);
+  const [toggleSidebar, setToggleSidebar] = useState(window.innerWidth > 480);
   const [theme, setTheme] = useState(load("theme") || "light");
   const [accounts, setAccounts] = useState(load("accounts") || []);
   const [transactions, setTransactions] = useState(load("transactions") || []);
-  const [curAccountIndex, setCurAccountIndex] = useState( load("currentAccount") || 0, );
+  const [curAccountIndex, setCurAccountIndex] = useState(
+    load("currentAccount") || 0,
+  );
   const [goals, setGoals] = useState(load("goals") || []);
   const [curGoalId, setCurGoalId] = useState(load("curGoalId") || "");
   const [profile, setProfile] = useState(() => {
@@ -36,6 +42,8 @@ function App() {
     };
   });
 
+  const accFormRef = useRef(null);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     save("theme", theme);
@@ -45,7 +53,15 @@ function App() {
     save("goals", goals);
     save("curGoalId", curGoalId);
     save("profile", profile);
-  }, [theme, accounts, transactions, curAccountIndex, goals, curGoalId, profile]);
+  }, [
+    theme,
+    accounts,
+    transactions,
+    curAccountIndex,
+    goals,
+    curGoalId,
+    profile,
+  ]);
 
   // Theme
   const toggleTheme = () => {
@@ -100,16 +116,20 @@ function App() {
   }, [accounts, transactions, curAccountIndex]);
 
   const updateAcc = (updated) => {
-    setAccounts(cur => cur.map(acc => acc.id === updated.id ? updated : acc));
+    setAccounts((cur) =>
+      cur.map((acc) => (acc.id === updated.id ? updated : acc)),
+    );
   };
 
   const deleteAcc = (accountId) => {
-    setAccounts(cur => cur.filter(acc => acc.id !== accountId));
-    setTransactions(cur => cur.filter(trans => trans.accountId !== accountId));
-    setGoals(cur => cur.filter(goal => goal.affectedBy !== accountId));
+    setAccounts((cur) => cur.filter((acc) => acc.id !== accountId));
+    setTransactions((cur) =>
+      cur.filter((trans) => trans.accountId !== accountId),
+    );
+    setGoals((cur) => cur.filter((goal) => goal.affectedBy !== accountId));
     setCurAccountIndex(0);
     setCurGoalId("");
-  }
+  };
 
   // Transactions
   const addTransaction = (transaction) => {
@@ -125,12 +145,14 @@ function App() {
   };
 
   const updateTran = (updated) => {
-    setTransactions(cur => cur.map(tran => tran.id === updated.id ? updated : tran))
-  }
+    setTransactions((cur) =>
+      cur.map((tran) => (tran.id === updated.id ? updated : tran)),
+    );
+  };
 
   const deleteTran = (tranId) => {
-    setTransactions(cur => cur.filter(tran => tran.id !== tranId));
-  }
+    setTransactions((cur) => cur.filter((tran) => tran.id !== tranId));
+  };
 
   // Goals
   const addGoal = (goal) => {
@@ -145,19 +167,32 @@ function App() {
   };
 
   const deleteGoal = (goalId) => {
-    setGoals(cur => cur.filter(goal => goal.id !== goalId));
-    setCurGoalId(curId => curId === goalId ? "" : curId);
-  }
+    setGoals((cur) => cur.filter((goal) => goal.id !== goalId));
+    setCurGoalId((curId) => (curId === goalId ? "" : curId));
+  };
 
-  const goalsForUI = useMemo(() => goals.map(g => calculateGoal(g, transactions)), [goals, transactions]);
+  const goalsForUI = useMemo(
+    () => goals.map((g) => calculateGoal(g, transactions)),
+    [goals, transactions],
+  );
+
+  const finishIntro = () => {
+    save("seenIntro", true);
+    setLeaving(true);
+  };
+
+  const introEnd = () => {
+    setShowIntro(false);
+    accFormRef.current.showModal();
+  }
 
   return (
     <>
       {toggleSidebar && window.innerWidth <= 480 && (
-        <button 
-          className='black-screen' 
-          onClick={() => setToggleSidebar(false)}>
-        </button>
+        <button
+          className="black-screen"
+          onClick={() => setToggleSidebar(false)}
+        ></button>
       )}
       <Sidebar
         toggleSidebar={toggleSidebar}
@@ -276,6 +311,16 @@ function App() {
           }
         />
       </Routes>
+
+      {showIntro && (
+        <IntroPage
+          done={finishIntro}
+          leaving={leaving}
+          onExitEnd={introEnd}
+        />
+      )}
+
+      <AccountForm dialogRef={accFormRef} addAccount={addAccount} accounts={accounts}/>
     </>
   );
 }

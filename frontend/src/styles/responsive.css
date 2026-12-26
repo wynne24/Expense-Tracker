@@ -192,6 +192,14 @@
   .add-trans {
     flex-direction: column;
   }
+  .trans-history .trans-his-box .name {
+    width: 90px;
+    text-overflow: hidden;
+    overflow: hidden;
+  }
+  .list-header p {
+    font-size: 0.875rem;
+  }
 
   /* Profile Page */
   .profile-page .container {
@@ -222,5 +230,23 @@
   .info-total-networth .amount {
     font-size: 2rem;
     font-weight: 600;
+  }
+
+  /* Goal Page */
+  .goal-card .top-row .top .left .name {
+    font-size: 0.875rem;
+  }
+
+  /* Home Page */
+  .home-grid-area {
+    grid-template-areas: 
+      "homeTotal"
+      "homeLine"
+      "homeBar"
+      "homeCompare"
+      "homeDetail";
+  }
+  .home-card-info .percent {
+    display: none;
   }
 }

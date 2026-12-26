@@ -43,13 +43,13 @@ export function TransactionPage({
         {accounts.length > 0 || (
           <div className="page-lock">
             <Lock />
-            <p>Get an account to unlock!</p>
+            <p>Get an <NavLink to="/accounts" className="guide">Account / Wallet</NavLink> to unlock!</p>
           </div>
         )}
         <div className="page-header">
           <div className="page-title">
             <h1>Transactions</h1>
-            <p>Let's sprikle some richeness. ✨</p>
+            <p>Log new activity with editable history of money in and out. 💸</p>
           </div>
 
           <div className="btns-container">

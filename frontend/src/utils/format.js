@@ -13,8 +13,15 @@ export function money(number) {
   let display = 0;
   const thousand = number / 1_000; 
   const million = number / 1_000_000;
+  const billion = number / 1_000_000_000;
+  
+  if (number >= 100_000_000_000) {
+    display = `${new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 1,
+    }).format(billion)}B`;
+  }
 
-  if (number >= 100_000_000) {
+  if (number < 100_000_000_000 && number >= 100_000_000) {
     display = `${new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 1,
     }).format(million)}M`;

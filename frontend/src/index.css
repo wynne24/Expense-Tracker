@@ -127,6 +127,22 @@ main .page-title {
     color: var(--btn-text);
   }
 }
+.guide {
+  padding: 0 5px;
+  border: 2px solid var(--dropdown-color);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--dropdown-color);
+  font-weight: bold;
+  cursor: pointer;
+  transition: font-size 0.3s ease;
+}
+.guide:hover,
+.guide:active {
+  color: var(--text-secondary);
+  border: 2px solid var(--text-secondary);
+  font-size: 18px;
+}
 
 .acc-currency {
   line-height: 0;

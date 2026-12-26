@@ -35,7 +35,7 @@ export function AccountPage({
         <div className="page-header">
           <div className="page-title">
             <h1>Accounts</h1>
-            <p>Wow! so richhh, can I have some of your's? 🤑</p>
+            <p>Creates clear boundaries for each specific purpose. 🏦</p>
             {/* <p>How much did you get today huh? 🤔</p> */}
           </div>
 

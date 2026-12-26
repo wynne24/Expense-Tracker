@@ -9,7 +9,6 @@ import { AccountForm } from "../account/AccountForm";
 import { TransactionForm } from "../transaction/TransactionForm";
 import { GoalForm } from "../goal/GoalForm";
 import { useRef } from "react";
-import { Lock } from 'lucide-react'
 import "./HomePage.css";
 
 export function HomePage({
@@ -54,20 +53,14 @@ export function HomePage({
       <title>Overview</title>
 
       <main className="overview">
-        {accounts.length > 0 || (
-          <div className="page-lock">
-            <Lock />
-            <p> You need an account to make some progress. 😉</p>
-          </div>
-        )}
-
         <div className="page-header">
           <div className="page-title">
             <h1>Overview</h1>
-            <p>You're getting richer, great job! 😉</p>
+            <p>Unified Summary of all accounts. 🌱</p>
           </div>
 
           <Dropdown
+            accounts={accounts}
             addAccForm={addAccForm}
             addTranForm={addTranForm}
             addGoalForm={addGoalForm}

@@ -38,7 +38,7 @@ export function HomeTotal({
               <span className="acc-currency">{acc.currency}</span>
               {money(Math.abs(totalNetworth))}
             </p>
-            <p className={growthPercent < 0 ? "note red" : "note green"}>
+            <p className={growthPercent < 0 ? "note red percent" : "note green percent"}>
               {growthPercent > 0 ? "+" : growthPercent === 0 ? "" : "-"}
               {money(Math.abs(growthPercent).toFixed(2))}%
             </p>

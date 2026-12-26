@@ -1,33 +1,76 @@
-import { SunMoon, Sun, Moon, Bolt, Bell, Database } from 'lucide-react'
-import './SettingPage.css'
+import { SunMoon, Sun, Moon, Bolt, Bell, Database } from "lucide-react";
+import { ConfirmForm } from "../../components/ConfirmForm";
+import "./SettingPage.css";
+import { useRef } from "react";
 
-export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) {
+export function SettingPage({
+  theme,
+  toggleTheme,
+  clearAppData,
+  loadDemoData,
+}) {
+  const clearRef = useRef(null);
+  const loadRef = useRef(null);
+
+  const handleClearData = () => {
+    clearRef.current.showModal();
+  };
+
+  const handleLoadDemo = () => {
+    loadRef.current.showModal();
+  };
+  
+  const cancelClear = () => {
+    clearRef.current.close();
+  };
+
+  const confirmClear = () => {
+    clearAppData();
+    cancelClear();
+  };
+  
+  const cancelLoad = () => {
+    loadRef.current.close();
+  };
+  
+  const confirmLoad = () => {
+    loadDemoData();
+    cancelLoad();
+  };
 
   return (
     <>
       <title>Settings</title>
 
-      <main className='setting-page'>
+      <main className="setting-page">
         <div className="page-title">
           <h1>Settings</h1>
-          <p>Need to adjust something? you're in the right place!😉</p>
+          <p>Controls your display preferences and manage your data. ⚙️</p>
         </div>
 
-        <div className='list-container'>
+        <div className="list-container">
           <div className="container setting-container">
-            <div className='flex-box-col'>
-              <div className='flex-box title'>
+            <div className="flex-box-col">
+              <div className="flex-box title">
                 <SunMoon />
                 <p>Theme</p>
               </div>
-              <div className='flex-box'>
-                <button style={{backgroundColor: theme === 'light' && 'var(--btn-hover)'}}
-                  onClick={toggleTheme}>
+              <div className="flex-box">
+                <button
+                  style={{
+                    backgroundColor: theme === "light" && "var(--btn-hover)",
+                  }}
+                  onClick={toggleTheme}
+                >
                   <Sun />
                   Light
                 </button>
-                <button style={{backgroundColor: theme === 'dark' && 'var(--btn-hover)'}}
-                  onClick={toggleTheme}>
+                <button
+                  style={{
+                    backgroundColor: theme === "dark" && "var(--btn-hover)",
+                  }}
+                  onClick={toggleTheme}
+                >
                   <Moon />
                   Dark
                 </button>
@@ -35,7 +78,6 @@ export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) 
             </div>
           </div>
         </div>
-
 
         {/* <div className="container">
           <div className='flex-box-col'>
@@ -106,27 +148,39 @@ export function SettingPage({ theme, toggleTheme, clearAppData, loadDemoData }) 
           </div>
         </div> */}
 
-        <div className='list-container'>
+        <div className="list-container">
           <div className="container setting-container">
-            <div className='flex-box-col'>
-              <div className='flex-box title'>
+            <div className="flex-box-col">
+              <div className="flex-box title">
                 <Database />
                 <p>Data</p>
               </div>
 
-              <div className='flex-box'>
-                <button onClick={clearAppData}>
-                  Clear Data
-                </button>
+              <div className="flex-box">
+                <button onClick={handleClearData}>Clear Data</button>
 
-                <button onClick={loadDemoData}>
-                  Demo Data
-                </button>
+                <button onClick={handleLoadDemo}>Demo Data</button>
               </div>
-
             </div>
           </div>
         </div>
+
+        <ConfirmForm
+          text={
+            "Clearing data will perminently remove all of your progress. Are you sure you want to clear all the Data?"
+          }
+          yes={confirmClear}
+          no={cancelClear}
+          cfRef={clearRef}
+        />
+        <ConfirmForm
+          text={
+            "Loading Demo Data will perminently replace all of your progress which can't be restore. Are you sure you want to load Demo Data?"
+          }
+          yes={confirmLoad}
+          no={cancelLoad}
+          cfRef={loadRef}
+        />
       </main>
     </>
   );

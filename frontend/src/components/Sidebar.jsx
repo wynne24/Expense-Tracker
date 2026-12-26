@@ -28,7 +28,7 @@ export function Sidebar({ toggleSidebar, setToggleSidebar }) {
           <li>
             <NavLink to="/accounts">
               <Wallet />
-              <p>Accounts / Wallet</p>
+              <p>Accounts / Wallets</p>
             </NavLink>
           </li>
           <li>
