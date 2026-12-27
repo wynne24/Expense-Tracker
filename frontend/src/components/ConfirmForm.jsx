@@ -1,11 +1,11 @@
 import { X } from "lucide-react";
 
-export function ConfirmForm({ text, yes, no, cfRef }) {
+export function ConfirmForm({ text, yes, no, cfRef, color }) {
   return (
     <dialog ref={cfRef}>
       <form method="dialog">
         <div className="form-header">
-          <p>Confirmation</p>
+          <p style={{color: color}}>Confirmation</p>
           <button type="button" onClick={no}>
             <X />
           </button>

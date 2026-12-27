@@ -80,19 +80,22 @@ export function AccountForm({ dialogRef, addAccount, accounts }) {
           </div>
 
           <div className="icon-selector">
-            <label htmlFor="create-piggy-bank">
+            <label>
               <PiggyBank />
-              <input id="create-piggy-bank" type="radio" name="create-icon-pick" 
+              <input type="radio" name="create-icon-pick" 
+                value="piggy-bank"
                 onChange={handleIconChange}
-                defaultChecked
+                checked={account.icon === "piggy-bank"}
               />
             </label>
 
             {accountIcons.map((icon) => {
               return (
-                <label key={icon.id} htmlFor={`create-${icon.id}`}>
+                <label key={icon.id}>
                   <icon.svg />
-                  <input id={`create-${icon.id}`} type="radio" name="create-icon-pick" 
+                  <input type="radio" name="create-icon-pick" 
+                    value={icon.id}
+                    checked={account.icon === icon.id}
                     onChange={handleIconChange}
                   />
                 </label>

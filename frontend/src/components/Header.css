@@ -47,7 +47,13 @@ nav .menu-btn {
   justify-content: center;
   border: none;
   background-color: transparent;
-
+  cursor: pointer;
+}
+nav .menu-btn:hover {
+  color: var(--text-secondary);
+}
+nav .menu-btn:active {
+  color: var(--text-disabled);
 }
 nav .acc-title {
   display: flex;
@@ -129,8 +135,10 @@ nav .acc-type {
 }
 /* User Profile Icon */
 .user-icon {
-  height: 40px;
+  min-height: 40px;
   min-width: 40px;
+  max-height: 40px;
+  max-width: 40px;
   cursor: pointer;
   transition: opacity 0.15s;
   overflow: hidden;

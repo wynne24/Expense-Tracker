@@ -179,13 +179,14 @@ aside .sidebar-list li a:hover {
 .sidebar-list li {
   position: relative;
 }
-.sidebar-list li:has(a.active) {
+.sidebar-list li a.active {
+  color: var(--text-primary);
   background-color: var(--btn-hover);
   border-radius: 10px;
   transition: all 0.3s ease;
-  svg {
-    color: var(--text-primary);
-  }
+}
+.sidebar-list li a.active svg {
+  color: var(--text-primary);
 }
 .sidebar-list li:has(a.active)::before {
   content: "";

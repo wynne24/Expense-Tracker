@@ -20,7 +20,7 @@ export function Sidebar({ toggleSidebar, setToggleSidebar }) {
       <div className="sidebar-list">
         <ul className="sidebar-top">
           <li>
-            <NavLink to="/">
+            <NavLink to="/" end>
               <House />
               <p>Overview</p>
             </NavLink>

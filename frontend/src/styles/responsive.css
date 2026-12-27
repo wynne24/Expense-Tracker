@@ -94,6 +94,9 @@
     text-overflow: ellipsis;
     overflow: hidden;
   }
+  .goal-list-container {
+    min-height: 0;
+  }
 
   /* Transaction Page */
   .transaction-page {
@@ -131,6 +134,7 @@
   #root {padding: 0;}
   main {
     margin-top: 0;
+    margin-bottom: 55px;
     border-radius: 0;
   }
   #root:has(aside.hide),
@@ -155,7 +159,6 @@
     max-width: 200px;
   }
 
-
   /* Header */
   #root:has(aside.show) .navbar-header,
   #root:has(aside.hide) .navbar-header {
@@ -171,9 +174,11 @@
     display: flex;
   }
   nav .header-btn,
-  nav .user-icon,
   nav .acc-type {
     display: none;
+  }
+  nav .acc-title p {
+    max-width: 58px;
   }
 
   /* Sidebar */

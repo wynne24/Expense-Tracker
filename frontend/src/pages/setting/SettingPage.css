@@ -26,7 +26,7 @@
   border-radius: 6px;
   border: none;
   color: var(--text-secondary);
-  box-shadow: var(--container-shadow);
+  box-shadow: var(--btn-shadow);
   cursor: pointer;
 
   svg {

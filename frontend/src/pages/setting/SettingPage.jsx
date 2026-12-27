@@ -156,7 +156,12 @@ export function SettingPage({
                 <p>Data</p>
               </div>
 
-              <div className="flex-box">
+              <div className="flex-box" style={{flexWrap: "wrap"}}>
+                {/* store save data in userData = {accounts: [], transactions: [], goals: []} */}
+                {/* <button>Save Data</button>
+
+                <button>Load Data</button> */}
+
                 <button onClick={handleClearData}>Clear Data</button>
 
                 <button onClick={handleLoadDemo}>Demo Data</button>
@@ -172,6 +177,7 @@ export function SettingPage({
           yes={confirmClear}
           no={cancelClear}
           cfRef={clearRef}
+          color={"var(--stock-down)"}
         />
         <ConfirmForm
           text={
@@ -180,6 +186,7 @@ export function SettingPage({
           yes={confirmLoad}
           no={cancelLoad}
           cfRef={loadRef}
+          color={"var(--stock-down)"}
         />
       </main>
     </>

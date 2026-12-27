@@ -3,16 +3,18 @@
   --bg-color: rgb(220, 220, 235);
   --bg-color-main: rgb(235, 235, 245);
   --container-color: rgb(255, 255, 255);
+  --container-color-t: rgb(255, 255, 255, 0.5);
   --container-shadow: 0px 0px 3px rgba(0, 0, 0, 0.2);
   --text-primary: rgb(0, 0, 0 ,0.87);
   --text-secondary: rgba(0, 0, 0, 0.6);
   --text-disabled: rgb(0, 0, 0 ,0.38);
   --list-line: rgb(0, 0, 0 ,0.1);
   --btn: rgb(232, 232, 243);
-  --btn-hover: rgb(235, 235, 245);
+  --btn-hover: rgb(220, 220, 245);
   --btn-active: rgb(193, 193, 201);
 
   --percent: rgb(237, 202, 1);
+  --icon-glow: black;
 
   --btn-text: rgb(225, 225, 225);
   --btn-secondary: rgb(185, 185, 185);
@@ -66,6 +68,7 @@
   --bg-color: rgb(5, 5, 5);
   --bg-color-main: rgb(20, 20, 30);
   --container-color: rgb(30, 30, 40);
+  --container-color-t: rgb(30, 30, 40, 0.5);
   --container-shadow: 0px 0px 3px rgba(255, 255, 255, 0.2);
   --text-primary: rgb(255, 255, 255 ,0.87);
   --text-secondary: rgba(255, 255, 255, 0.6);
@@ -83,6 +86,7 @@
   --wand-glow: rgb(255, 110, 243);
 
   --percent: rgb(220, 194, 45);
+  --icon-glow: white;
 
   --pig: rgb(224, 151, 162);
 }

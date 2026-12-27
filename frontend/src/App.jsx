@@ -21,6 +21,7 @@ import { AccountForm } from "./pages/account/AccountForm";
 import dayjs from "dayjs";
 import "./styles/root.css";
 import "./styles/responsive.css";
+import { Navbar } from "./components/Navbar";
 
 function App() {
   const [showIntro, setShowIntro] = useState(() => load("seenIntro") !== true);
@@ -194,10 +195,13 @@ function App() {
           onClick={() => setToggleSidebar(false)}
         ></button>
       )}
+      
       <Sidebar
         toggleSidebar={toggleSidebar}
         setToggleSidebar={setToggleSidebar}
       />
+      
+      {window.innerWidth <= 480 && <Navbar />}
 
       <Header
         theme={theme}

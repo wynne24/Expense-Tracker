@@ -135,13 +135,11 @@ main .page-title {
   color: var(--dropdown-color);
   font-weight: bold;
   cursor: pointer;
-  transition: font-size 0.3s ease;
 }
 .guide:hover,
 .guide:active {
   color: var(--text-secondary);
   border: 2px solid var(--text-secondary);
-  font-size: 18px;
 }
 
 .acc-currency {
@@ -156,7 +154,7 @@ dialog[open] {
   border: none;
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 91;
-  position: absolute;
+  position: fixed;
   height: 100%;
   width: 100%;
 }
