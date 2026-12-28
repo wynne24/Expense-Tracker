@@ -78,7 +78,7 @@
 .account-card-sub:hover {
   opacity: 1;
   color: var(--text-primary);
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
   transition: 
     background-color 0.15s ease,
     opacity 0.3s ease;

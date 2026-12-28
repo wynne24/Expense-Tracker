@@ -187,5 +187,5 @@
 }
 .avatar-btn .avatar-pic:has(input:checked) {
   background: transparent;
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
 }

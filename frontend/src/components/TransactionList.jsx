@@ -75,7 +75,7 @@ export function TransactionList({
             );
           })
         ) : (
-          <div className="no-account">Nothing here...🥲</div>
+          <div className="no-account"></div>
         )}
       </ul>
 

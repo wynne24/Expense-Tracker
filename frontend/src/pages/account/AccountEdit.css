@@ -18,7 +18,7 @@
   border-radius: 5px;
 }
 .edit-btn:hover {
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
 }
 .edit-btn:active {
   background-color: var(--btn-active);
@@ -49,5 +49,5 @@
 }
 .cf-btn:hover {
   color: var(--text-primary);
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
 }

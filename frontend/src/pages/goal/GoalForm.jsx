@@ -136,7 +136,6 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
     }
     
     addGoal(goal);
-    if (!activeGoals) setCurGoalId(goal.id)
  
     closeGoalForm();
     e.currentTarget.reset();
@@ -165,7 +164,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   onChange={handleClassChange}
                 />
               </label>
-              <p>Saver</p>
+              <label htmlFor="saver">Saver</label>
             </div>
 
             <div className="class">
@@ -179,7 +178,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   onChange={handleClassChange}
                 />
               </label>
-              <p>Earner</p>
+              <label htmlFor="earner">Earner</label>
             </div>
 
             <div className="class">
@@ -193,7 +192,7 @@ export function GoalForm({ dialogRef, accounts, addGoal, goals, setCurGoalId }) 
                   onChange={handleClassChange}
                 />
               </label>
-              <p>Planner</p>
+              <label htmlFor="planner">Planner</label>
             </div>
           </div>
 

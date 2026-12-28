@@ -70,21 +70,39 @@ function App() {
   };
 
   // Data Manager
+  const saveCurrentData = () => {
+    const snapshot = {accounts, transactions, goals, curAccountIndex, curGoalId};
+    save("saveData", snapshot);
+  }
+
   const clearAppData = () => {
+    saveCurrentData();
     setAccounts([]);
     setTransactions([]);
     setGoals([]);
     setCurAccountIndex(0);
     setCurGoalId("");
+    setShowIntro(false);
   };
-
+  
   const loadDemoData = () => {
+    saveCurrentData();
     setAccounts(structuredClone(demoAccounts));
     setTransactions(structuredClone(demoTransactions));
     setGoals(structuredClone(demoGoals));
     setCurAccountIndex(0);
     setCurGoalId(demoGoals[0]?.id ?? "");
   };
+
+  const restoreData = () => {
+    const saved = load("saveData");
+    if (!saved) return;
+    setAccounts(saved.accounts);
+    setTransactions(saved.transactions);
+    setGoals(saved.goals);
+    setCurAccountIndex(saved.curAccountIndex);
+    setCurGoalId(saved.curGoalId);
+  }
 
   // Accounts
   const addAccount = (account) => {
@@ -157,14 +175,9 @@ function App() {
 
   // Goals
   const addGoal = (goal) => {
-    setGoals((cur) => [
-      ...cur,
-      {
-        ...goal,
-        id: crypto.randomUUID(),
-        startDate: date(dayjs()),
-      },
-    ]);
+    const newGoal = {...goal, id: crypto.randomUUID(), startDate: date(dayjs())}
+    setGoals(cur => [...cur, newGoal]);
+    setCurGoalId(curId => curId || newGoal.id);
   };
 
   const deleteGoal = (goalId) => {
@@ -201,7 +214,7 @@ function App() {
         setToggleSidebar={setToggleSidebar}
       />
       
-      {window.innerWidth <= 480 && <Navbar />}
+      <Navbar />
 
       <Header
         theme={theme}
@@ -311,6 +324,8 @@ function App() {
               toggleTheme={toggleTheme}
               clearAppData={clearAppData}
               loadDemoData={loadDemoData}
+              restoreData={restoreData}
+              saveCurrentData={saveCurrentData}
             />
           }
         />

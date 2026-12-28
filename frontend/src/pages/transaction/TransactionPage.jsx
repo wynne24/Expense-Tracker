@@ -68,7 +68,7 @@ export function TransactionPage({
 
           <div className="list-container trans-input-goal" style={{minWidth: "100px"}}>
             <NavLink to="/goals" style={{textDecoration: 'none'}}>
-              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account">No goal yet...🥲</div>}
+              {goal ? <GoalCard goal={goal} style={{margin: "0"}}/> : <div className="no-account"></div>}
             </NavLink>
           </div>
         </div>

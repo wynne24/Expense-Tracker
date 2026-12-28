@@ -20,7 +20,7 @@ export function TransactionHistory({
 
   switch (sortOrder) {
     case "oldest":
-      newTrans.sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf);
+      newTrans.sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf());
       break;
     case "most-spent":
       newTrans = newTrans
@@ -43,7 +43,7 @@ export function TransactionHistory({
         .sort((a, b) => a.amount - b.amount);
       break;
     default:
-      newTrans.sort((a, b) => dayjs(b.date).valueOf() - dayjs(a.date).valueOf);
+      newTrans.sort((a, b) => dayjs(b.date).valueOf() - dayjs(a.date).valueOf());
   }
 
   return (

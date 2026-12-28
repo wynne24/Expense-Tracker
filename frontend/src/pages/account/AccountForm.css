@@ -57,7 +57,7 @@ dialog form {
     transition: background-color 0.15s ease;
   }
   button:hover  {
-    background-color: var(--btn-hover);
+    background-color: var(--card-hover);
   }
   svg {
     color: var(--text-disabled);
@@ -88,7 +88,7 @@ dialog .icon-selector {
     transition: all 0.1s;
   }
   label:hover {
-    background-color: var(--btn-hover);
+    background-color: var(--card-hover);
   }
   
   label:has(input:checked) {

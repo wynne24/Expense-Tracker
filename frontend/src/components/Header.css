@@ -89,7 +89,7 @@ nav .acc-title p {
   }
 }
 .chevron-left:hover, .chevron-right:hover {
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
 }
 
 /* --------------- Right Section */

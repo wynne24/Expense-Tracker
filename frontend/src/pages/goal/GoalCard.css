@@ -22,7 +22,7 @@
 .planner-active svg {filter: drop-shadow(0 0 5px var(--wand-glow));}
 
 .goal-card:hover {
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
 }
 .goal-card .top-row .top {
   display: flex;

@@ -1,41 +1,26 @@
 import { SunMoon, Sun, Moon, Bolt, Bell, Database } from "lucide-react";
 import { ConfirmForm } from "../../components/ConfirmForm";
 import "./SettingPage.css";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export function SettingPage({
   theme,
   toggleTheme,
   clearAppData,
   loadDemoData,
+  restoreData,
+  saveCurrentData
 }) {
-  const clearRef = useRef(null);
-  const loadRef = useRef(null);
+  const cfRef = useRef(null);
+  const [confirm, setConfirm] = useState(null);
 
-  const handleClearData = () => {
-    clearRef.current.showModal();
-  };
-
-  const handleLoadDemo = () => {
-    loadRef.current.showModal();
-  };
-  
-  const cancelClear = () => {
-    clearRef.current.close();
+  const askToConfirm = (text, action) => {
+    setConfirm({ text, action });
+    cfRef.current?.showModal();
   };
 
-  const confirmClear = () => {
-    clearAppData();
-    cancelClear();
-  };
-  
-  const cancelLoad = () => {
-    loadRef.current.close();
-  };
-  
-  const confirmLoad = () => {
-    loadDemoData();
-    cancelLoad();
+  const cancelConfirm= () => {
+    cfRef.current?.close();
   };
 
   return (
@@ -157,35 +142,38 @@ export function SettingPage({
               </div>
 
               <div className="flex-box" style={{flexWrap: "wrap"}}>
-                {/* store save data in userData = {accounts: [], transactions: [], goals: []} */}
-                {/* <button>Save Data</button>
+                <button onClick={() =>
+                    askToConfirm(
+                      "Clear current data? A copy will be saved as previous data.",
+                      clearAppData
+                    )
+                  }
+                >Clear Data</button>
 
-                <button>Load Data</button> */}
+                <button onClick={() =>
+                  askToConfirm(
+                    "Load demo data? A copy of current data will be saved as previous data.",
+                    loadDemoData
+                  )
+                }>Clear Data</button>
 
-                <button onClick={handleClearData}>Clear Data</button>
+                <button onClick={() =>
+                  askToConfirm("Save current data as previous data?", saveCurrentData)
+                }>Save Current Data</button>
 
-                <button onClick={handleLoadDemo}>Demo Data</button>
+                <button onClick={() =>
+                  askToConfirm("Restore the previous data?", restoreData)
+                }>Previous Data</button>
               </div>
             </div>
           </div>
         </div>
 
         <ConfirmForm
-          text={
-            "Clearing data will perminently remove all of your progress. Are you sure you want to clear all the Data?"
-          }
-          yes={confirmClear}
-          no={cancelClear}
-          cfRef={clearRef}
-          color={"var(--stock-down)"}
-        />
-        <ConfirmForm
-          text={
-            "Loading Demo Data will perminently replace all of your progress which can't be restore. Are you sure you want to load Demo Data?"
-          }
-          yes={confirmLoad}
-          no={cancelLoad}
-          cfRef={loadRef}
+          text={confirm?.text ?? ''}
+          yes={() => confirm?.action?.()}
+          no={cancelConfirm}
+          cfRef={cfRef}
           color={"var(--stock-down)"}
         />
       </main>

@@ -15,7 +15,7 @@ export function ConfirmForm({ text, yes, no, cfRef, color }) {
 
         <div className="flex-box edit-btn-box">
           <button type="submit" className="cf-btn" onClick={yes}>
-            Yes, delete
+            Confirm
           </button>
           <button type="button" className="cf-btn trash" onClick={no}>
             Cancel

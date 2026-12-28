@@ -6,9 +6,10 @@ Currently, there 5 main pages available and additional 2 for future updates:
 
 ### Main
 - Overview : Shows all of the accounts net worth and growth.
-- Accounts / Wallet : Creating Edit and Delete an account to seperate specific transactions.
+- Accounts / Wallet : Create Edit and Delete an account to seperate specific transactions.
 - Transactions : Add Edit and Delete a transaction from that specific account.
 - Goals / Budget Planning : Create and Delete Goal which includes 3 classes such as "Saver", "Earner" and "Planner" this part challenge the user to complete their goal that have been set.
+- Dashboard : Visualize overall progress of each account.
 
 ### Additional
 - Profile : User profile for further features.

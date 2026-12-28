@@ -144,6 +144,9 @@
       "header"
       "main";
   }
+  .no-account {
+    min-height: 0;
+  }
   .list-container {
     max-height: 310px;
   }
@@ -199,7 +202,7 @@
   }
   .trans-history .trans-his-box .name {
     width: 90px;
-    text-overflow: hidden;
+    text-overflow: ellipsis;
     overflow: hidden;
   }
   .list-header p {
@@ -241,6 +244,9 @@
   .goal-card .top-row .top .left .name {
     font-size: 0.875rem;
   }
+  .goal-his-container {
+    min-height: 0;
+  }
 
   /* Home Page */
   .home-grid-area {
@@ -253,5 +259,10 @@
   }
   .home-card-info .percent {
     display: none;
+  }
+
+  /* Dashboard Page */
+  .db-trans-container {
+    min-height: 0;
   }
 }

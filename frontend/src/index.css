@@ -23,7 +23,7 @@
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--btn-hover);
+  background: var(--card-hover);
 }
 
 html,

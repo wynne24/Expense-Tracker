@@ -113,7 +113,7 @@ aside .sidebar-header button {
 
 aside .sidebar-header button:hover {
   border: none;
-  background-color: var(--btn-hover);
+  background-color: var(--card-hover);
   cursor: pointer;
 
   svg {
